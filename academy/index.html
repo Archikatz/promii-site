@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ArchiKatz Academy · IA, BIM & Growth | Promii</title>
+<meta name="description" content="ArchiKatz Academy — entrenamiento práctico en IA, BIM, proyectos, growth y humanismo. Campus Promii.">
+<link rel="canonical" href="https://promii.co/academy/">
 <link rel="stylesheet" href="/assets/promii-ecosystem.css">
 <link rel="stylesheet" href="/assets/promii-palette-lock.css">
 <style>
@@ -18,7 +20,7 @@
 body[data-vertical=lab]{--accent:#0891B2;--accent-soft:rgba(8,145,178,.1);--accent-border:rgba(8,145,178,.34)}
 </style>
 </head>
-<body data-vertical="lab" style="position:relative">
+<body data-vertical="lab" data-engage="1" style="position:relative">
 <div class="prm-topbar" style="position:relative;z-index:5"><div class="prm-topbar-inner">
 <a class="prm-brand" href="/servicios/"><span class="prm-dot"></span><span>ARCHIKATZ ACADEMY</span></a>
 <nav class="prm-nav-links">
@@ -30,9 +32,9 @@ body[data-vertical=lab]{--accent:#0891B2;--accent-soft:rgba(8,145,178,.1);--acce
 <div class="prm-toggles"><div class="prm-switch-pill"><button type="button" data-lang-btn="es" class="active">ES</button><button type="button" data-lang-btn="en">EN</button></div></div>
 </div></div>
 <main class="prm-container" style="position:relative;z-index:3;padding-top:32px;padding-bottom:60px">
-<div class="cad-eyebrow">A-01 · CAMPUS · IA-01 INAUGURAL</div>
+<div class="cad-eyebrow">A-01 · CAMPUS · 5 ESCUELAS</div>
 <h1 class="prm-h1">Entrenamiento práctico en IA, BIM, proyectos y growth</h1>
-<p class="prm-lead">5 lecciones inaugurales de IA-01 + catálogo. Progreso local (Supabase listo).</p>
+<p class="prm-lead">Catálogo completo desde el blueprint Academy. Sign-up local para progreso (Supabase listo).</p>
 <section style="margin-bottom:36px">
 <div class="glass-card" style="border-left:4px solid var(--accent)">
 <span class="prm-badge">INAUGURAL · IA-01</span>
@@ -53,7 +55,7 @@ body[data-vertical=lab]{--accent:#0891B2;--accent-soft:rgba(8,145,178,.1);--acce
 </div>
 </div>
 </section>
-<div class="cad-eyebrow">CATÁLOGO</div>
+<div class="cad-eyebrow">CATÁLOGO · IA · BIM · PM · GROWTH · HUMAN</div>
 <div class="course-grid" id="grid"></div>
 <div data-promii-footer></div>
 </main>
@@ -72,13 +74,23 @@ body[data-vertical=lab]{--accent:#0891B2;--accent-soft:rgba(8,145,178,.1);--acce
 </div>
 <script src="/assets/promii-ecosystem.js"></script>
 <script src="/assets/site-shell.js?v=chrome2" data-mode="full"></script>
+<script src="/assets/engagement.js?v=2"></script>
 <script>
 const COURSES=[
-{id:'ia01',title:'IA-01 · Entrenamiento práctico en IA',meta:'5 lecciones · inaugural',tag:'IA'},
-{id:'tec01',title:'TEC-01 · WebGL Hiperfluido & Scrollytelling 60 FPS',meta:'4 lecciones · shaders · Lenis · GSAP',tag:'TEC'},
-{id:'bim01',title:'BIM-01 · Revit LOD 300–400 & multi-código',meta:'próximamente',tag:'BIM'},
-{id:'pmi01',title:'PMI-01 · Delivery remoto 17 etapas',meta:'próximamente',tag:'PM'},
-{id:'grw01',title:'GRW-01 · Growth 0–100 & CRM',meta:'próximamente',tag:'GROWTH'}
+{id:'ia01',title:'IA-01 · Entrenamiento práctico en IA',meta:'5 lecciones · inaugural · prompts C.O.T.A.',tag:'IA'},
+{id:'ia02',title:'IA-02 · Flujos agénticos (Claude, MCP, n8n)',meta:'automatización · La Trinidad',tag:'IA'},
+{id:'ia03',title:'IA-03 · Producción audiovisual con IA',meta:'Story Bible → Hero Frame → Kling/Veo',tag:'IA'},
+{id:'ia04',title:'IA-04 · Co-autoría y libros con IA',meta:'LIB-02 · publicación',tag:'IA'},
+{id:'ia05',title:'IA-05 · IA aplicada a arquitectura & BIM',meta:'Claude + Revit MCP · QA/QC',tag:'IA'},
+{id:'tec01',title:'TEC-01 · WebGL Hiperfluido & Scrollytelling',meta:'4 lecciones · shaders · 60 FPS',tag:'TEC'},
+{id:'acd01',title:'ACD-01 · BIM operativo & Scan-to-BIM',meta:'Revit LOD 200–400 · Dynamo',tag:'BIM'},
+{id:'acd06',title:'ACD-06 · Normativa internacional',meta:'NYC DOB · FBC · NSR-10',tag:'BIM'},
+{id:'pro01',title:'PRO-01 · Dirección de proyectos (PMI)',meta:'5 grupos · 10 áreas PMBOK',tag:'PM'},
+{id:'pro03',title:'PRO-03 · Ciclo inmobiliario 17 etapas',meta:'obra · administración',tag:'PM'},
+{id:'mkt01',title:'MKT-01 · Fundación digital 4 etapas',meta:'CRM · analítica',tag:'GROWTH'},
+{id:'mkt03',title:'MKT-03 · Webinars de alta conversión',meta:'Nextgen Webinar System',tag:'GROWTH'},
+{id:'hum01',title:'HUM-01 · Arquitecto artesano digital',meta:'rigor vs ruido visual',tag:'HUMAN'},
+{id:'hum03',title:'HUM-03 · Ética, IA y sociedad abierta',meta:'pensamiento crítico',tag:'HUMAN'}
 ];
 function openGate(){document.getElementById('gate').classList.add('open');}
 function closeGate(){document.getElementById('gate').classList.remove('open');}
