@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Promii Arcade · 20 Kinetic Protocols</title>
+<meta name="description" content="Promii Arcade — 20 liquid-glass kinetic protocols. Rankings, ratings, and play theater.">
+<link rel="canonical" href="https://promii.co/games/">
 <link rel="stylesheet" href="/assets/promii-palette-lock.css">
 <style>
 :root{--bg:#08080C;--text:#F4F4F8;--muted:#a6a6bc;--cyan:#22E0C8;--teal:#0F9D84;--border:rgba(244,244,248,.12)}
@@ -51,6 +53,7 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
     <a href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/assets/logo/bz-mark-glass.svg" width="24" height="24" alt="Brian Zuleta"><span>PROMII</span></a>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <input id="curatorAlias" placeholder="Alias" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff">
+      <button class="btn-glass" type="button" id="btnSound" onclick="toggleArcadeSound()">SOUND ON</button>
       <button class="btn-glass" type="button" onclick="openRank()">RANK</button>
       <button class="btn-glass" type="button" onclick="openRate()">RATE</button>
       <a class="btn-glass" href="/cotizador/" style="text-decoration:none">REQUEST A GAME</a>
@@ -100,7 +103,22 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
 </div>
 <script src="/games/assets/promii-core.js?v=peak2"></script>
 <script src="/games/assets/promii-logos.js?v=smil2"></script>
-<script src="/assets/promii-arcade-hub.js?v=cards2"></script>
-<script>window.addEventListener('load',function(){if(typeof renderCards==='function')renderCards();});</script>
+<script src="/assets/promii-arcade-hub.js?v=cards3"></script>
+<script src="/assets/arcade-rate.js?v=1"></script>
+<script>
+function toggleArcadeSound(){
+  var on=true;
+  try{ on=localStorage.getItem('promii_arcade_sound')!=='0'; on=!on; localStorage.setItem('promii_arcade_sound', on?'1':'0'); }catch(e){}
+  window.PromiiArcadeSound=on;
+  var b=document.getElementById('btnSound'); if(b) b.textContent=on?'SOUND ON':'SOUND OFF';
+  document.documentElement.setAttribute('data-arcade-sound', on?'on':'off');
+}
+(function(){
+  var on=true; try{on=localStorage.getItem('promii_arcade_sound')!=='0';}catch(e){}
+  window.PromiiArcadeSound=on;
+  var b=document.getElementById('btnSound'); if(b) b.textContent=on?'SOUND ON':'SOUND OFF';
+})();
+window.addEventListener('load',function(){if(typeof renderCards==='function')renderCards();});
+</script>
 </body>
 </html>
