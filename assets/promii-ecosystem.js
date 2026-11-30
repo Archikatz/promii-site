@@ -63,24 +63,24 @@
     killDualDock();
   }
   function ensureSiteChrome() {
-    ensureAsset('link', { rel: 'stylesheet', href: '/assets/promii-palette-lock.css' }, 'promii-palette-lock');
+    ensureAsset('link', { rel: 'stylesheet', href: '/assets/promii-palette-lock.css?v=neon2' }, 'promii-palette-lock');
     if (!document.getElementById('promii-site-shell')) {
       const s = document.createElement('script');
       s.id = 'promii-site-shell';
-      s.src = '/assets/site-shell.js?v=chrome2';
+      s.src = '/assets/site-shell.js?v=chrome3';
       s.setAttribute('data-mode', 'full');
       document.head.appendChild(s);
     }
     if (!document.getElementById('promii-restore-chrome')) {
       const s = document.createElement('script');
       s.id = 'promii-restore-chrome';
-      s.src = '/assets/promii-restore-chrome.js?v=1';
+      s.src = '/assets/promii-restore-chrome.js?v=2';
       document.head.appendChild(s);
     }
     if (!document.getElementById('home-ui-fix-js')) {
       const s = document.createElement('script');
       s.id = 'home-ui-fix-js';
-      s.src = '/assets/home-ui-fix.js?v=chrome1';
+      s.src = '/assets/home-ui-fix.js?v=chrome2';
       s.defer = true;
       document.head.appendChild(s);
     }
@@ -88,7 +88,7 @@
       const l = document.createElement('link');
       l.id = 'home-ui-fix-css';
       l.rel = 'stylesheet';
-      l.href = '/assets/home-ui-fix.css?v=chrome1';
+      l.href = '/assets/home-ui-fix.css?v=contrast2';
       document.head.appendChild(l);
     }
   }
