@@ -23,13 +23,14 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div class="hud"><div class="brand">10 · Abyss Maze<small>PATHFIND</small></div><div class="stats"><a class="btn" href="../index.html">◂ HUB</a><span>SCORE <strong id="sc">0</strong></span><span>BEST <strong id="best">0</strong></span><button class="btn" id="mute" type="button">AUDIO</button></div></div>
 <canvas id="c"></canvas>
 <p class="hint"><strong>How to play:</strong> Swipe or arrow keys. Reach the cyan exit; avoid crimson walls.</p>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (()=>{const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,dpr,score=0;const scEl=document.getElementById('sc'),bestEl=document.getElementById('best');
 try{bestEl.textContent=PeakStore.get('10')||0}catch(e){}
 document.getElementById('mute').onclick=function(){try{Synth.toggleMute(this)}catch(e){}};
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-function addScore(n){score+=n;scEl.textContent=score;try{PeakStore.set('10',score);bestEl.textContent=PeakStore.get('10')}catch(e){}}
+const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1,enemy:1};
+function addScore(n){score+=Math.round(n*D.score);scEl.textContent=score;try{PeakStore.set('10',score);bestEl.textContent=PeakStore.get('10')}catch(e){}}
 const cols=11,rows=15;let grid=[],px=1,py=1,exit={x:0,y:0};
 function gen(){grid=Array.from({length:rows},()=>Array(cols).fill(1));
 function carve(x,y){grid[y][x]=0;const dirs=[[0,-2],[0,2],[-2,0],[2,0]].sort(()=>Math.random()-0.5);dirs.forEach(([dx,dy])=>{const nx=x+dx,ny=y+dy;if(ny>0&&ny<rows-1&&nx>0&&nx<cols-1&&grid[ny][nx]===1){grid[y+dy/2][x+dx/2]=0;carve(nx,ny)}})}
