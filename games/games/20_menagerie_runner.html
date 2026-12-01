@@ -63,7 +63,7 @@ canvas{display:block;width:100%;height:100%}
     <button class="primary" type="button" id="retry">RUN AGAIN</button>
   </div>
 </div>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (()=>{
 const AV=[
@@ -72,7 +72,8 @@ const AV=[
   {id:'SASHA',label:'SASHA',color:'#6E9BFF'},
   {id:'MILO',label:'MILO',color:'#E8B23A'}
 ];
-let selected='REX',running=false,score=0,speed=6,t=0,groundY=0;
+const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1};
+let selected='REX',running=false,score=0,speed=6*D.speed,t=0,groundY=0;
 let py=0,vy=0,duck=false,obs=[],W,H,dpr;
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
 const scEl=document.getElementById('sc'),peakEl=document.getElementById('peak'),pill=document.getElementById('avatarPill');
@@ -84,7 +85,7 @@ function renderAv(target){
   AV.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a.label;b.className=selected===a.id?'active':'';b.onclick=()=>{selected=a.id;pill.textContent=a.label;renderAv('grid');renderAv('grid2')};el.appendChild(b)});
 }
 function spawn(){const kind=Math.random()<0.55?'low':'high';obs.push({x:W+40,kind,w:kind==='low'?28:36,h:kind==='low'?34:28})}
-function start(){document.getElementById('start').classList.remove('open');document.getElementById('end').classList.remove('open');score=0;speed=6;obs=[];py=0;vy=0;duck=false;running=true;scEl.textContent=0;try{Synth.init()}catch(e){}}
+function start(){document.getElementById('start').classList.remove('open');document.getElementById('end').classList.remove('open');score=0;speed=6*D.speed;obs=[];py=0;vy=0;duck=false;running=true;scEl.textContent=0;try{Synth.init()}catch(e){}}
 function die(){running=false;document.getElementById('endTxt').textContent=`${selected} · ${score} pts`;document.getElementById('end').classList.add('open');try{Synth.noise(.18,.12)}catch(e){}}
 function jump(){if(py===0){vy=-12;try{Synth.note(4,.07)}catch(e){}}}
 function frame(){
@@ -93,8 +94,8 @@ function frame(){
   const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a1020');g.addColorStop(1,'#08080C');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.strokeStyle='rgba(34,224,200,.15)';ctx.beginPath();ctx.moveTo(0,groundY);ctx.lineTo(W,groundY);ctx.stroke();
   if(!running)return;
-  speed=6+Math.min(8,score/400);
-  if(Math.random()<0.02+speed*0.002)spawn();
+  speed=(6+Math.min(8,score/400))*D.speed;
+  if(Math.random()<(0.02+speed*0.002)*D.spawn)spawn();
   vy+=0.55;py+=vy;if(py>0){py=0;vy=0}
   const ph=duck&&py===0?22:36;
   const px=W*0.22,pTop=groundY-ph+py;
