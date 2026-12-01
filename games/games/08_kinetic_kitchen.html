@@ -23,15 +23,16 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div class="hud"><div class="brand">08 · Kinetic Kitchen<small>ORDER CHAIN</small></div><div class="stats"><a class="btn" href="../index.html">◂ HUB</a><span>SCORE <strong id="sc">0</strong></span><span>BEST <strong id="best">0</strong></span><button class="btn" id="mute" type="button">AUDIO</button></div></div>
 <canvas id="c"></canvas>
 <p class="hint"><strong>How to play:</strong> Tap ingredients in the order shown before the timer runs out.</p>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (()=>{const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,dpr,score=0;const scEl=document.getElementById('sc'),bestEl=document.getElementById('best');
 try{bestEl.textContent=PeakStore.get('08')||0}catch(e){}
 document.getElementById('mute').onclick=function(){try{Synth.toggleMute(this)}catch(e){}};
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-function addScore(n){score+=n;scEl.textContent=score;try{PeakStore.set('08',score);bestEl.textContent=PeakStore.get('08')}catch(e){}}
+const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1,enemy:1};
+function addScore(n){score+=Math.round(n*D.score);scEl.textContent=score;try{PeakStore.set('08',score);bestEl.textContent=PeakStore.get('08')}catch(e){}}
 let order=[],pan=[],timer=8,state='cook';const pool=['A','B','C','D'];
-function reset(){pan=[];timer=8;state='cook';order=pool.slice(0,3).sort(()=>Math.random()-0.5)}
+function reset(){pan=[];timer=Math.max(4,8/((D&&D.speed)||1));state='cook';order=pool.slice(0,3).sort(()=>Math.random()-0.5)}
 function frame(){requestAnimationFrame(frame);if(state==='cook')timer-=1/60;ctx.fillStyle='rgba(5,5,10,.28)';ctx.fillRect(0,0,W,H);
 ctx.beginPath();ctx.ellipse(W/2,H*0.55,Math.min(120,W*0.35),50,0,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.06)';ctx.fill();ctx.strokeStyle='rgba(34,224,200,.35)';ctx.stroke();
 ctx.fillStyle='rgba(244,244,248,.5)';ctx.font='600 12px Inter';ctx.textAlign='center';ctx.fillText('ORDER: '+order.join(' → '),W/2,H*0.28);ctx.fillText('TIME '+Math.max(0,timer).toFixed(1)+'s',W/2,H*0.34);

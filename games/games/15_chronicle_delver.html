@@ -20,16 +20,17 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </style>
 </head>
 <body>
-<div class="hud"><div class="brand">15 · Chronicle Delver<small>DEPTH LAYERS</small></div><div class="stats"><a class="btn" href="../index.html">◂ HUB</a><span>SCORE <strong id="sc">0</strong></span><span>BEST <strong id="best">0</strong></span><button class="btn" id="mute" type="button">AUDIO</button></div></div>
+<div class="hud"><div class="brand">15 · Chronicle Delver<small>STRATA DIG</small></div><div class="stats"><a class="btn" href="../index.html">◂ HUB</a><span>SCORE <strong id="sc">0</strong></span><span>BEST <strong id="best">0</strong></span><button class="btn" id="mute" type="button">AUDIO</button></div></div>
 <canvas id="c"></canvas>
 <p class="hint"><strong>How to play:</strong> Tap gold artifacts to collect. Clear a layer to go deeper.</p>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (()=>{const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,dpr,score=0,depth=0,artifacts=[],t=0;const scEl=document.getElementById('sc'),bestEl=document.getElementById('best');
 try{bestEl.textContent=PeakStore.get('15')||0}catch(e){}
 document.getElementById('mute').onclick=function(){try{Synth.toggleMute(this)}catch(e){}};
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-function addScore(n){score+=n;scEl.textContent=score;try{PeakStore.set('15',score);bestEl.textContent=PeakStore.get('15')}catch(e){}}
+const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1,enemy:1};
+function addScore(n){score+=Math.round(n*D.score);scEl.textContent=score;try{PeakStore.set('15',score);bestEl.textContent=PeakStore.get('15')}catch(e){}}
 function seed(){artifacts=[];for(let i=0;i<5;i++)artifacts.push({x:Math.random()*W,y:Math.random()*H*0.6+80,got:false,pulse:Math.random()*6})}
 function frame(){requestAnimationFrame(frame);t+=1/60;ctx.fillStyle='rgba(5,5,10,.28)';ctx.fillRect(0,0,W,H);
 for(let i=0;i<4;i++){const y=H*0.25+i*40+Math.sin(t+i)*4;ctx.strokeStyle=`rgba(34,224,200,${0.08+i*0.03})`;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
