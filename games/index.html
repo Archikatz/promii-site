@@ -129,7 +129,7 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
 </div>
 <script src="/games/assets/promii-core.js?v=peak2"></script>
 <script src="/games/assets/promii-logos.js?v=smil2"></script>
-<script src="/assets/promii-arcade-hub.js?v=diff1"></script>
+<script src="/assets/promii-arcade-hub.js?v=diff2"></script>
 <script src="/assets/arcade-rate.js?v=1"></script>
 <script>
 function toggleArcadeSound(){
@@ -145,6 +145,12 @@ function toggleArcadeSound(){
   var b=document.getElementById('btnSound'); if(b) b.textContent=on?'SOUND ON':'SOUND OFF';
 })();
 window.addEventListener('load',function(){if(typeof renderCards==='function')renderCards();});
+window.addEventListener('message',function(e){
+  try{
+    var d=e.data||{};
+    if(d.type==='PROMII_CLOSE_MODAL'||d.type==='promii-close'){ if(typeof closeTheater==='function') closeTheater(); }
+  }catch(err){}
+});
 </script>
 </body>
 </html>
