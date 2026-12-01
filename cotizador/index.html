@@ -66,6 +66,7 @@
 <div data-promii-footer></div>
 </main>
 <script src="/assets/promii-ecosystem.js"></script>
+<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
 <script>
 const SRV=[
 {id:'s01',cat:'spaces',es:'Consultoría espacial / walkthrough',en:'Spatial consult',usd:350,cop:1400000},
@@ -86,7 +87,8 @@ let selected=new Set(['s05']);
 let filter='all';
 const sowId='SOW-'+Date.now().toString(36).toUpperCase();
 function money(u,c){
-  const cur=(window.PromiiOS&&PromiiOS.getCurrency&&PromiiOS.getCurrency())||'USD';
+  const st=(window.PromiiOS&&PromiiOS.getState&&PromiiOS.getState())||{};
+  const cur=st.curr||'USD';
   if(cur==='COP') return new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(c);
   return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(u);
 }
@@ -129,7 +131,9 @@ function copySOW(){ navigator.clipboard&&navigator.clipboard.writeText(build());
  if(p==='libro'){selected.clear();selected.add('s09');}
  if(p==='eventos'){selected.clear();selected.add('s10');selected.add('s11');}
  if(window.PromiiOS) PromiiOS.initShell({});
+ else if(window.PROMII_DRAW_CHROME) PROMII_DRAW_CHROME();
  render();
+ if(window.PromiiOS&&PromiiOS.onChange) PromiiOS.onChange(function(){render();});
 })();
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.18"></canvas>
