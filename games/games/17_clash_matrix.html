@@ -22,7 +22,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </head>
 <body>
 <div class="hud">
-  <div class="brand">17 · Clash Matrix<small>MEP COORDINATION</small></div>
+  <div class="brand">17 · Clash Matrix<small>BIM AUDIT</small></div>
   <div class="stats">
     <a class="btn btn-back-hub" href="../index.html">◂ HUB</a>
     <span>SCORE <strong id="sc">0</strong></span>
@@ -31,8 +31,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   </div>
 </div>
 <canvas id="c"></canvas>
-<p class="hint"><strong>How to play:</strong> Tap red clash cells before time runs out. Clear the grid for bonus.</p>
-<script src="../assets/promii-core.js"></script>
+<p class="hint"><strong>How to play:</strong> Tap clash cells (red pulse) to clear MEP vs structure conflicts. Clear the board.</p>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (() => {
   const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
@@ -45,68 +45,59 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     canvas.width=W*dpr; canvas.height=H*dpr; canvas.style.width=W+'px'; canvas.style.height=H+'px';
     ctx.setTransform(dpr,0,0,dpr,0,0);
   }
+  const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1,enemy:1};
   function addScore(n){
-    score+=n; scEl.textContent=score;
+    score+=Math.round(n*D.score); scEl.textContent=score;
     try{PeakStore.set('17',score);bestEl.textContent=PeakStore.get('17')}catch(e){}
   }
-  let cells=[], t=0, timeLeft=30, started=false;
-  const cols=6, rows=5;
-  function seed(){
+  const cols=6, rows=5; let cells=[], t=0;
+  function rebuild(){
     cells=[];
     for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
-      cells.push({c,r, clash:Math.random()<0.28, cleared:false, pulse:Math.random()*Math.PI*2});
+      cells.push({c,r, clash:Math.random()<(0.28*D.enemy), cleared:false, pulse:Math.random()*Math.PI*2});
     }
-    timeLeft=30; score=0; scEl.textContent=0; started=true;
   }
-  function cellRect(cell){
-    const pad=12, top=70, bw=(W-pad*2)/cols, bh=(H-top-80)/rows;
-    return {x:pad+cell.c*bw+4, y:top+cell.r*bh+4, w:bw-8, h:bh-8};
+  function cellAt(x,y){
+    const pad=16, top=80, bot=H-80;
+    const gw=(W-pad*2)/cols, gh=(bot-top)/rows;
+    const c=Math.floor((x-pad)/gw), r=Math.floor((y-top)/gh);
+    if(c<0||c>=cols||r<0||r>=rows) return null;
+    return cells[r*cols+c];
   }
   function frame(){
     requestAnimationFrame(frame); t+=1/60;
-    if(started) timeLeft=Math.max(0,timeLeft-1/60);
-    ctx.fillStyle='rgba(5,5,10,.3)'; ctx.fillRect(0,0,W,H);
-    ctx.fillStyle='rgba(244,244,248,.5)'; ctx.font='600 13px Inter'; ctx.textAlign='left';
-    ctx.fillText('TIME '+timeLeft.toFixed(1)+'s', 16, 56);
+    ctx.fillStyle='rgba(5,5,10,.35)'; ctx.fillRect(0,0,W,H);
+    const pad=16, top=80, bot=H-80;
+    const gw=(W-pad*2)/cols, gh=(bot-top)/rows;
     cells.forEach(cell=>{
-      const rc=cellRect(cell); cell.pulse+=0.05;
+      const x=pad+cell.c*gw+3, y=top+cell.r*gh+3, w=gw-6, h=gh-6;
       if(cell.cleared){
-        ctx.strokeStyle='rgba(34,224,200,.2)'; ctx.strokeRect(rc.x,rc.y,rc.w,rc.h);
-        return;
+        ctx.strokeStyle='rgba(34,224,200,.25)'; ctx.strokeRect(x,y,w,h); return;
       }
       if(cell.clash){
-        const a=0.35+Math.sin(cell.pulse)*0.2;
-        ctx.fillStyle=`rgba(255,59,48,${a})`;
-        ctx.fillRect(rc.x,rc.y,rc.w,rc.h);
-        ctx.strokeStyle='rgba(255,59,48,.7)';
+        const a=0.4+0.3*Math.sin(t*4+cell.pulse);
+        ctx.fillStyle=`rgba(255,59,48,${a})`; ctx.fillRect(x,y,w,h);
+        ctx.strokeStyle='rgba(255,200,200,.5)'; ctx.strokeRect(x,y,w,h);
       } else {
-        ctx.fillStyle='rgba(255,255,255,.04)';
-        ctx.fillRect(rc.x,rc.y,rc.w,rc.h);
-        ctx.strokeStyle='rgba(244,244,248,.12)';
+        ctx.fillStyle='rgba(47,107,255,.15)'; ctx.fillRect(x,y,w,h);
+        ctx.strokeStyle='rgba(244,244,248,.12)'; ctx.strokeRect(x,y,w,h);
       }
-      ctx.strokeRect(rc.x,rc.y,rc.w,rc.h);
     });
     const left=cells.filter(c=>c.clash&&!c.cleared).length;
-    if(started && (left===0 || timeLeft<=0)){
-      started=false;
-      if(left===0){ addScore(50); try{Synth.note(7,.2)}catch(e){} }
-      else try{Synth.noise(.2,.12)}catch(e){}
-      setTimeout(seed, 1200);
-    }
+    if(left===0){ addScore(50); try{Synth.note(7,.2)}catch(e){} rebuild(); }
   }
   canvas.addEventListener('pointerdown',e=>{
     try{Synth.init()}catch(err){}
-    if(!started) return;
-    cells.forEach(cell=>{
-      if(cell.cleared||!cell.clash) return;
-      const rc=cellRect(cell);
-      if(e.clientX>=rc.x&&e.clientX<=rc.x+rc.w&&e.clientY>=rc.y&&e.clientY<=rc.y+rc.h){
-        cell.cleared=true; addScore(15); try{Synth.note(4,.1)}catch(err){}
-      }
-    });
+    const cell=cellAt(e.clientX,e.clientY);
+    if(!cell||cell.cleared) return;
+    if(cell.clash){
+      cell.cleared=true; addScore(15); try{Synth.note(4,.1)}catch(err){}
+    } else {
+      try{Synth.noise(.1,.08)}catch(err){}
+    }
   });
   addEventListener('resize', resize);
-  resize(); seed(); requestAnimationFrame(frame);
+  resize(); rebuild(); requestAnimationFrame(frame);
 })();
 </script>
 </body>

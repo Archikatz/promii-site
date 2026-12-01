@@ -31,8 +31,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   </div>
 </div>
 <canvas id="c"></canvas>
-<p class="hint"><strong>How to play:</strong> Keys D F J K or tap the four lanes when notes cross the cyan line.</p>
-<script src="../assets/promii-core.js"></script>
+<p class="hint"><strong>How to play:</strong> D F J K (or tap lanes) when notes hit the line. Build towers with accuracy.</p>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (() => {
   const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
@@ -49,63 +49,48 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     score+=n; scEl.textContent=score;
     try{PeakStore.set('02',score);bestEl.textContent=PeakStore.get('02')}catch(e){}
   }
-  const lanes=4, keys=['d','f','j','k'];
-  let notes=[], t=0, speed=2.2, hitFlash=[0,0,0,0];
-  const laneW=()=>Math.min(90, W*0.16);
-  const laneX=i=>{const total=laneW()*lanes; return W/2-total/2+laneW()*(i+.5)};
+  const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1};
+  let notes=[], t=0, speed=2.2*D.speed, hitFlash=[0,0,0,0];
+  const lanes=4; let spawnAcc=0;
   function spawn(){ notes.push({lane:Math.floor(Math.random()*lanes), y:-20, hit:false}); }
-  let spawnAcc=0;
   function frame(){
-    requestAnimationFrame(frame); t+=1/60; spawnAcc+=1/60;
-    if(spawnAcc>Math.max(0.35,0.9-t*0.01)){spawnAcc=0;spawn()}
+    requestAnimationFrame(frame);
+    t+=1/60; spawnAcc+=1/60;
+    if(spawnAcc>Math.max(0.35,0.9-t*0.01)/D.spawn){spawnAcc=0;spawn()}
     ctx.fillStyle='rgba(5,5,10,.3)'; ctx.fillRect(0,0,W,H);
-    const hitY=H*0.78;
+    const laneW=W/lanes; const hitY=H*0.78;
     for(let i=0;i<lanes;i++){
-      const x=laneX(i), w=laneW()*0.7;
-      ctx.fillStyle='rgba(255,255,255,.03)';
-      ctx.fillRect(x-w/2,40,w,H-80);
-      ctx.strokeStyle=hitFlash[i]>0?`rgba(34,224,200,${hitFlash[i]})`:'rgba(244,244,248,.12)';
-      ctx.strokeRect(x-w/2,40,w,H-80);
-      hitFlash[i]=Math.max(0,hitFlash[i]-0.05);
-      ctx.fillStyle='rgba(244,244,248,.4)'; ctx.font='600 12px Inter'; ctx.textAlign='center';
-      ctx.fillText(keys[i].toUpperCase(), x, H-28);
+      ctx.strokeStyle='rgba(244,244,248,.08)'; ctx.beginPath(); ctx.moveTo(i*laneW,0); ctx.lineTo(i*laneW,H); ctx.stroke();
+      if(hitFlash[i]>0){ ctx.fillStyle=`rgba(34,224,200,${hitFlash[i]*.3})`; ctx.fillRect(i*laneW,hitY-20,laneW,40); hitFlash[i]-=0.05; }
     }
-    ctx.strokeStyle='rgba(34,224,200,.45)'; ctx.beginPath(); ctx.moveTo(W*.2,hitY); ctx.lineTo(W*.8,hitY); ctx.stroke();
-    notes=notes.filter(n=>n.y<H+40 && !n.dead);
+    ctx.strokeStyle='rgba(34,224,200,.5)'; ctx.beginPath(); ctx.moveTo(0,hitY); ctx.lineTo(W,hitY); ctx.stroke();
+    notes=notes.filter(n=>n.y<H+40 && !n.miss);
     notes.forEach(n=>{
-      n.y+=speed+t*0.01;
-      const x=laneX(n.lane);
-      const g=ctx.createRadialGradient(x,n.y,2,x,n.y,14);
-      g.addColorStop(0,'rgba(255,255,255,.7)'); g.addColorStop(.5,'rgba(34,224,200,.5)'); g.addColorStop(1,'rgba(34,224,200,0)');
-      ctx.beginPath();ctx.arc(x,n.y,12,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-      if(!n.hit && n.y>hitY+30){n.dead=true; try{Synth.noise(.1,.1)}catch(e){}}
+      n.y+=speed*3;
+      const x=n.lane*laneW+laneW/2;
+      ctx.beginPath(); ctx.arc(x,n.y,12,0,Math.PI*2);
+      ctx.fillStyle=n.hit?'rgba(34,224,200,.3)':'rgba(47,107,255,.8)'; ctx.fill();
+      if(!n.hit && n.y>hitY+30){ n.miss=true; }
     });
   }
-  function tryHit(lane){
+  function hit(lane){
     try{Synth.init()}catch(e){}
     const hitY=H*0.78;
-    let best=null, bestD=40;
+    let best=null, bd=99;
     notes.forEach(n=>{
-      if(n.lane!==lane||n.hit) return;
+      if(n.hit||n.miss||n.lane!==lane) return;
       const d=Math.abs(n.y-hitY);
-      if(d<bestD){bestD=d;best=n}
+      if(d<bd && d<40){ bd=d; best=n; }
     });
     if(best){
-      best.hit=true; best.dead=true;
-      const pts=bestD<12?30:bestD<24?20:10;
-      addScore(pts); hitFlash[lane]=1;
-      try{Synth.note(lane+2,.12)}catch(e){}
-    } else try{Synth.noise(.08,.08)}catch(e){}
+      best.hit=true; const pts=bd<10?20:bd<20?12:6;
+      addScore(Math.round(pts*((D&&D.score)||1))); hitFlash[lane]=1;
+      try{Synth.note(3+lane,.1)}catch(e){}
+    }
   }
-  addEventListener('keydown',e=>{
-    const i=keys.indexOf(e.key.toLowerCase());
-    if(i>=0) tryHit(i);
-  });
-  canvas.addEventListener('pointerdown',e=>{
-    const total=laneW()*lanes; const left=W/2-total/2;
-    const i=Math.floor((e.clientX-left)/laneW());
-    if(i>=0&&i<lanes) tryHit(i);
-  });
+  const keys={d:0,f:1,j:2,k:3};
+  addEventListener('keydown',e=>{ const k=e.key.toLowerCase(); if(k in keys) hit(keys[k]); });
+  canvas.addEventListener('pointerdown',e=>{ hit(Math.min(3,Math.floor(e.clientX/(W/4)))); });
   addEventListener('resize', resize);
   resize(); requestAnimationFrame(frame);
 })();
