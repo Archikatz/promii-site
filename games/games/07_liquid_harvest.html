@@ -23,17 +23,18 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div class="hud"><div class="brand">07 · Liquid Harvest<small>DATA FARM</small></div><div class="stats"><a class="btn" href="../index.html">◂ HUB</a><span>SCORE <strong id="sc">0</strong></span><span>BEST <strong id="best">0</strong></span><button class="btn" id="mute" type="button">AUDIO</button></div></div>
 <canvas id="c"></canvas>
 <p class="hint"><strong>How to play:</strong> Tap empty plots to seed. Tap gold crystals to harvest.</p>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (()=>{const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,dpr,score=0,plots=[];const scEl=document.getElementById('sc'),bestEl=document.getElementById('best');
 try{bestEl.textContent=PeakStore.get('07')||0}catch(e){}
 document.getElementById('mute').onclick=function(){try{Synth.toggleMute(this)}catch(e){}};
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-function addScore(n){score+=n;scEl.textContent=score;try{PeakStore.set('07',score);bestEl.textContent=PeakStore.get('07')}catch(e){}}
+const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1};
+function addScore(n){score+=Math.round(n*D.score);scEl.textContent=score;try{PeakStore.set('07',score);bestEl.textContent=PeakStore.get('07')}catch(e){}}
 function seed(){plots=[];for(let i=0;i<12;i++)plots.push({stage:0,timer:0})}
 function layout(){const cols=4,rows=3,pad=24,top=80;const bw=(W-pad*2)/cols,bh=(H-top-90)/rows;plots.forEach((p,i)=>{const c=i%cols,r=Math.floor(i/cols);p.x=pad+c*bw+8;p.y=top+r*bh+8;p.w=bw-16;p.h=bh-16})}
 function frame(){requestAnimationFrame(frame);ctx.fillStyle='rgba(5,5,10,.28)';ctx.fillRect(0,0,W,H);layout();
-plots.forEach(p=>{if(p.stage>0&&p.stage<3){p.timer+=1/60;if(p.timer>2.2){p.stage++;p.timer=0}}
+plots.forEach(p=>{if(p.stage>0&&p.stage<3){p.timer+=1/60*D.speed;if(p.timer>2.2){p.stage++;p.timer=0}}
 const cols=['rgba(255,255,255,.06)','rgba(47,107,255,.25)','rgba(34,224,200,.35)','rgba(232,178,58,.45)'];
 ctx.fillStyle=cols[p.stage];ctx.strokeStyle='rgba(244,244,248,.15)';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.strokeRect(p.x,p.y,p.w,p.h);
 if(p.stage===3){ctx.beginPath();ctx.arc(p.x+p.w/2,p.y+p.h/2,10,0,Math.PI*2);ctx.fillStyle='rgba(232,178,58,.7)';ctx.fill()}})}
