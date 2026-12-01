@@ -32,12 +32,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </div>
 <canvas id="c"></canvas>
 <p class="hint"><strong>How to play:</strong> Drag / ← → to rotate the pair. Keep both droplets clear of monoliths. Near-misses boost score. Survive the pulse waves.</p>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (() => {
   const canvas = document.getElementById('c');
   const ctx = canvas.getContext('2d');
   let W, H, dpr, running = true, score = 0, t = 0, rot = 0, rotV = 0;
+  const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1};
   const bestEl = document.getElementById('best');
   const scEl = document.getElementById('sc');
   try { bestEl.textContent = PeakStore.get('01') || 0; } catch(e) {}
@@ -55,52 +56,41 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   }
   function spawnMonoliths(){
     monoliths = [];
-    for (let i=0;i<7;i++){
+    for(let i=0;i<8;i++){
       monoliths.push({
         x: Math.random()*W, y: Math.random()*H,
-        w: 18+Math.random()*28, h: 60+Math.random()*100,
-        vx: (Math.random()-.5)*.4, vy: (Math.random()-.5)*.4,
+        w: 28+Math.random()*40, h: 60+Math.random()*90,
+        vx: (Math.random()-.5)*.4*((D&&D.speed)||1), vy: (Math.random()-.5)*.4*((D&&D.speed)||1),
         phase: Math.random()*Math.PI*2
       });
     }
   }
   function drops(){
-    const cx = W/2, cy = H/2;
     const a = pair.a + rot;
     return [
-      { x: cx + Math.cos(a)*pair.r, y: cy + Math.sin(a)*pair.r },
-      { x: cx + Math.cos(a+Math.PI)*pair.r, y: cy + Math.sin(a+Math.PI)*pair.r }
+      {x: W/2 + Math.cos(a)*pair.r, y: H/2 + Math.sin(a)*pair.r},
+      {x: W/2 + Math.cos(a+Math.PI)*pair.r, y: H/2 + Math.sin(a+Math.PI)*pair.r}
     ];
   }
   function drawGlassOrb(x,y,r,hue){
-    const g = ctx.createRadialGradient(x-r*.3,y-r*.35,r*.1,x,y,r);
+    const g = ctx.createRadialGradient(x-r*.3,y-r*.35,1,x,y,r);
     g.addColorStop(0,'rgba(255,255,255,.55)');
-    g.addColorStop(.35,`hsla(${hue},80%,65%,.55)`);
-    g.addColorStop(.75,`hsla(${hue},70%,40%,.25)`);
-    g.addColorStop(1,'rgba(0,0,0,0)');
+    g.addColorStop(.45,`hsla(${hue},70%,55%,.45)`);
+    g.addColorStop(1,`hsla(${hue},70%,40%,0)`);
     ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
-    ctx.beginPath(); ctx.arc(x-r*.25,y-r*.3,r*.28,0,Math.PI*2);
-    ctx.fillStyle='rgba(255,255,255,.35)'; ctx.fill();
-    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
-    ctx.strokeStyle=`hsla(${hue},80%,70%,.5)`; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.strokeStyle=`hsla(${hue},60%,60%,.35)`; ctx.stroke();
   }
   function hit(){
-    try{Synth.noise(.2,.15)}catch(e){}
     running=false;
-    try{ PeakStore.set('01', score); bestEl.textContent = PeakStore.get('01'); }catch(e){}
-    setTimeout(()=>{ score=0; scEl.textContent=0; rot=0; rotV=0; pair.a=0; spawnMonoliths(); particles=[]; running=true; }, 900);
+    try{Synth.noise(.2,.15)}catch(e){}
+    setTimeout(()=>{
+      running=true; score=0; scEl.textContent=0; spawnMonoliths(); particles=[];
+    }, 900);
   }
-  function frame(now){
+  function frame(){
     requestAnimationFrame(frame);
-    if (!W) return;
-    t += 1/60;
+    t += 1/60; rot += rotV; rotV *= 0.94;
     ctx.fillStyle='rgba(5,5,10,.28)'; ctx.fillRect(0,0,W,H);
-    const bg = ctx.createRadialGradient(W/2,H/2,40,W/2,H/2,Math.max(W,H)*.7);
-    bg.addColorStop(0,'rgba(34,224,200,.03)'); bg.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-    rot += rotV; rotV *= .94;
-    pair.a += .01;
-    pair.r = 48 + Math.sin(t*1.4)*6;
     monoliths.forEach(m=>{
       m.x += m.vx; m.y += m.vy; m.phase += .02;
       if (m.x<0||m.x>W) m.vx*=-1;
@@ -124,12 +114,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
           const hitBox = Math.abs(d.x-m.x) < m.w/2+pair.dr*.7 && Math.abs(d.y-m.y) < m.h/2+pair.dr*.7;
           if (hitBox) hit();
           else if (near) {
-            score += 1; scEl.textContent = score;
+            score += Math.round(1*((D&&D.score)||1)); scEl.textContent = score;
             particles.push({x:d.x,y:d.y,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,life:1,hue:168});
           }
         });
       });
-      if (Math.random() < .02) score += 1, scEl.textContent = score;
+      if (Math.random() < .02*((D&&D.spawn)||1)) { score += Math.round(1*((D&&D.score)||1)); scEl.textContent = score; }
     }
     particles = particles.filter(p=>p.life>0);
     particles.forEach(p=>{
