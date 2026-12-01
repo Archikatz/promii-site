@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /analytics/
+Disallow: /acoi/
 
 Sitemap: https://promii.co/sitemap.xml

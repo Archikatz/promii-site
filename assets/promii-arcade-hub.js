@@ -1,25 +1,25 @@
 
 const PROTOCOLS = [
-  {id:'01',title:'01 · DUET GLASS',cat:'Skill & Physics',file:'games/01_duet_glass.html',desc:'Twin orbital droplets in anti-phase. Dodge monoliths.'},
-  {id:'02',title:'02 · RESONANCE KEYS',cat:'Skill & Physics',file:'games/02_resonance_keys.html',desc:'4-lane harmonic codex erecting parametric glass towers.'},
-  {id:'03',title:'03 · GLASS COLLAPSE',cat:'Skill & Physics',file:'games/03_glass_collapse.html',desc:'Ballistic demolition with structural gravity crush.'},
-  {id:'04',title:'04 · AETHER DRIFT',cat:'Skill & Physics',file:'games/04_aether_drift.html',desc:'Buoyant flight; refraction rings multiply your swarm.'},
-  {id:'05',title:'05 · ARCHI-ARCANA',cat:'Skill & Physics',file:'games/05_archi_arcana.html',desc:'Translucent roguelite deck of architectural triads.'},
-  {id:'06',title:'06 · MONOLITH RELIC',cat:'Skill & Physics',file:'games/06_monolith_relic.html',desc:'Rotate prisms to illuminate brutalist sanctuaries.'},
-  {id:'07',title:'07 · LIQUID HARVEST',cat:'Strategy & Sims',file:'games/07_liquid_harvest.html',desc:'Cultivate fractal crystals and trade Lumens.'},
-  {id:'08',title:'08 · KINETIC KITCHEN',cat:'Strategy & Sims',file:'games/08_kinetic_kitchen.html',desc:'Photon synthesis mixing Cyan, Crimson, Cobalt.'},
-  {id:'09',title:'09 · THE ARCHIVIST',cat:'Strategy & Sims',file:'games/09_the_archivist.html',desc:'Magnetic tome sorting by height and pitch.'},
-  {id:'10',title:'10 · ABYSS MAZE',cat:'Strategy & Sims',file:'games/10_abyss_maze.html',desc:'Inertia sphere across walkways above the void.'},
-  {id:'11',title:'11 · PRISM RACER',cat:'Arcade & Party',file:'games/11_prism_racer.html',desc:'Fiber tunnel runner with banking and boosts.'},
-  {id:'12',title:'12 · VOID FLYER',cat:'Arcade & Party',file:'games/12_void_flyer.html',desc:'360° vector flight purging Glitch-Blocks.'},
-  {id:'13',title:'13 · ILLUSION FINDER',cat:'Arcade & Party',file:'games/13_illusion_finder.html',desc:'Spot the forged anomaly between twin plates.'},
-  {id:'14',title:'14 · ANOMALY HUNT',cat:'Arcade & Party',file:'games/14_anomaly_hunt.html',desc:'Tap fading anomalies before they vanish.'},
-  {id:'15',title:'15 · CHRONICLE DELVER',cat:'Arcade & Party',file:'games/15_chronicle_delver.html',desc:'Collect artifacts across harmonic depth layers.'},
-  {id:'16',title:'16 · SLAB TOWER',cat:'Originals & BIM',file:'games/16_slab_tower.html',desc:'Drop cantilevered floor slabs in rhythm.'},
-  {id:'17',title:'17 · CLASH MATRIX',cat:'Originals & BIM',file:'games/17_clash_matrix.html',desc:'BIM MEP vs structural beam audit.'},
-  {id:'18',title:'18 · DROPLET GRAVITY',cat:'Originals & BIM',file:'games/18_droplet_gravity.html',desc:'N-body liquid-glass figure-eight wells.'},
-  {id:'19',title:'19 · PLINTH STRIDER',cat:'Skill & Physics',file:'games/19_plinth_strider.html',desc:'Side-scroller: double-jump, stomp drones, cobalt pads.'},
-  {id:'20',title:'20 · MENAGERIE RUNNER',cat:'Arcade & Party',file:'games/20_menagerie_runner.html',desc:'Endless horizon — Rex, Michi, Sasha or Milo.'}
+  {id:'01',title:'01 · DUET GLASS',cat:'Skill & Physics',diff:'normal',file:'games/01_duet_glass.html',desc:'Twin orbital droplets in anti-phase. Dodge monoliths.'},
+  {id:'02',title:'02 · RESONANCE KEYS',cat:'Skill & Physics',diff:'normal',file:'games/02_resonance_keys.html',desc:'4-lane harmonic codex erecting parametric glass towers.'},
+  {id:'03',title:'03 · GLASS COLLAPSE',cat:'Skill & Physics',diff:'hard',file:'games/03_glass_collapse.html',desc:'Ballistic demolition with structural gravity crush.'},
+  {id:'04',title:'04 · AETHER DRIFT',cat:'Skill & Physics',diff:'normal',file:'games/04_aether_drift.html',desc:'Buoyant flight; refraction rings multiply your swarm.'},
+  {id:'05',title:'05 · ARCHI-ARCANA',cat:'Skill & Physics',diff:'hard',file:'games/05_archi_arcana.html',desc:'Translucent roguelite deck of architectural triads.'},
+  {id:'06',title:'06 · MONOLITH RELIC',cat:'Skill & Physics',diff:'normal',file:'games/06_monolith_relic.html',desc:'Rotate prisms to illuminate brutalist sanctuaries.'},
+  {id:'07',title:'07 · LIQUID HARVEST',cat:'Strategy & Sims',diff:'easy',file:'games/07_liquid_harvest.html',desc:'Cultivate fractal crystals and trade Lumens.'},
+  {id:'08',title:'08 · KINETIC KITCHEN',cat:'Strategy & Sims',diff:'normal',file:'games/08_kinetic_kitchen.html',desc:'Photon synthesis mixing Cyan, Crimson, Cobalt.'},
+  {id:'09',title:'09 · THE ARCHIVIST',cat:'Strategy & Sims',diff:'easy',file:'games/09_the_archivist.html',desc:'Magnetic tome sorting by height and pitch.'},
+  {id:'10',title:'10 · ABYSS MAZE',cat:'Strategy & Sims',diff:'hard',file:'games/10_abyss_maze.html',desc:'Inertia sphere across walkways above the void.'},
+  {id:'11',title:'11 · PRISM RACER',cat:'Arcade & Party',diff:'normal',file:'games/11_prism_racer.html',desc:'Fiber tunnel runner with banking and boosts.'},
+  {id:'12',title:'12 · VOID FLYER',cat:'Arcade & Party',diff:'hard',file:'games/12_void_flyer.html',desc:'360° vector flight purging Glitch-Blocks.'},
+  {id:'13',title:'13 · ILLUSION FINDER',cat:'Arcade & Party',diff:'easy',file:'games/13_illusion_finder.html',desc:'Spot the forged anomaly between twin plates.'},
+  {id:'14',title:'14 · ANOMALY HUNT',cat:'Arcade & Party',diff:'easy',file:'games/14_anomaly_hunt.html',desc:'Tap fading anomalies before they vanish.'},
+  {id:'15',title:'15 · CHRONICLE DELVER',cat:'Arcade & Party',diff:'normal',file:'games/15_chronicle_delver.html',desc:'Collect artifacts across harmonic depth layers.'},
+  {id:'16',title:'16 · SLAB TOWER',cat:'Originals & BIM',diff:'easy',file:'games/16_slab_tower.html',desc:'Drop cantilevered floor slabs in rhythm.'},
+  {id:'17',title:'17 · CLASH MATRIX',cat:'Originals & BIM',diff:'hard',file:'games/17_clash_matrix.html',desc:'BIM MEP vs structural beam audit.'},
+  {id:'18',title:'18 · DROPLET GRAVITY',cat:'Originals & BIM',diff:'hard',file:'games/18_droplet_gravity.html',desc:'N-body liquid-glass figure-eight wells.'},
+  {id:'19',title:'19 · PLINTH STRIDER',cat:'Skill & Physics',diff:'normal',file:'games/19_plinth_strider.html',desc:'Side-scroller: double-jump, stomp drones, cobalt pads.'},
+  {id:'20',title:'20 · MENAGERIE RUNNER',cat:'Arcade & Party',diff:'normal',file:'games/20_menagerie_runner.html',desc:'Endless horizon — Rex, Michi, Sasha or Milo.'}
 ];
 
 let PeakStore = window.PeakStore || {};
@@ -46,7 +46,9 @@ window.PromiiToast = window.PromiiToast || function(msg){
   setTimeout(()=>{el.style.opacity='0'},1800);
 };
 
-let activeCat='ALL', modalOpen=false, hubStars=0;
+let activeCat='ALL', activeDiff='ALL', modalOpen=false, hubStars=0, lastPlayedId=null;
+try { activeDiff = localStorage.getItem('promii_arcade_diff') || 'ALL'; } catch(e) {}
+
 const aliasInput=document.getElementById('curatorAlias');
 if(aliasInput){
   try{aliasInput.value=PeakStore.getAlias()}catch(e){}
@@ -76,24 +78,61 @@ function logoMarkup(id){
   return '<div class="logo-fallback">'+pad+'</div>';
 }
 
+function diffLabel(d){
+  if(d==='easy') return 'EASY';
+  if(d==='hard') return 'HARD';
+  return 'NORMAL';
+}
+
 function renderCards(){
   const grid=document.getElementById('grid');
   if(!grid) return;
-  const list=PROTOCOLS.filter(p=>activeCat==='ALL'||p.cat===activeCat);
+  const list=PROTOCOLS.filter(p=>{
+    if(activeCat!=='ALL' && p.cat!==activeCat) return false;
+    if(activeDiff!=='ALL' && (p.diff||'normal')!==activeDiff) return false;
+    return true;
+  });
   grid.innerHTML=list.map(p=>{
     const peak=(PeakStore.getPeak?PeakStore.getPeak(p.id):(PeakStore.get?PeakStore.get(p.id):0))||0;
-    return '<article class="card" data-id="'+p.id+'" onclick="openTheater(\''+p.id+'\')">'
+    const d=p.diff||'normal';
+    return '<article class="card" data-id="'+p.id+'" data-diff="'+d+'" onclick="openTheater(\''+p.id+'\')">'
       +logoMarkup(p.id)
       +'<div class="card-top"><span class="badge">'+p.cat+'</span>'
+      +'<span class="badge" style="margin-left:6px;opacity:.85">'+diffLabel(d)+'</span>'
       +(peak?'<span class="peak">PEAK '+peak+'</span>':'')
       +'</div><h3>'+p.title+'</h3><p>'+p.desc+'</p>'
       +'<div class="card-cta">PLAY PROTOCOL →</div></article>';
   }).join('');
+  if(!list.length){
+    grid.innerHTML='<p style="color:var(--muted);grid-column:1/-1;text-align:center">No protocols in this filter.</p>';
+  }
 }
 
 function setCat(cat,btn){
   activeCat=cat;
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn[data-filter-type="cat"]').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    if(b.getAttribute('data-cat')===cat) b.classList.add('active');
+  });
+  if(btn && btn.classList) {
+    document.querySelectorAll('.filter-btn').forEach(b=>{
+      if(b.dataset && b.dataset.filterType==='cat') b.classList.remove('active');
+    });
+    // fallback: classic buttons without data attrs
+  }
+  if(btn) {
+    document.querySelectorAll('.filter-btn').forEach(b=>{
+      if(!b.dataset.diff && !b.getAttribute('data-diff')) b.classList.remove('active');
+    });
+    btn.classList.add('active');
+  }
+  renderCards();
+}
+
+function setDiff(diff,btn){
+  activeDiff=diff;
+  try{ localStorage.setItem('promii_arcade_diff', diff); }catch(e){}
+  document.querySelectorAll('.filter-btn[data-diff]').forEach(b=>b.classList.remove('active'));
   if(btn) btn.classList.add('active');
   renderCards();
 }
@@ -101,13 +140,15 @@ function setCat(cat,btn){
 function openTheater(id){
   const p=PROTOCOLS.find(x=>x.id===id); if(!p) return;
   modalOpen=true;
+  lastPlayedId=id;
   const modal=document.getElementById('theater');
   if(!modal) return;
   modal.classList.add('open');
   const frame=document.getElementById('theaterFrame');
   const title=document.getElementById('theaterTitle');
   if(title) title.textContent=p.title;
-  if(frame) frame.src='/games/'+p.file;
+  var diff = activeDiff!=='ALL' ? activeDiff : (p.diff||'normal');
+  if(frame) frame.src='/games/'+p.file+'?diff='+encodeURIComponent(diff);
 }
 
 function closeTheater(){
@@ -116,6 +157,13 @@ function closeTheater(){
   const frame=document.getElementById('theaterFrame');
   if(frame) frame.src='about:blank';
   if(modal) modal.classList.remove('open');
+  // soft prompt to rate after a session
+  if(lastPlayedId && typeof openRate==='function'){
+    try{
+      var skip=sessionStorage.getItem('promii_skip_rate');
+      if(!skip) setTimeout(function(){ openRate(); }, 400);
+    }catch(e){}
+  }
 }
 
 function openRate(){
@@ -129,7 +177,7 @@ function closeRate(){
 function saveHubRating(){
   try{
     const all=JSON.parse(localStorage.getItem('promii_hub_ratings')||'[]');
-    all.push({stars:hubStars,note:(document.getElementById('rateNote')||{}).value||'',ts:Date.now()});
+    all.push({stars:hubStars,note:(document.getElementById('rateNote')||{}).value||'',protocol:lastPlayedId,ts:Date.now()});
     localStorage.setItem('promii_hub_ratings',JSON.stringify(all.slice(-50)));
     PromiiToast('RATING SAVED');
   }catch(e){}
@@ -149,6 +197,7 @@ function closeRank(){ const el=document.getElementById('rankHub'); if(el) el.sty
 
 window.renderCards=renderCards;
 window.setCat=setCat;
+window.setDiff=setDiff;
 window.openTheater=openTheater;
 window.closeTheater=closeTheater;
 window.openRate=openRate;
@@ -156,12 +205,17 @@ window.closeRate=closeRate;
 window.saveHubRating=saveHubRating;
 window.openRank=openRank;
 window.closeRank=closeRank;
+window.PROTOCOLS=PROTOCOLS;
 
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalOpen)closeTheater()});
 const params=new URLSearchParams(location.search);
 if(params.get('protocol')){
   const t=PROTOCOLS.find(p=>p.id===params.get('protocol'));
   if(t) setTimeout(()=>openTheater(t.id),250);
+}
+if(params.get('diff')){
+  activeDiff=params.get('diff');
+  try{localStorage.setItem('promii_arcade_diff',activeDiff)}catch(e){}
 }
 
 const bg=document.getElementById('bgCanvas');
