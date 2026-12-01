@@ -108,32 +108,37 @@ function renderCards(){
   }
 }
 
+function syncFilterUI(){
+  var catBox=document.getElementById('catFilters');
+  if(catBox){
+    catBox.querySelectorAll('.filter-btn').forEach(function(b){
+      var label=(b.textContent||'').trim().toUpperCase();
+      var isAll=label==='ALL';
+      var match=false;
+      if(activeCat==='ALL' && isAll) match=true;
+      else if(activeCat==='Skill & Physics' && label==='SKILL') match=true;
+      else if(activeCat==='Strategy & Sims' && label==='STRATEGY') match=true;
+      else if(activeCat==='Arcade & Party' && label==='PARTY') match=true;
+      else if(activeCat==='Originals & BIM' && label==='BIM') match=true;
+      b.classList.toggle('active', match);
+    });
+  }
+  document.querySelectorAll('.filter-btn[data-diff]').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-diff')===activeDiff);
+  });
+}
+
 function setCat(cat,btn){
   activeCat=cat;
-  document.querySelectorAll('.filter-btn[data-filter-type="cat"]').forEach(b=>b.classList.remove('active'));
-  document.querySelectorAll('.filter-btn').forEach(b=>{
-    if(b.getAttribute('data-cat')===cat) b.classList.add('active');
-  });
-  if(btn && btn.classList) {
-    document.querySelectorAll('.filter-btn').forEach(b=>{
-      if(b.dataset && b.dataset.filterType==='cat') b.classList.remove('active');
-    });
-    // fallback: classic buttons without data attrs
-  }
-  if(btn) {
-    document.querySelectorAll('.filter-btn').forEach(b=>{
-      if(!b.dataset.diff && !b.getAttribute('data-diff')) b.classList.remove('active');
-    });
-    btn.classList.add('active');
-  }
+  syncFilterUI();
+  if(btn){ /* keep click feedback */ }
   renderCards();
 }
 
 function setDiff(diff,btn){
   activeDiff=diff;
   try{ localStorage.setItem('promii_arcade_diff', diff); }catch(e){}
-  document.querySelectorAll('.filter-btn[data-diff]').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  syncFilterUI();
   renderCards();
 }
 
@@ -148,7 +153,7 @@ function openTheater(id){
   const title=document.getElementById('theaterTitle');
   if(title) title.textContent=p.title;
   var diff = activeDiff!=='ALL' ? activeDiff : (p.diff||'normal');
-  if(frame) frame.src='/games/'+p.file+'?diff='+encodeURIComponent(diff);
+  if(frame) frame.src='/games/'+p.file+'?diff='+encodeURIComponent(diff)+'&v=diff2';
 }
 
 function closeTheater(){
@@ -157,7 +162,6 @@ function closeTheater(){
   const frame=document.getElementById('theaterFrame');
   if(frame) frame.src='about:blank';
   if(modal) modal.classList.remove('open');
-  // soft prompt to rate after a session
   if(lastPlayedId && typeof openRate==='function'){
     try{
       var skip=sessionStorage.getItem('promii_skip_rate');
@@ -250,7 +254,7 @@ function loopBg(){
     bctx.beginPath(); bctx.arc(m.x*bw,m.y*bh,m.r,0,Math.PI*2); bctx.fillStyle=m.c; bctx.fill();
   });
 }
-try{renderCards();}catch(e){}
-setTimeout(function(){ try{renderCards();}catch(e){} }, 50);
+try{syncFilterUI();renderCards();}catch(e){}
+setTimeout(function(){ try{syncFilterUI();renderCards();}catch(e){} }, 50);
 setTimeout(function(){ try{renderCards();}catch(e){} }, 400);
 requestAnimationFrame(loopBg);

@@ -1,4 +1,4 @@
-/* Promii Arcade v3 Core - PeakStore + Synth (HypnoSynth) + Share + HiDPI */
+/* Promii Arcade v3 Core - PeakStore + Synth + Share + HiDPI + Difficulty */
 (() => {
   const STORAGE_PEAKS = 'promii_arcade_peaks_v3';
   const STORAGE_BOARD = 'promii_arcade_board_v3';
@@ -13,6 +13,50 @@
     try { localStorage.setItem(key, JSON.stringify(val)); return true; }
     catch (_) { return false; }
   }
+
+  /* —— Difficulty (?diff=easy|normal|hard) —— */
+  function readDiff() {
+    try {
+      var q = new URLSearchParams(location.search).get('diff');
+      if (q === 'easy' || q === 'normal' || q === 'hard') return q;
+    } catch (_) {}
+    try {
+      var s = localStorage.getItem('promii_arcade_diff');
+      if (s === 'easy' || s === 'normal' || s === 'hard') return s;
+    } catch (_) {}
+    return 'normal';
+  }
+  var DIFF_TABLE = {
+    easy:   { id: 'easy',   speed: 0.82, spawn: 0.75, lives: 1.35, score: 0.9,  enemy: 0.75, gravity: 0.88 },
+    normal: { id: 'normal', speed: 1,    spawn: 1,    lives: 1,    score: 1,    enemy: 1,    gravity: 1 },
+    hard:   { id: 'hard',   speed: 1.22, spawn: 1.28, lives: 0.7,  score: 1.15, enemy: 1.3,  gravity: 1.12 }
+  };
+  var _diff = readDiff();
+  window.PROMII_DIFF = _diff;
+  window.PromiiDiff = {
+    id: _diff,
+    get: function () { return DIFF_TABLE[_diff] || DIFF_TABLE.normal; },
+    mul: function (key, base) {
+      var t = this.get();
+      var m = (t[key] != null ? t[key] : 1);
+      return (base == null ? 1 : Number(base)) * m;
+    },
+    label: function () {
+      return _diff === 'easy' ? 'EASY' : (_diff === 'hard' ? 'HARD' : 'NORMAL');
+    },
+    badge: function () {
+      try {
+        if (document.getElementById('promii-diff-badge')) return;
+        var el = document.createElement('div');
+        el.id = 'promii-diff-badge';
+        el.textContent = this.label();
+        el.style.cssText = 'position:fixed;top:10px;right:12px;z-index:40;padding:5px 10px;border-radius:999px;font:700 10px/1 Inter,system-ui;letter-spacing:.12em;background:rgba(34,224,200,.14);border:1px solid rgba(34,224,200,.35);color:#22E0C8;pointer-events:none';
+        document.body.appendChild(el);
+      } catch (_) {}
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { try { PromiiDiff.badge(); } catch (_) {} });
+  else try { PromiiDiff.badge(); } catch (_) {}
 
   window.PromiiToast = (msg) => {
     let el = document.getElementById('promiiToast');
