@@ -23,18 +23,19 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div class="hud"><div class="brand">12 · Void Flyer<small>VECTOR DEFENSE</small></div><div class="stats"><a class="btn" href="../index.html">◂ HUB</a><span>SCORE <strong id="sc">0</strong></span><span>BEST <strong id="best">0</strong></span><button class="btn" id="mute" type="button">AUDIO</button></div></div>
 <canvas id="c"></canvas>
 <p class="hint"><strong>How to play:</strong> WASD / drag to move. Space or tap to pulse. Avoid red nodes.</p>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (()=>{const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,dpr,score=0,px=0.5,py=0.5,bullets=[],enemies=[],t=0,alive=true,keys={};const scEl=document.getElementById('sc'),bestEl=document.getElementById('best');
 try{bestEl.textContent=PeakStore.get('12')||0}catch(e){}
 document.getElementById('mute').onclick=function(){try{Synth.toggleMute(this)}catch(e){}};
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
-function addScore(n){score+=n;scEl.textContent=score;try{PeakStore.set('12',score);bestEl.textContent=PeakStore.get('12')}catch(e){}}
+const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1,enemy:1};
+function addScore(n){score+=Math.round(n*D.score);scEl.textContent=score;try{PeakStore.set('12',score);bestEl.textContent=PeakStore.get('12')}catch(e){}}
 function frame(){requestAnimationFrame(frame);if(!alive)return;t+=1/60;ctx.fillStyle='rgba(5,5,10,.35)';ctx.fillRect(0,0,W,H);
 if(keys.a||keys.ArrowLeft)px=Math.max(0.05,px-0.02);if(keys.d||keys.ArrowRight)px=Math.min(0.95,px+0.02);
 if(keys.w||keys.ArrowUp)py=Math.max(0.05,py-0.02);if(keys.s||keys.ArrowDown)py=Math.min(0.95,py+0.02);
 const x=px*W,y=py*H;const g=ctx.createRadialGradient(x,y,2,x,y,16);g.addColorStop(0,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(34,224,200,0)');ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
-if(Math.random()<0.03)enemies.push({x:Math.random()*W,y:-10,vy:1.5+Math.random()});enemies=enemies.filter(e=>e.y<H+20);
+if(Math.random()<0.03*((D&&D.spawn)||1))enemies.push({x:Math.random()*W,y:-10,vy:(1.5+Math.random())*((D&&D.speed)||1)});enemies=enemies.filter(e=>e.y<H+20);
 enemies.forEach(e=>{e.y+=e.vy;ctx.beginPath();ctx.arc(e.x,e.y,10,0,Math.PI*2);ctx.fillStyle='rgba(255,59,48,.55)';ctx.fill();
 if(Math.hypot(e.x-x,e.y-y)<20){alive=false;try{Synth.noise(.2,.15)}catch(err){}setTimeout(()=>{alive=true;score=0;scEl.textContent=0;enemies=[];t=0},1000)}});
 bullets.forEach(b=>{b.y-=6;ctx.fillStyle='#22E0C8';ctx.fillRect(b.x-2,b.y,4,10)});bullets=bullets.filter(b=>b.y>-10);
