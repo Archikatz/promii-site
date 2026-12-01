@@ -31,8 +31,9 @@
 </head>
 <body style="position:relative" data-engage="1">
 <main class="reader" id="app"><p class="muted" style="padding:16px">Cargando…</p></main>
+<div data-promii-footer></div>
 <script src="scenes.js"></script>
-<script src="/assets/site-shell.js" data-mode="full"></script>
+<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
 <script src="/assets/engagement.js?v=2"></script>
 <script src="episodes-data.js"></script>
 <script>
@@ -56,7 +57,7 @@
       return o+'</figure>';
     }).join('');
     var badge='<span class="chip">WEBTOON</span>';
-    app.innerHTML='<div class="head">'+badge+'<a class="chip" href="./">← Editorial</a><a class="chip" href="/archikatz/">Universo</a><h1>'+esc(L(e.title))+'</h1><p class="muted">'+esc(L(e.summary))+'</p><div class="nav-eps">'+nav+'</div></div>'+panels+'<div class="endbar"><a class="btn" href="./#libros">'+(EN()?'More books':'Más libros')+'</a></div>';
+    app.innerHTML='<div class="head">'+badge+'<a class="chip" href="./">← Editorial</a><a class="chip" href="/archikatz/">Universo</a><h1>'+esc(L(e.title))+'</h1><p class="muted">'+esc(L(e.summary))+'</p><div class="nav-eps">'+nav+'</div></div>'+panels+'<div class="endbar"><a class="btn" href="./">'+(EN()?'More books':'Más libros')+'</a></div>';
     var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in');});},{threshold:0.2});
     app.querySelectorAll('.panel').forEach(function(p){io.observe(p);});
     setTimeout(function(){app.querySelectorAll('.panel').forEach(function(p){if(p.getBoundingClientRect().top<innerHeight)p.classList.add('in');});},30);
