@@ -32,11 +32,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 </div>
 <canvas id="c"></canvas>
 <p class="hint"><strong>How to play:</strong> Drag to pull mass and steer the swarm. Harvest cyan resonance nodes. Avoid total collapse into a single black core.</p>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (() => {
   const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
   let W,H,dpr,score=0, bodies=[], nodes=[], pull=null;
+  const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1};
   const scEl=document.getElementById('sc'), bestEl=document.getElementById('best');
   try{bestEl.textContent=PeakStore.get('18')||0}catch(e){}
   document.getElementById('mute').onclick=function(){try{Synth.toggleMute(this)}catch(e){}};
@@ -50,7 +51,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     bodies=[];
     for(let i=0;i<14;i++) bodies.push({
       x:W*.3+Math.random()*W*.4, y:H*.3+Math.random()*H*.4,
-      vx:(Math.random()-.5)*.6, vy:(Math.random()-.5)*.6,
+      vx:(Math.random()-.5)*.6*D.speed, vy:(Math.random()-.5)*.6*D.speed,
       m: .8+Math.random()*1.4, r:0
     });
     nodes=[];
@@ -68,7 +69,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   function frame(){
     requestAnimationFrame(frame);
     ctx.fillStyle='rgba(5,5,10,.22)'; ctx.fillRect(0,0,W,H);
-    const G=0.035;
+    const G=0.035*D.speed;
     for(let i=0;i<bodies.length;i++){
       for(let j=i+1;j<bodies.length;j++){
         const a=bodies[i], b=bodies[j];
@@ -109,7 +110,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       ctx.strokeStyle='rgba(232,178,58,.6)';ctx.stroke();
       bodies.forEach(b=>{
         if(Math.hypot(b.x-n.x,b.y-n.y)<b.r+n.r+4){
-          score+=10; scEl.textContent=score;
+          score+=Math.round(10*D.score); scEl.textContent=score;
           n.x=Math.random()*W; n.y=Math.random()*H;
           try{Synth.note(5,.1)}catch(e){}
           try{PeakStore.set('18',score);bestEl.textContent=PeakStore.get('18')}catch(e){}
@@ -122,7 +123,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     let clustered=bodies.filter(b=>Math.hypot(b.x-cx,b.y-cy)<40).length;
     if(clustered>bodies.length*.75){
       ctx.fillStyle='rgba(255,59,48,.08)'; ctx.fillRect(0,0,W,H);
-      if(Math.random()<.02){ score=Math.max(0,score-5); scEl.textContent=score; try{Synth.noise(.15,.1)}catch(e){} }
+      if(Math.random()<.02*D.spawn){ score=Math.max(0,score-Math.round(5*D.score)); scEl.textContent=score; try{Synth.noise(.15,.1)}catch(e){} }
     }
   }
   canvas.addEventListener('pointerdown',e=>{ pull={x:e.clientX,y:e.clientY}; try{Synth.init()}catch(err){} });
