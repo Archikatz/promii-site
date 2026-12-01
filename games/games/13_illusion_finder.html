@@ -50,7 +50,7 @@ html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text)
   </div>
 </div>
 <p class="hint"><strong>How to play:</strong> Two plates should match. One cell is wrong (color or spin). Tap the anomaly on the right plate. Motions are intentional — trust the mismatch, not the dizziness.</p>
-<script src="../assets/promii-core.js"></script>
+<script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (() => {
   const c = document.getElementById('fx'), ctx = c.getContext('2d');
@@ -74,6 +74,7 @@ html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text)
 })();
 
 let score = 0, anomalyIdx = 0;
+const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1};
 const scoreEl = document.getElementById('score');
 const flash = document.getElementById('flash');
 document.getElementById('muteBtn').onclick = function(){ Synth.toggleMute(this); };
@@ -104,7 +105,7 @@ function newAudit(){
       d.onclick = () => {
         try { Synth.init(); } catch(e) {}
         if (i === anomalyIdx) {
-          score++; scoreEl.textContent = score;
+          score += Math.round(1*((D&&D.score)||1)); scoreEl.textContent = score;
           try { PeakStore.set('13', score); } catch(e) {}
           try { Synth.note(6, 0.22); } catch(e) {}
           flash.className = 'flash okflash on';
