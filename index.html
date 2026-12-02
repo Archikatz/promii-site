@@ -134,21 +134,21 @@
         <div class="hf-eyebrow">CONTACT</div>
         <h2 class="hf-h2" data-i18n-es="Escríbeme — nombre y correo requeridos" data-i18n-en="Write to me — name and email required">Escríbeme — nombre y correo requeridos</h2>
         <p class="hf-sub" style="margin-bottom:18px" data-i18n-es="Sin spam. Solo proyectos y oportunidades. CV completo bajo solicitud." data-i18n-en="No spam. Projects and opportunities only. Full CV on request.">Sin spam. Solo proyectos y oportunidades. CV completo bajo solicitud.</p>
-        <form id="hfContactForm" style="display:grid;gap:12px" onsubmit="return window.__promiiContactSubmit(event)">
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600">Nombre *
-            <input class="hf-input" name="name" required autocomplete="name">
+        <form id="hfContactForm" style="display:grid;gap:12px" novalidate>
+          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Nombre *" data-i18n-en="Name *">Nombre *</span>
+            <input class="hf-input" id="hfName" name="name" required autocomplete="name" aria-required="true" minlength="2" maxlength="120">
           </label>
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600">Correo *
-            <input class="hf-input" type="email" name="email" required autocomplete="email">
+          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Correo *" data-i18n-en="Email *">Correo *</span>
+            <input class="hf-input" id="hfEmail" type="email" name="email" required autocomplete="email" aria-required="true" inputmode="email">
           </label>
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600">Mensaje
-            <textarea class="hf-input" name="message" rows="4"></textarea>
+          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Mensaje" data-i18n-en="Message">Mensaje</span>
+            <textarea class="hf-input" id="hfMessage" name="message" rows="4" maxlength="4000"></textarea>
           </label>
           <div class="hf-cta-row">
             <button type="submit" class="hf-btn-mag" data-i18n-es="Enviar →" data-i18n-en="Send →">Enviar →</button>
             <a class="hf-btn-outline" href="https://wa.me/573160570258" target="_blank" rel="noopener">WhatsApp</a>
           </div>
-          <p id="hfContactMsg" style="font-size:13px;color:var(--hf-muted);margin:0"></p>
+          <p id="hfContactMsg" role="status" aria-live="polite" style="font-size:13px;color:var(--hf-muted);margin:0"></p>
         </form>
       </div>
     </section>
@@ -169,18 +169,44 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="/assets/promii-ecosystem.js?v=chrome3"></script>
+  <script src="/assets/promii-validate.js?v=1"></script>
   <script src="/assets/promii-hyperfluid-config.js"></script>
   <script src="/assets/promii-hyperfluid-engine.js"></script>
   <script>
-  window.__promiiContactSubmit=function(e){
-    e.preventDefault();
-    var f=e.target, name=(f.name.value||'').trim(), email=(f.email.value||'').trim(), msg=(f.message.value||'').trim();
-    if(!name||!email){document.getElementById('hfContactMsg').textContent='Nombre y correo son requeridos.';return false;}
-    var body='Nombre: '+name+'\nCorreo: '+email+'\n\n'+msg;
-    window.location.href='mailto:hi@promii.co?subject='+encodeURIComponent('Contacto promii.co — '+name)+'&body='+encodeURIComponent(body);
-    document.getElementById('hfContactMsg').textContent='Abriendo tu cliente de correo…';
-    return false;
-  };
+  (function(){
+    var form=document.getElementById('hfContactForm');
+    if(!form) return;
+    var nameEl=document.getElementById('hfName');
+    var emailEl=document.getElementById('hfEmail');
+    var msgEl=document.getElementById('hfMessage');
+    var statusEl=document.getElementById('hfContactMsg');
+    if(window.PromiiValidate){
+      PromiiValidate.bindLive(nameEl,'name');
+      PromiiValidate.bindLive(emailEl,'email');
+    }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var data=null;
+      if(window.PromiiValidate){
+        data=PromiiValidate.validateContact({
+          nameEl:nameEl, emailEl:emailEl, msgEl:msgEl, statusEl:statusEl, requireMessage:false
+        });
+      } else {
+        var name=(nameEl.value||'').trim(), email=(emailEl.value||'').trim();
+        if(!name||!email||email.indexOf('@')<1){
+          statusEl.textContent='Nombre y correo válidos son requeridos.';
+          statusEl.style.color='#e0533c';
+          return;
+        }
+        data={name:name,email:email,message:(msgEl.value||'').trim()};
+      }
+      if(!data) return;
+      statusEl.style.color='';
+      statusEl.textContent=window.PromiiValidate?PromiiValidate.msg('sending'):'Abriendo tu cliente de correo…';
+      var body='Nombre: '+data.name+'\nCorreo: '+data.email+'\n\n'+(data.message||'');
+      window.location.href='mailto:hi@promii.co?subject='+encodeURIComponent('Contacto promii.co — '+data.name)+'&body='+encodeURIComponent(body);
+    });
+  })();
   (function(){
     function applyTheme(t){
       var dark=t==='dark';
