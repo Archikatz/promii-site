@@ -28,18 +28,18 @@ main,.prm-container,.book-layout,.cfg{position:relative;z-index:3}
 </head>
 <body style="position:relative" data-vertical="press">
 <div class="prm-topbar" style="position:relative;z-index:20"><div class="prm-topbar-inner">
-<a class="prm-brand" href="/editorial/"><span class="prm-dot"></span><span>ARCHIKATZ PRESS</span></a>
+<a class="prm-brand" href="/editorial/"><span class="prm-dot"></span><span data-i18n-es="ARCHIKATZ PRESS" data-i18n-en="ARCHIKATZ PRESS">ARCHIKATZ PRESS</span></a>
 <nav class="prm-nav-links">
 <a href="/editorial/">← Editorial</a>
-<a href="/editorial/tu-libro.html" class="active">Tu Libro</a>
-<a href="/cotizador/?preset=libro">Cotizar</a>
+<a href="/editorial/tu-libro.html" class="active" data-i18n-es="Tu Libro" data-i18n-en="Your Book">Tu Libro</a>
+<a href="/cotizador/?preset=libro" data-i18n-es="Cotizar" data-i18n-en="Quote">Cotizar</a>
 </nav>
 <div class="prm-toggles"><div class="prm-switch-pill"><button type="button" data-lang-btn="es" class="active">ES</button><button type="button" data-lang-btn="en">EN</button></div></div>
 </div></div>
 <main class="prm-container" style="position:relative;z-index:3;padding-top:28px;padding-bottom:60px">
 <div class="cad-eyebrow">PRESS · 3D CONFIGURATOR</div>
-<h1 class="prm-h1">Diseña tu libro digital o impreso</h1>
-<p class="prm-lead">Preview 3D en vivo, estimado transparente y brief por WhatsApp. 100% de regalías para el autor.</p>
+<h1 class="prm-h1" data-i18n-es="Diseña tu libro digital o impreso" data-i18n-en="Design your digital or print book">Diseña tu libro digital o impreso</h1>
+<p class="prm-lead" data-i18n-es="Preview 3D en vivo, estimado transparente y brief por WhatsApp. 100% de regalías para el autor." data-i18n-en="Live 3D preview, transparent estimate, and WhatsApp brief. 100% royalties to the author.">Preview 3D en vivo, estimado transparente y brief por WhatsApp. 100% de regalías para el autor.</p>
 <div class="book-layout">
   <div class="book-3d">
     <div class="book">
@@ -56,32 +56,32 @@ main,.prm-container,.book-layout,.cfg{position:relative;z-index:3}
     </div>
   </div>
   <div class="cfg glass-card" style="padding:20px">
-    <label>Título</label>
+    <label data-i18n-es="Título" data-i18n-en="Title">Título</label>
     <input id="title" placeholder="Nombre de tu obra" oninput="sync()">
-    <label>Páginas</label>
+    <label data-i18n-es="Páginas" data-i18n-en="Pages">Páginas</label>
     <input id="pages" type="number" min="40" max="600" value="160" oninput="sync()">
-    <label>Idioma</label>
+    <label data-i18n-es="Idioma" data-i18n-en="Language">Idioma</label>
     <select id="lang" onchange="sync()"><option value="ES">Español</option><option value="EN">English</option><option value="BI">Bilingüe</option></select>
-    <label>Formato</label>
+    <label data-i18n-es="Formato" data-i18n-en="Format">Formato</label>
     <div class="opt" id="fmt">
-      <button type="button" class="btn-prm-ghost on" data-v="digital" onclick="pickFmt(this)">Digital</button>
-      <button type="button" class="btn-prm-ghost" data-v="print" onclick="pickFmt(this)">Impreso + Digital</button>
+      <button type="button" class="btn-prm-ghost on" data-v="digital" onclick="pickFmt(this)" data-i18n-es="Digital" data-i18n-en="Digital">Digital</button>
+      <button type="button" class="btn-prm-ghost" data-v="print" onclick="pickFmt(this)" data-i18n-es="Impreso + Digital" data-i18n-en="Print + Digital">Impreso + Digital</button>
     </div>
-    <label>Extras</label>
+    <label data-i18n-es="Extras" data-i18n-en="Extras">Extras</label>
     <div class="opt">
-      <button type="button" class="btn-prm-ghost" id="xArt" onclick="this.classList.toggle('on');sync()">Ilustraciones</button>
-      <button type="button" class="btn-prm-ghost" id="xWeb" onclick="this.classList.toggle('on');sync()">Landing autor</button>
+      <button type="button" class="btn-prm-ghost" id="xArt" onclick="this.classList.toggle('on');sync()" data-i18n-es="Ilustraciones" data-i18n-en="Illustrations">Ilustraciones</button>
+      <button type="button" class="btn-prm-ghost" id="xWeb" onclick="this.classList.toggle('on');sync()" data-i18n-es="Landing autor" data-i18n-en="Author landing">Landing autor</button>
     </div>
     <div class="price-box glass-card">
       <div class="big" id="price">US$590</div>
       <div id="priceNote" style="font-size:12px;color:var(--ink-muted)">Solo digital</div>
       <div style="font-size:11px;margin-top:6px;opacity:.7">Ticket <span id="ticket"></span></div>
     </div>
-    <label style="margin-top:14px">Nombre *</label>
+    <label style="margin-top:14px" data-i18n-es="Nombre *" data-i18n-en="Name *">Nombre *</label>
     <input id="cName" placeholder="Tu nombre">
-    <label>Email *</label>
+    <label data-i18n-es="Email *" data-i18n-en="Email *">Email *</label>
     <input id="cMail" type="email" placeholder="tu@email.com">
-    <button type="button" class="btn-prm" data-hf-magnetic="0.28" style="width:100%;justify-content:center;margin-top:14px" onclick="send()">Solicitar por WhatsApp →</button>
+    <button type="button" class="btn-prm" data-hf-magnetic="0.28" style="width:100%;justify-content:center;margin-top:14px" onclick="send()" data-i18n-es="Solicitar por WhatsApp →" data-i18n-en="Request via WhatsApp →">Solicitar por WhatsApp →</button>
   </div>
 </div>
 <div data-promii-footer></div>
