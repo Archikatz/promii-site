@@ -32,10 +32,10 @@
 </head>
 <body style="position:relative" data-vertical="growth">
 <div class="prm-topbar" style="position:relative;z-index:20"><div class="prm-topbar-inner">
-<a class="prm-brand" href="/servicios/"><span class="prm-dot"></span><span>COTIZADOR PROMII</span></a>
+<a class="prm-brand" href="/servicios/"><span class="prm-dot"></span><span data-i18n-es="COTIZADOR PROMII" data-i18n-en="PROMII QUOTE">COTIZADOR PROMII</span></a>
 <nav class="prm-nav-links">
 <a href="/servicios/">← Hub</a>
-<a href="/cotizador/" class="active">Cotizador</a>
+<a href="/cotizador/" class="active" data-i18n-es="Cotizador" data-i18n-en="Quote">Cotizador</a>
 <a href="/servicios/growth.html">Growth</a>
 <a href="/remodeling/">Remodeling</a>
 </nav>
@@ -46,8 +46,8 @@
 </div></div>
 <main class="prm-container" style="position:relative;z-index:3;padding-top:28px;padding-bottom:60px">
 <div class="cad-eyebrow">S-06 · 12 PRODUCTIZED SERVICES</div>
-<h1 class="prm-h1">Estimador maestro · SOW en vivo</h1>
-<p class="prm-lead">Selecciona servicios, aplica bundles y envía alcance por WhatsApp o email. USD ↔ COP.</p>
+<h1 class="prm-h1" data-i18n-es="Estimador maestro · SOW en vivo" data-i18n-en="Master estimator · live SOW">Estimador maestro · SOW en vivo</h1>
+<p class="prm-lead" data-i18n-es="Selecciona servicios, aplica bundles y envía alcance por WhatsApp o email. USD ↔ COP." data-i18n-en="Pick services, apply bundles, and send scope via WhatsApp or email. USD ↔ COP.">Selecciona servicios, aplica bundles y envía alcance por WhatsApp o email. USD ↔ COP.</p>
 <div class="cat-tabs" id="cats"></div>
 <div class="sow-grid">
 <div id="srvList"></div>
@@ -55,12 +55,12 @@
 <div style="font-size:11px;letter-spacing:.12em;opacity:.7;margin-bottom:8px">LIVE SOW</div>
 <div class="total" id="totalLine">US$0</div>
 <ul id="selList" style="list-style:none;padding:0;margin:0 0 12px;font-size:12px"></ul>
-<p style="font-size:11px;opacity:.65;margin:0 0 10px">Rango estimado: <span id="rangeTotal">—</span></p>
-<input class="term-input" id="cName" placeholder="Nombre *">
+<p style="font-size:11px;opacity:.65;margin:0 0 10px"><span data-i18n-es="Rango estimado:" data-i18n-en="Estimated range:">Rango estimado:</span> <span id="rangeTotal">—</span></p>
+<input class="term-input" id="cName" placeholder="Nombre *" data-i18n-es="Nombre *" data-i18n-en="Name *">
 <input class="term-input" id="cEmail" type="email" placeholder="Email *">
-<button type="button" class="btn-sow" data-hf-magnetic="0.28" onclick="send('wa')">Enviar por WhatsApp</button>
-<button type="button" class="btn-alt" onclick="send('mail')">Enviar por Email</button>
-<button type="button" class="btn-alt" onclick="copySOW()">Copiar SOW</button>
+<button type="button" class="btn-sow" data-hf-magnetic="0.28" onclick="send('wa')" data-i18n-es="Enviar por WhatsApp" data-i18n-en="Send via WhatsApp">Enviar por WhatsApp</button>
+<button type="button" class="btn-alt" onclick="send('mail')" data-i18n-es="Enviar por Email" data-i18n-en="Send via Email">Enviar por Email</button>
+<button type="button" class="btn-alt" onclick="copySOW()" data-i18n-es="Copiar SOW" data-i18n-en="Copy SOW">Copiar SOW</button>
 </aside>
 </div>
 <div data-promii-footer></div>
@@ -82,10 +82,11 @@ const SRV=[
 {id:'s11',cat:'moments',es:'Webinar system',en:'Webinar',usd:780,cop:3120000},
 {id:'s12',cat:'lab',es:'Advisory / brand lab',en:'Advisory',usd:650,cop:2600000}
 ];
-const CATS=[{id:'all',es:'Todos'},{id:'spaces',es:'Spaces/BIM'},{id:'growth',es:'Growth'},{id:'press',es:'Press'},{id:'moments',es:'Moments'},{id:'lab',es:'Lab'}];
+const CATS=[{id:'all',es:'Todos',en:'All'},{id:'spaces',es:'Spaces/BIM',en:'Spaces/BIM'},{id:'growth',es:'Growth',en:'Growth'},{id:'press',es:'Press',en:'Press'},{id:'moments',es:'Moments',en:'Moments'},{id:'lab',es:'Lab',en:'Lab'}];
 let selected=new Set(['s05']);
 let filter='all';
 const sowId='SOW-'+Date.now().toString(36).toUpperCase();
+function lang(){ try{ return (localStorage.getItem('promii_lang')||document.documentElement.lang||'es').slice(0,2);}catch(e){return 'es'} }
 function money(u,c){
   const st=(window.PromiiOS&&PromiiOS.getState&&PromiiOS.getState())||{};
   const cur=st.curr||'USD';
@@ -93,9 +94,10 @@ function money(u,c){
   return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(u);
 }
 function render(){
-  document.getElementById('cats').innerHTML=CATS.map(c=>`<button type="button" class="cat-tab${filter===c.id?' active':''}" onclick="filterCat('${c.id}',this)">${c.es}</button>`).join('');
+  const L=lang();
+  document.getElementById('cats').innerHTML=CATS.map(c=>`<button type="button" class="cat-tab${filter===c.id?' active':''}" onclick="filterCat('${c.id}',this)">${L==='en'?(c.en||c.es):c.es}</button>`).join('');
   const list=SRV.filter(s=>filter==='all'||s.cat===filter);
-  document.getElementById('srvList').innerHTML=list.map(s=>`<div class="srv${selected.has(s.id)?' selected':''}" onclick="toggle('${s.id}')"><div class="srv-title">${s.es}</div><div class="srv-desc">${money(s.usd,s.cop)}</div></div>`).join('');
+  document.getElementById('srvList').innerHTML=list.map(s=>`<div class="srv${selected.has(s.id)?' selected':''}" onclick="toggle('${s.id}')"><div class="srv-title">${L==='en'?s.en:s.es}</div><div class="srv-desc">${money(s.usd,s.cop)}</div></div>`).join('');
   const rows=SRV.filter(s=>selected.has(s.id));
   let netU=rows.reduce((a,s)=>a+s.usd,0), netC=rows.reduce((a,s)=>a+s.cop,0);
   let disc=0;
@@ -103,7 +105,7 @@ function render(){
   if(rows.length>=5) disc=0.12;
   netU*=(1-disc); netC*=(1-disc);
   document.getElementById('totalLine').textContent=money(netU,netC);
-  document.getElementById('selList').innerHTML=rows.map(r=>`<li style="display:flex;justify-content:space-between;padding:4px 0"><span>${r.es}</span><strong style="color:#22E0C8">${money(r.usd,r.cop)}</strong></li>`).join('');
+  document.getElementById('selList').innerHTML=rows.map(r=>`<li style="display:flex;justify-content:space-between;padding:4px 0"><span>${L==='en'?r.en:r.es}</span><strong style="color:#22E0C8">${money(r.usd,r.cop)}</strong></li>`).join('');
   document.getElementById('rangeTotal').textContent=money(netU*0.95,netC*0.95)+' – '+money(netU*1.12,netC*1.12);
   window.__sow={rows,netU,netC,disc};
 }
@@ -113,12 +115,13 @@ function build(){
  const name=document.getElementById('cName').value.trim()||'Cliente';
  const email=document.getElementById('cEmail').value.trim()||'—';
  const s=window.__sow||{rows:[],netU:0,netC:0,disc:0};
- return ['PROMII SOW '+sowId,'Servicios:'].concat(s.rows.map(r=>' - '+r.es+' '+money(r.usd,r.cop))).concat(['Descuento: -'+Math.round((s.disc||0)*100)+'%','Cliente: '+name+' · '+email]).join('\n');
+ const L=lang();
+ return ['PROMII SOW '+sowId,'Servicios:'].concat(s.rows.map(r=>' - '+(L==='en'?r.en:r.es)+' '+money(r.usd,r.cop))).concat(['Descuento: -'+Math.round((s.disc||0)*100)+'%','Cliente: '+name+' · '+email]).join('\n');
 }
 function send(ch){
  const name=document.getElementById('cName').value.trim();
  const email=document.getElementById('cEmail').value.trim();
- if(!name||!email){alert('Nombre y email son requeridos');return;}
+ if(!name||!email){alert(lang()==='en'?'Name and email are required':'Nombre y email son requeridos');return;}
  const t=build();
  if(window.PromiiOS){ ch==='wa'?PromiiOS.openWhatsApp(t):PromiiOS.openMail('['+sowId+'] SOW',t);}
  else if(ch==='wa') window.open('https://wa.me/573160570258?text='+encodeURIComponent(t),'_blank');
@@ -134,6 +137,7 @@ function copySOW(){ navigator.clipboard&&navigator.clipboard.writeText(build());
  else if(window.PROMII_DRAW_CHROME) PROMII_DRAW_CHROME();
  render();
  if(window.PromiiOS&&PromiiOS.onChange) PromiiOS.onChange(function(){render();});
+ document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(render, 50); }); });
 })();
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.18"></canvas>
