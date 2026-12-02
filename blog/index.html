@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es" data-theme="dark" data-title-en="Promii Blog · AEC Tech & Systems">
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('promii-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
@@ -35,21 +35,14 @@ h1{font:700 clamp(32px,6vw,48px)/1.05 "Playfair Display",serif;margin:10px 0 8px
 html[data-theme="light"] body{background:#eef2fa;color:#12151c}
 html[data-theme="light"] .lead,html[data-theme="light"] .card p,html[data-theme="light"] .article .body{color:#5a6270}
 html[data-theme="light"] .card{background:#fff;border-color:rgba(0,0,0,.08)}
-html[data-theme="light"] :root,html[data-theme="light"]{--line:rgba(0,0,0,.1);--muted:#5a6270}
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="kicker" data-i18n-es="AEC Tech · Sistemas · B2B" data-i18n-en="AEC Tech · Systems · B2B">AEC Tech · Sistemas · B2B</div>
   <h1 data-i18n-es="Bitácora & Insights" data-i18n-en="Logbook & Insights">Bitácora & Insights</h1>
-  <p data-i18n-es="Ensayos técnicos AEC: BIM, IA, normativa NYC y sistemas de producción. El universo creativo ArchiKatz vive en" data-i18n-en="Technical AEC essays: BIM, AI, NYC code, and production systems. For the ArchiKatz creative universe, go to">Ensayos técnicos AEC: BIM, IA, normativa NYC y sistemas de producción. El universo creativo ArchiKatz vive en <a href="/editorial/" style="color:var(--blue)" data-i18n-es="Editorial →" data-i18n-en="Editorial →">Editorial →</a></p>
-  <div class="bar">
-    <button type="button" class="chip on" data-filter="all">All</button>
-    <button type="button" class="chip" data-filter="bim">BIM</button>
-    <button type="button" class="chip" data-filter="ai">IA</button>
-    <button type="button" class="chip" data-filter="ops">Ops</button>
-    <button type="button" class="chip" data-filter="code">Code</button>
-  </div>
+  <p class="lead" data-i18n-es="Ensayos técnicos AEC: BIM, IA, normativa NYC y sistemas de producción. El universo creativo ArchiKatz vive en" data-i18n-en="Technical AEC essays: BIM, AI, NYC code, and production systems. For the ArchiKatz creative universe, go to">Ensayos técnicos AEC: BIM, IA, normativa NYC y sistemas de producción. El universo creativo ArchiKatz vive en <a href="/editorial/" style="color:var(--blue)">Editorial →</a></p>
+  <div class="bar" id="filters"></div>
   <div class="grid" id="list"></div>
   <article class="article" id="article">
     <button type="button" class="back" id="backBtn" data-i18n-es="← Todas las entradas" data-i18n-en="← All entries">← Todas las entradas</button>
@@ -64,37 +57,58 @@ html[data-theme="light"] :root,html[data-theme="light"]{--line:rgba(0,0,0,.1);--
   <div data-promii-footer></div>
 </main>
 <script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
+<script src="/blog/posts.js"></script>
 <script>
-const POSTS=[
-{id:'p1',tag:'bim',title:'LOD 300–400 sin drama',meta:'BIM · 2026',body:'Cómo definir paquetes LOD por disciplina, checkpoints y QA antes de emitir sets. El truco no es el software: es el contrato de información.'},
-{id:'p2',tag:'ai',title:'Prompts C.O.T.A. en obra digital',meta:'IA · 2026',body:'Contexto, Objetivo, Tarea, Auditor. Un marco simple para que Claude/GPT no inventen normas ni medidas.'},
-{id:'p3',tag:'code',title:'NYC DOB: checklist operativo',meta:'Code · 2026',body:'Lo que siempre se olvida en filings multifamily: zoning summary, egress diagrams, energy code path y coordination notes.'},
-{id:'p4',tag:'ops',title:'Remote A/E studio: margen real',meta:'Ops · 2026',body:'Estructura de squads, SOPs en Notion y dónde mete margen la IA sin bajar calidad LOD.'},
-{id:'p5',tag:'ai',title:'Scan-to-BIM con punto nube',meta:'BIM · IA · 2026',body:'De nube a modelo usable: limpieza, clasificación, tolerancia y cuándo NO automatizar.'}
-];
-const WIKI=['LOD','NYC DOB','NSR-10','Dynamo','Scan-to-BIM','SOW','Pay on Approval','GoHighLevel','n8n','MCP'];
-const list=document.getElementById('list');
-const article=document.getElementById('article');
-function render(filter){
-  list.innerHTML=POSTS.filter(p=>filter==='all'||p.tag===filter).map(p=>
-    `<button type="button" class="card" data-id="${p.id}"><div class="meta">${p.meta}</div><h3>${p.title}</h3><p>${p.body.slice(0,110)}…</p></button>`
-  ).join('');
-}
-render('all');
-document.querySelectorAll('.chip[data-filter]').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.chip[data-filter]').forEach(x=>x.classList.remove('on'));
-  b.classList.add('on'); render(b.dataset.filter); article.classList.remove('open'); list.style.display='grid';
-}));
-list.addEventListener('click',e=>{
-  const card=e.target.closest('[data-id]'); if(!card)return;
-  const p=POSTS.find(x=>x.id===card.dataset.id); if(!p)return;
-  document.getElementById('aMeta').textContent=p.meta;
-  document.getElementById('aTitle').textContent=p.title;
-  document.getElementById('aBody').textContent=p.body;
-  list.style.display='none'; article.classList.add('open');
-});
-document.getElementById('backBtn').onclick=()=>{article.classList.remove('open');list.style.display='grid';};
-document.getElementById('wiki').innerHTML=WIKI.map(w=>`<span class="chip">${w}</span>`).join('');
+(function(){
+  var POSTS = window.PROMII_POSTS || [];
+  var filters = ['all','bim','ai','ops','code'];
+  var labels = {all:'All',bim:'BIM',ai:'IA',ops:'Ops',code:'Code'};
+  var list = document.getElementById('list');
+  var article = document.getElementById('article');
+  var active = 'all';
+  function renderFilters(){
+    document.getElementById('filters').innerHTML = filters.map(function(f){
+      return '<button type="button" class="chip'+(active===f?' on':'')+'" data-filter="'+f+'">'+(labels[f]||f)+'</button>';
+    }).join('');
+  }
+  function render(){
+    var rows = POSTS.filter(function(p){ return active==='all' || p.tag===active; });
+    list.innerHTML = rows.map(function(p){
+      return '<button type="button" class="card" data-id="'+p.id+'"><div class="meta">'+(p.meta||'')+'</div><h3>'+(p.title||'')+'</h3><p>'+String(p.body||'').slice(0,110)+'…</p></button>';
+    }).join('') || '<p class="lead">Sin entradas aún.</p>';
+  }
+  function openPost(id){
+    var p = POSTS.find(function(x){ return x.id===id; });
+    if(!p) return;
+    document.getElementById('aMeta').textContent = p.meta||'';
+    document.getElementById('aTitle').textContent = p.title||'';
+    document.getElementById('aBody').textContent = p.body||'';
+    list.style.display = 'none';
+    article.classList.add('open');
+    try{ history.replaceState(null,'','?p='+encodeURIComponent(id)); }catch(e){}
+  }
+  document.getElementById('filters').addEventListener('click', function(e){
+    var b = e.target.closest('[data-filter]'); if(!b) return;
+    active = b.dataset.filter; renderFilters(); render();
+    article.classList.remove('open'); list.style.display = 'grid';
+  });
+  list.addEventListener('click', function(e){
+    var card = e.target.closest('[data-id]'); if(!card) return;
+    openPost(card.dataset.id);
+  });
+  document.getElementById('backBtn').onclick = function(){
+    article.classList.remove('open'); list.style.display = 'grid';
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  };
+  document.getElementById('wiki').innerHTML = (window.PROMII_WIKI||['LOD','NYC DOB','NSR-10','Dynamo','Scan-to-BIM','SOW']).map(function(w){
+    return '<span class="chip">'+w+'</span>';
+  }).join('');
+  renderFilters(); render();
+  try{
+    var q = new URLSearchParams(location.search).get('p');
+    if(q) openPost(q);
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
