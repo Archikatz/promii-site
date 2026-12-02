@@ -3,17 +3,221 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title data-i18n-es="Promii Motion Lab" data-i18n-en="Promii Motion Lab">Promii Motion Lab</title>
+<title>Promii Motion Lab</title>
 <meta name="description" content="Motion Lab de Promii: 14 demos de animación reutilizables (Liquid Glass, squircles, muelles, física de gotas) usadas en promii.co.">
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/lab/lab.css">
+<link rel="stylesheet" href="/lab/lab-motion.css">
 </head>
 <body>
-<script>location.replace('/lab/?restored=1');</script>
-<p>Restaurando lab… Si no redirige, abre <a href="https://github.com/Archikatz/promii-site/blob/e44208f363c836992908078afac013457eb8d4e6/lab/index.html">commit e44208f</a> y restaura lab/index.html.</p>
+<header class="wrap top">
+  <div class="eyebrow"><i></i>promii.co · laboratorio de movimiento</div>
+  <h1>Promii Motion Lab <em>· 13 demos en vivo</em></h1>
+  <p class="lead">Todo lo que se puede construir desde aquí para que tu página deje de ser estática: vidrio líquido real, esquinas continuas como Apple, física de muelles, fondos en GPU y planos que se dibujan solos. Cada demo es un archivo HTML independiente que se puede reutilizar. Marca las que quieres y copia tu selección.</p>
+  <div class="legend">
+    <span><i class="dot d-all"></i>Funciona en todos los navegadores</span>
+    <span><i class="dot d-most"></i>Completo en Chrome, Edge y Safari; versión simple en el resto</span>
+    <span><i class="dot d-part"></i>Efecto completo solo en Chrome y Edge; respaldo en Safari y Firefox</span>
+  </div>
+  <div class="rec">
+    <h2 data-i18n-es="Mi recomendación para promii.co" data-i18n-en="My recommendation for promii.co">Mi recomendación para promii.co</h2>
+    <p>Un sistema coherente en vez de efectos sueltos. En este orden, porque cada paso se apoya en el anterior:</p>
+    <ol>
+      <li><b>Muelles (05) y esquinas continuas (02)</b> como base de todos los botones, tarjetas y transiciones.</li>
+      <li><b>Barra de vidrio (03)</b> como navegación, con <b>Liquid Glass (01)</b> en el botón principal y el selector ES/EN.</li>
+      <li><b>Fondo de seda líquida (08)</b> en el hero, en lugar de las partículas actuales.</li>
+      <li><b>Tipografía cinética (10)</b> en el titular y <b>plano que se dibuja (06)</b> en Experiencia.</li>
+      <li><b>Scroll (07)</b>, <b>tarjetas 3D (09)</b> y <b>morph a detalle (11)</b> en Proyectos.</li>
+      <li><b>Contacto líquido (04)</b> y <b>microinteracciones (12)</b> en contacto y cotizador. <b>Niveles BIM (13)</b> en Servicios.</li>
+    </ol>
+    <button class="btn" id="pickRec" type="button" data-i18n-es="Marcar la recomendación" data-i18n-en="Mark recommendation">Marcar la recomendación</button>
+  </div>
+</header>
+
+<nav class="filters" aria-label="Filtrar demos"><div class="wrap chips" id="chips"></div></nav>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+
+  <section class="more" id="mas">
+    <h2 data-i18n-es="Más opciones, sin demo todavía" data-i18n-en="More options, no demo yet">Más opciones, sin demo todavía</h2>
+    <p>Herramientas que también podemos usar. Unas necesitan material tuyo (renders, modelos o archivos de After Effects) y otras pesan más, así que conviene escogerlas con intención.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Técnica</th><th>Para qué sirve en tu página</th><th>Peso aprox.</th><th>¿Se hace desde aquí?</th><th>Quiero</th></tr></thead>
+      <tbody id="more"></tbody>
+    </table></div>
+  </section>
+
+  <section class="more">
+    <h2 data-i18n-es="Formatos para tu colección" data-i18n-en="Formats for your collection">Formatos para tu colección</h2>
+    <p>Cómo se guarda y reutiliza cada animación.</p>
+    <div class="fmt">
+      <div><b>HTML independiente</b><p>Como estas 13 demos: un archivo que abre solo, sin dependencias. Se copia dentro de la página o se carga como sección.</p></div>
+      <div><b>Componente CSS + JS</b><p>La versión “pegable”: un bloque de estilos y un script pequeño por efecto, con variables para color, radio y velocidad.</p></div>
+      <div><b>SVG animado</b><p>Vectores con la animación adentro (íconos, logo, planos). Escalan a cualquier tamaño y pesan pocos KB.</p></div>
+      <div><b>Video MP4 / WebM</b><p>Grabo cualquier demo como video desde aquí para Instagram, LinkedIn o TikTok, en vertical u horizontal.</p></div>
+      <div><b>Lottie / Rive</b><p>Si alguna animación se diseña en After Effects o en Rive, la integro en la página con su reproductor.</p></div>
+      <div><b>Shader GLSL</b><p>Fondos generados por la GPU. Se guardan como texto de 2–3 KB y se pueden recolorear con tu paleta.</p></div>
+    </div>
+  </section>
+
+  <section class="more">
+    <h2 data-i18n-es="Límites que conviene saber" data-i18n-en="Limits worth knowing">Límites que conviene saber</h2>
+    <ul class="limits">
+      <li><b>La refracción de Liquid Glass</b> (que el vidrio doble lo que hay detrás) solo funciona en Chrome y Edge. En iPhone y Safari se verá como vidrio esmerilado con brillo, que sigue viéndose bien, pero no dobla el fondo.</li>
+      <li><b>El rendimiento en celulares:</b> el vidrio con desenfoque y el shader WebGL consumen GPU. En la página real limitaría cuántos hay en pantalla a la vez y pausaría lo que no se ve.</li>
+      <li><b>La accesibilidad:</b> todo respeta la opción “reducir movimiento” del sistema. Con ella activada, las animaciones se detienen o se simplifican.</li>
+      <li><b>Lo que no puedo hacer desde aquí:</b> animar dentro de After Effects, Rive o Spline, ni generar renders nuevos. Sí puedo integrar lo que exportes de esas herramientas.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="bar" id="bar" role="region" aria-label="Tu selección"><span><b id="count">0</b> seleccionadas</span><button class="btn primary" id="copy" type="button" data-i18n-es="Copiar mi selección" data-i18n-en="Copy my selection">Copiar mi selección</button></div>
+
+<dialog id="dlg"><div class="dlg"><header><b id="dlgTitle"></b><div><button class="btn" id="dlgCopy" type="button" hidden data-i18n-es="Copiar código" data-i18n-en="Copy code">Copiar código</button><button class="btn" id="dlgClose" type="button" data-i18n-es="Cerrar" data-i18n-en="Close">Cerrar</button></div></header><div id="dlgBody"></div></div></dialog>
+
+<script>
+(() => {
+  const DEMOS = [
+    { id: '01', f: '01-liquid-glass', t: 'Liquid Glass', cat: 'Vidrio y forma', sup: 'part',
+      what: 'Vidrio que refracta y separa los colores del fondo en el borde, como iOS 26. Se arrastra con física de muelle y se estira según la velocidad. La luz del borde sigue al cursor.',
+      use: 'Navegación, botón principal, selector ES/EN, tarjeta del cotizador', tech: ['SVG feDisplacementMap', 'backdrop-filter', 'Muelles JS'], kb: '6 KB' },
+    { id: '02', f: '02-squircle', t: 'Esquinas continuas', cat: 'Vidrio y forma', sup: 'all',
+      what: 'La curva de esquina de Apple (squircle) comparada con el radio circular normal, más la regla de radios concéntricos y la proporción de ícono iOS.',
+      use: 'Todas las tarjetas, botones, imágenes y paneles', tech: ['CSS corner-shape', 'SVG clip-path'], kb: '3 KB' },
+    { id: '03', f: '03-glass-tabbar', t: 'Barra de vidrio', cat: 'Vidrio y forma', sup: 'all',
+      what: 'Barra flotante tipo iOS. El indicador se estira como líquido entre pestañas y la barra se compacta al bajar con scroll.',
+      use: 'Navegación en móvil, filtros de proyectos', tech: ['backdrop-filter', 'Dos muelles JS', 'CSS linear()'], kb: '4 KB' },
+    { id: '04', f: '04-gooey', t: 'Contacto líquido', cat: 'Vidrio y forma', sup: 'all',
+      what: 'Botón que se divide en gotas (WhatsApp, LinkedIn, correo, agendar) y estela de cursor que se funde como mercurio.',
+      use: 'Botón flotante de contacto, cursor del hero', tech: ['Filtro SVG gooey', 'Muelles JS'], kb: '3 KB' },
+    { id: '05', f: '05-springs', t: 'Física de muelles', cat: 'Movimiento', sup: 'all',
+      what: 'La base de lo “híper fluido”. Compara un ease normal contra un muelle, genera la curva CSS para copiar y deja lanzar una tarjeta que regresa con rebote.',
+      use: 'Todas las transiciones de la página', tech: ['CSS linear()', 'Simulación física'], kb: '2 KB' },
+    { id: '06', f: '06-blueprint', t: 'Plano que se dibuja', cat: 'Vector animado', sup: 'all',
+      what: 'Alzado de un edificio de 6 pisos en Queens que se traza solo: muros, ventanas, niveles con cotas en pies, etiqueta de sección y norte.',
+      use: 'Hero alternativo, sección Experiencia, pantalla de carga', tech: ['SVG stroke-dashoffset', 'CSS keyframes'], kb: '5 KB' },
+    { id: '07', f: '07-scroll', t: 'Animaciones con scroll', cat: 'Scroll', sup: 'most',
+      what: 'Barra de progreso, palabras que se encienden al leer, imagen que crece como en las páginas de producto de Apple y galería horizontal fijada. Todo con CSS.',
+      use: 'Sobre mí, Proyectos, cifras', tech: ['CSS animation-timeline', 'view()', 'position: sticky'], kb: '0 KB JS' },
+    { id: '08', f: '08-aurora-shader', t: 'Fondo de seda líquida', cat: 'Fondos', sup: 'all',
+      what: 'Fondo generado por la GPU con ruido fluido en negro, azul y rojo Promii. Reacciona al mouse, cambia de paleta y se pausa fuera de pantalla.',
+      use: 'Fondo del hero en lugar de las partículas', tech: ['WebGL', 'Shader GLSL propio'], kb: '3 KB' },
+    { id: '09', f: '09-tilt-cards', t: 'Tarjetas 3D', cat: 'Profundidad', sup: 'all',
+      what: 'Tarjetas de proyecto que se inclinan hacia el cursor con brillo especular y capas a distintas profundidades. Incluye un botón magnético.',
+      use: 'Proyectos, Servicios, botón de cotizar', tech: ['CSS 3D transforms', 'Muelles JS'], kb: '3 KB' },
+    { id: '10', f: '10-kinetic-type', t: 'Tipografía cinética', cat: 'Tipografía', sup: 'all',
+      what: 'Titular que entra letra por letra, palabra rotativa, peso variable que sigue al cursor, brillo metálico y texto que se decodifica.',
+      use: 'Titular del hero, tu nombre, etiquetas técnicas', tech: ['Inter variable', 'CSS linear()', 'JS'], kb: '3 KB' },
+    { id: '11', f: '11-view-transitions', t: 'Morph a detalle', cat: 'Transiciones', sup: 'most',
+      what: 'Al tocar un proyecto, su imagen y su título vuelan a la vista de detalle sin corte. El navegador interpola la forma.',
+      use: 'Proyectos, pasos del cotizador', tech: ['View Transitions API'], kb: '2 KB' },
+    { id: '12', f: '12-micro', t: 'Microinteracciones', cat: 'Movimiento', sup: 'all',
+      what: 'Interruptor líquido, botón que se hunde con onda, contador tipo odómetro, botón de copiar que se transforma y deslizador con pulgar de vidrio.',
+      use: 'Contacto, cotizador, cifras de experiencia', tech: ['CSS', 'Muelles'], kb: '3 KB' },
+    { id: '13', f: '13-bim-explode', t: 'Niveles BIM en 3D', cat: 'Profundidad', sup: 'all',
+      what: 'Edificio isométrico en CSS 3D. Se gira arrastrando y los niveles se separan para mostrar cada planta con su cota.',
+      use: 'Servicios BIM, explicación de LOD', tech: ['CSS 3D', 'Muelles JS'], kb: '4 KB' },
+    { id: '14', f: '14-gravedad', t: 'Gravedad entre gotas', cat: 'Física', sup: 'all',
+      what: 'Gotas de vidrio líquido con gravedad central y entre ellas, antigravedad de corto alcance, giro (fuerza centrífuga), choques con rebote e inercia al lanzarlas. Incluye el problema de los tres cuerpos en su órbita en ocho.',
+      use: 'Página de bienvenida (home.promii.co) como menú de caminos', tech: ['Física N cuerpos', 'Muelles', 'Canvas'], kb: '9 KB' }
+  ];
+  const MORE = [
+    ['GSAP 3', 'Secuencias largas y precisas, morph entre formas SVG, texto dividido. Desde 2025 es gratis con todos sus plugins.', '25–70 KB', 'Sí'],
+    ['Motion (motion.dev)', 'Muelles y gestos listos para usar, con menos código propio.', '4–18 KB', 'Sí'],
+    ['Lenis', 'Scroll suave con inercia en toda la página.', '4 KB', 'Sí'],
+    ['Three.js + tu modelo', 'Un proyecto real en 3D que el visitante gira. Revit → FBX/IFC → glTF.', '150 KB + modelo', 'Sí, si me pasas el modelo'],
+    ['Visor IFC (That Open)', 'Abrir un modelo BIM IFC en el navegador, con niveles y propiedades.', '1 MB+', 'Sí, es pesado'],
+    ['Lottie', 'Animaciones diseñadas en After Effects y exportadas como JSON.', '60 KB + archivo', 'Integro; tú o un diseñador anima'],
+    ['Rive', 'Animaciones interactivas con estados (hover, clic), diseñadas en el editor de Rive.', '150 KB', 'Integro; se diseña en Rive'],
+    ['Spline', 'Escenas 3D diseñadas visualmente, sin código.', '~1 MB', 'Integro; se diseña en Spline'],
+    ['Video con transparencia', 'Renders de Enscape o Twinmotion como fondo o transición.', 'Según el video', 'Integro tus renders'],
+    ['Transiciones entre páginas', 'Si la página crece a varias URLs, cada cambio de página hace morph.', '0 KB', 'Sí'],
+    ['Videos para redes', 'Grabar cualquier demo como MP4 o WebM vertical para Instagram, LinkedIn o TikTok.', '—', 'Sí']
+  ];
+  const SUP = { all: ['d-all', 'Todos'], most: ['d-most', 'Casi todos'], part: ['d-part', 'Completo en Chrome y Edge'] };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let picked = new Set();
+  try { picked = new Set(JSON.parse(localStorage.getItem('promii-lab-picks') || '[]')); } catch (e) {}
+  const save = () => { try { localStorage.setItem('promii-lab-picks', JSON.stringify([...picked])); } catch (e) {} };
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = DEMOS.map(d => `
+    <article class="demo" data-id="${d.id}" data-cat="${d.cat}">
+      <div class="stage" style="background-image:url('posters/${d.f}.jpg')"><span class="num">${d.id}</span></div>
+      <div class="body">
+        <div class="head"><div><span class="cat">${d.cat}</span><h3>${d.t}</h3></div><span class="pill"><i class="dot ${SUP[d.sup][0]}"></i>${SUP[d.sup][1]}</span></div>
+        <p class="what">${d.what}</p>
+        <dl class="meta"><dt>Dónde</dt><dd>${d.use}</dd><dt>Peso</dt><dd>${d.kb}</dd></dl>
+        <div class="tags">${d.tech.map(x => `<span class="pill">${x}</span>`).join('')}</div>
+        <div class="actions">
+          <label class="pick"><input type="checkbox" id="pick-${d.id}" data-pick="${d.id} ${d.t}">Lo quiero</label>
+          <button class="btn primary" type="button" data-full="${d.id}">Pantalla completa</button>
+          <button class="btn" type="button" data-code="${d.id}">Ver código</button>
+        </div>
+      </div>
+    </article>`).join('');
+  document.getElementById('more').innerHTML = MORE.map((m, i) => `<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td><td><label class="pick"><input type="checkbox" id="pick-m${i}" data-pick="Extra: ${m[0]}" aria-label="Quiero ${m[0]}"></label></td></tr>`).join('');
+
+  const cats = ['Todas', ...new Set(DEMOS.map(d => d.cat))];
+  const chips = document.getElementById('chips');
+  chips.innerHTML = cats.map((c, i) => `<button class="chip" type="button" aria-pressed="${i === 0}">${c}</button>`).join('');
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const c = b.textContent;
+    grid.querySelectorAll('.demo').forEach(a => a.hidden = c !== 'Todas' && a.dataset.cat !== c);
+  });
+
+  const bar = document.getElementById('bar'), count = document.getElementById('count');
+  const boxes = [...document.querySelectorAll('[data-pick]')];
+  function sync() {
+    boxes.forEach(b => { b.checked = picked.has(b.dataset.pick); b.closest('.demo')?.classList.toggle('picked', b.checked); });
+    count.textContent = picked.size; bar.classList.toggle('show', picked.size > 0); save();
+  }
+  boxes.forEach(b => b.addEventListener('change', () => { b.checked ? picked.add(b.dataset.pick) : picked.delete(b.dataset.pick); sync(); }));
+  document.getElementById('pickRec').addEventListener('click', () => { boxes.filter(b => !b.dataset.pick.startsWith('Extra')).forEach(b => picked.add(b.dataset.pick)); sync(); });
+  document.getElementById('copy').addEventListener('click', async e => {
+    const txt = 'Mi selección del Promii Motion Lab:\n' + [...picked].sort().map(x => '• ' + x).join('\n');
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copiado ✓'; }
+    catch (err) { showText('Tu selección', txt); btn.textContent = 'Selecciona y copia'; }
+    setTimeout(() => btn.textContent = 'Copiar mi selección', 1800);
+  });
+  sync();
+
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    const st = en.target, d = DEMOS.find(x => x.id === st.parentElement.dataset.id);
+    let fr = st.querySelector('iframe');
+    if (en.isIntersecting && !fr) {
+      fr = document.createElement('iframe'); fr.title = 'Demo: ' + d.t; fr.loading = 'lazy'; fr.src = `demos/${d.f}.html`;
+      fr.addEventListener('load', () => fr.classList.add('on')); st.appendChild(fr);
+    } else if (!en.isIntersecting && fr) fr.remove();
+  }), { rootMargin: '150px 0px' });
+  if (!reduce) grid.querySelectorAll('.stage').forEach(s => io.observe(s));
+
+  const dlg = document.getElementById('dlg'), body = document.getElementById('dlgBody'), title = document.getElementById('dlgTitle'), dcopy = document.getElementById('dlgCopy');
+  let codeText = '';
+  function open(t) { title.textContent = t; if (!dlg.open) dlg.showModal(); }
+  function showText(t, txt) { body.innerHTML = ''; const pre = document.createElement('pre'); pre.textContent = txt; body.appendChild(pre); dcopy.hidden = true; open(t); }
+  grid.addEventListener('click', async e => {
+    const full = e.target.closest('[data-full]'), code = e.target.closest('[data-code]');
+    if (full) { const d = DEMOS.find(x => x.id === full.dataset.full); body.innerHTML = `<iframe title="${d.t}" src="demos/${d.f}.html"></iframe>`; dcopy.hidden = true; open(`${d.id} · ${d.t}`); }
+    if (code) {
+      const d = DEMOS.find(x => x.id === code.dataset.code);
+      body.innerHTML = '<pre>Cargando…</pre>'; open(`${d.id} · ${d.t} · código`);
+      try { codeText = await (await fetch(`demos/${d.f}.html`)).text(); body.firstChild.textContent = codeText; dcopy.hidden = false; }
+      catch (err) { body.firstChild.textContent = 'No se pudo cargar el archivo. Ábrelo en lab/demos/' + d.f + '.html del repositorio.'; }
+    }
+  });
+  dcopy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(codeText); dcopy.textContent = 'Copiado ✓'; } catch (e) { const r = document.createRange(); r.selectNodeContents(body.firstChild); getSelection().removeAllRanges(); getSelection().addRange(r); dcopy.textContent = 'Texto seleccionado'; } setTimeout(() => dcopy.textContent = 'Copiar código', 1600); });
+  document.getElementById('dlgClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => { body.innerHTML = ''; });
+})();
+</script>
 <script src="/assets/site-shell.js" data-mode="full"></script>
 </body>
 </html>
