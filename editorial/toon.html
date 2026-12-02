@@ -30,7 +30,7 @@
 </style>
 </head>
 <body style="position:relative" data-engage="1">
-<main class="reader" id="app"><p class="muted" style="padding:16px">Cargando…</p></main>
+<main class="reader" id="app"><p class="muted" style="padding:16px" data-i18n-es="Cargando…" data-i18n-en="Loading…">Cargando…</p></main>
 <div data-promii-footer></div>
 <script src="scenes.js"></script>
 <script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
@@ -45,7 +45,7 @@
   function draw(data){
     var EPS=(data&&data.episodes)||window.EPISODES||[];
     var slug=new URLSearchParams(location.search).get('ep')||'ep00-la-guardiana-del-umbral';
-    if(!EPS||!EPS.length){ app.innerHTML='<p class="muted" style="padding:16px">No hay episodios.</p>'; return; }
+    if(!EPS||!EPS.length){ app.innerHTML='<p class="muted" style="padding:16px">'+(EN()?'No episodes yet.':'No hay episodios.')+'</p>'; return; }
     var e=EPS.find(function(x){return x.slug===slug})||EPS[0];
     var nav=EPS.map(function(x){return '<a href="?ep='+encodeURIComponent(x.slug)+'" class="'+(x.slug===e.slug?'on':'')+'">'+esc(L(x.title)).slice(0,30)+'</a>';}).join('');
     var panels=(e.panels||[]).map(function(p,k){
@@ -57,7 +57,7 @@
       return o+'</figure>';
     }).join('');
     var badge='<span class="chip">WEBTOON</span>';
-    app.innerHTML='<div class="head">'+badge+'<a class="chip" href="./">← Editorial</a><a class="chip" href="/archikatz/">Universo</a><h1>'+esc(L(e.title))+'</h1><p class="muted">'+esc(L(e.summary))+'</p><div class="nav-eps">'+nav+'</div></div>'+panels+'<div class="endbar"><a class="btn" href="./">'+(EN()?'More books':'Más libros')+'</a></div>';
+    app.innerHTML='<div class="head">'+badge+'<a class="chip" href="./">'+(EN()?'← Editorial':'← Editorial')+'</a><a class="chip" href="/archikatz/">'+(EN()?'Universe':'Universo')+'</a><h1>'+esc(L(e.title))+'</h1><p class="muted">'+esc(L(e.summary))+'</p><div class="nav-eps">'+nav+'</div></div>'+panels+'<div class="endbar"><a class="btn" href="./">'+(EN()?'More books':'Más libros')+'</a></div>';
     var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting)en.target.classList.add('in');});},{threshold:0.2});
     app.querySelectorAll('.panel').forEach(function(p){io.observe(p);});
     setTimeout(function(){app.querySelectorAll('.panel').forEach(function(p){if(p.getBoundingClientRect().top<innerHeight)p.classList.add('in');});},30);
@@ -67,11 +67,12 @@
     fetch(dir+'episodes.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(draw).catch(function(){
       fetch('/editorial/episodes.json').then(function(r){return r.json();}).then(draw).catch(function(){
         if(window.EPISODES) draw({episodes:window.EPISODES});
-        else app.innerHTML='<p class="muted" style="padding:16px">No se pudo cargar el episodio.</p>';
+        else app.innerHTML='<p class="muted" style="padding:16px">'+(EN()?'Could not load the episode.':'No se pudo cargar el episodio.')+'</p>';
       });
     });
   }
   boot();
+  addEventListener('promii:lang', boot);
 })();
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.14"></canvas>
