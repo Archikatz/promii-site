@@ -22,13 +22,13 @@ a.chip{display:inline-flex;padding:8px 14px;border-radius:999px;border:1px solid
 </head>
 <body>
 <main class="wrap">
-  <p class="k">Artículo de apoyo · no es el libro narrativo</p>
-  <h1>Manuscrito del Creador</h1>
+  <p class="k" data-i18n-es="Artículo de apoyo · no es el libro narrativo" data-i18n-en="Supporting article · not the narrative book">Artículo de apoyo · no es el libro narrativo</p>
+  <h1 data-i18n-es="Manuscrito del Creador" data-i18n-en="Creator Manuscript">Manuscrito del Creador</h1>
   <p class="note">Esto es el <strong>making-of</strong> del flujo de producción (InDesign, Magnific, MCP, EPUB). Los libros de ficción están en <a href="libro.html?libro=fractalia" style="color:#c9a227">Fractalia</a> y <a href="libro.html?libro=psicodelia" style="color:#c9a227">Psicodelia</a>.</p>
   <div>
     <a class="chip" href="libro.html?libro=fractalia">→ Fractalia</a>
     <a class="chip" href="libro.html?libro=psicodelia">→ Psicodelia</a>
-    <a class="chip" href="./">Editorial</a>
+    <a class="chip" href="./" data-i18n-es="Editorial" data-i18n-en="Editorial">Editorial</a>
   </div>
   <div id="chapters"></div>
   <div data-promii-footer></div>
@@ -39,7 +39,7 @@ a.chip{display:inline-flex;padding:8px 14px;border-radius:999px;border:1px solid
 (function(){
   function EN(){return document.documentElement.lang==='en'}
   function L(o){if(!o)return'';if(typeof o==='string')return o;return EN()?(o.en||o.es):(o.es||o.en)}
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function esc(s){return String(s).replace(/&/g,'&').replace(/</g,'<')}
   if(!window.BOOK)return;
   document.getElementById('chapters').innerHTML=BOOK.map(function(c){
     return '<article class="ch"><p class="k">Cap. '+c.n+'</p><h2>'+esc(L(c.title))+'</h2><div class="body">'+esc(EN()?c.en:c.es)+'</div></article>';
