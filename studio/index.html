@@ -5,25 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ArchiKatz Studio · Promii</title>
 <link rel="canonical" href="https://promii.co/studio/">
+<meta name="description" content="ArchiKatz Studio — laboratorio interactivo del ecosistema Promii.">
 <meta property="og:title" content="ArchiKatz Studio · Promii">
 <meta property="og:image" content="https://promii.co/assets/og.jpg">
-<style>body{margin:0;background:#050505;color:#aaa;font:14px/1.5 'Space Mono',monospace;display:grid;place-items:center;min-height:100vh}a{color:#D4A017}</style>
+<style>
+body{margin:0;background:#050505;color:#c8c8c8;font:14px/1.55 Inter,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px}
+.card{max-width:420px}
+.spin{width:28px;height:28px;border:2px solid rgba(212,160,23,.25);border-top-color:#D4A017;border-radius:50%;margin:0 auto 16px;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+a{color:#D4A017}
+small{opacity:.65}
+</style>
 </head>
 <body>
-<p id="m">Cargando Studio…</p>
+<div class="card" id="m">
+  <div class="spin" aria-hidden="true"></div>
+  <p>Cargando Studio…</p>
+  <p><small>Motor interactivo ArchiKatz</small></p>
+</div>
 <script>
 (function(){
-  var url = 'https://raw.githubusercontent.com/Archikatz/promii-site/582de72579ae38d6dea9d98fec7b2498d240cdd9/studio/index.html';
-  fetch(url, {cache:'no-store'}).then(function(r){
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    return r.text();
-  }).then(function(html){
-    document.open();
-    document.write(html);
-    document.close();
-  }).catch(function(e){
-    document.getElementById('m').innerHTML = 'No se pudo cargar Studio. <a href="/home/">← Mapa</a><br><small>'+e+'</small>';
-  });
+  var urls=[
+    'https://raw.githubusercontent.com/Archikatz/promii-site/582de72579ae38d6dea9d98fec7b2498d240cdd9/studio/index.html',
+    'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@582de72579ae38d6dea9d98fec7b2498d240cdd9/studio/index.html'
+  ];
+  function fail(e){
+    var el=document.getElementById('m');
+    el.innerHTML='<p>No se pudo cargar Studio.</p><p><a href="/home/">← Command Deck</a> · <a href="/">promii.co</a></p><p><small>'+String(e)+'</small></p>';
+  }
+  function tryLoad(i){
+    if(i>=urls.length) return fail('sources exhausted');
+    fetch(urls[i],{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.text();
+    }).then(function(html){
+      if(!html || html.length<5000) throw new Error('empty payload');
+      document.open(); document.write(html); document.close();
+    }).catch(function(){ tryLoad(i+1); });
+  }
+  tryLoad(0);
 })();
 </script>
 </body>
