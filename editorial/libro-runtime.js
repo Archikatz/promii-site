@@ -1,4 +1,4 @@
-/* Ambient particle field + floating drop + book render */
+/* Ambient particle field + floating drop + book render (ES/EN) */
 (function(){
   var c = document.getElementById('ak-field');
   if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -98,29 +98,49 @@
   var q = (location.search.match(/[?&]libro=([^&]+)/)||[])[1] || 'fractalia';
   q = q.toLowerCase();
   if (q!=='fractalia' && q!=='psicodelia') q='fractalia';
-  function esc(s){ return String(s).replace(/&/g,'&').replace(/</g,'<'); }
+  function lang(){
+    try {
+      if (window.PromiiOS && PromiiOS.getState) return PromiiOS.getState().lang || 'es';
+      return localStorage.getItem('promii_lang_v3') || localStorage.getItem('promii-lang') || document.documentElement.lang || 'es';
+    } catch (e) { return 'es'; }
+  }
+  function isEn(){ return lang() === 'en'; }
+  function pick(obj, key){
+    if (!obj) return '';
+    if (isEn() && obj[key + '_en']) return obj[key + '_en'];
+    return obj[key] || '';
+  }
+  function esc(s){ return String(s||'').replace(/&/g,'&').replace(/</g,'<'); }
+  function bodyHtml(text){
+    return esc(text).replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>');
+  }
   function draw(){
     var pack = (window.ARCHIKATZ_LIBROS||{})[q];
     if (!pack || !pack.chapters || !pack.chapters.length) {
-      document.getElementById('chapters').innerHTML = '<p class="sub">Cargando el manuscrito…</p>';
+      document.getElementById('chapters').innerHTML = '<p class="sub">'+(isEn()?'Loading manuscript…':'Cargando el manuscrito…')+'</p>';
       return;
     }
-    document.title = pack.title + ' · ArchiKatz Editorial';
-    document.getElementById('title').textContent = pack.title;
-    document.getElementById('subtitle').textContent = pack.subtitle;
-    document.getElementById('tagline').textContent = pack.tagline;
-    document.getElementById('kicker').textContent = 'ArchiKatz Editorial · Tomo I · ' + pack.title;
+    var title = pick(pack, 'title') || pack.title;
+    var subtitle = pick(pack, 'subtitle') || pack.subtitle;
+    var tagline = pick(pack, 'tagline') || pack.tagline;
+    document.title = title + ' · ArchiKatz Editorial';
+    document.getElementById('title').textContent = title;
+    document.getElementById('subtitle').textContent = subtitle;
+    document.getElementById('tagline').textContent = tagline;
+    document.getElementById('kicker').textContent = (isEn()?'ArchiKatz Editorial · Volume I · ':'ArchiKatz Editorial · Tomo I · ') + title;
     document.getElementById('switch').innerHTML =
       '<a class="chip'+(q==='fractalia'?' on':'')+'" href="libro.html?libro=fractalia">Fractalia</a>'+
       '<a class="chip'+(q==='psicodelia'?' on':'')+'" href="libro.html?libro=psicodelia">Psicodelia</a>'+
-      '<a class="chip" href="./">← Editorial</a>'+
+      '<a class="chip" href="./">'+(isEn()?'← Editorial':'← Editorial')+'</a>'+
       '<a class="chip" href="proceso-creador.html">Making-of</a>';
     document.getElementById('toc').innerHTML = pack.chapters.map(function(c){
-      return '<li><a href="#cap'+c.n+'"><span>'+c.n+'</span> '+esc(c.title)+'</a></li>';
+      return '<li><a href="#cap'+c.n+'"><span>'+c.n+'</span> '+esc(pick(c,'title')||c.title)+'</a></li>';
     }).join('');
+    var capLabel = isEn() ? 'Chapter ' : 'Capítulo ';
     document.getElementById('chapters').innerHTML = pack.chapters.map(function(c){
       var art = (typeof AK_BOOK_ART==='function') ? AK_BOOK_ART(q, c.n) : '';
-      return '<article class="ch" id="cap'+c.n+'"><p class="kicker">Capítulo '+c.roman+'</p><div class="art" aria-hidden="true">'+art+'</div><h2>'+esc(c.title)+'</h2><div class="body">'+esc(c.body)+'</div></article>';
+      var body = pick(c,'body') || c.body || '';
+      return '<article class="ch" id="cap'+c.n+'"><p class="kicker">'+capLabel+c.roman+'</p><div class="art" aria-hidden="true">'+art+'</div><h2>'+esc(pick(c,'title')||c.title)+'</h2><div class="body"><p>'+bodyHtml(body)+'</p></div></article>';
     }).join('');
     if (window.AK_MOUNT_ART) AK_MOUNT_ART(document.getElementById('chapters'));
   }
@@ -130,4 +150,16 @@
     var pack = (window.ARCHIKATZ_LIBROS||{})[q];
     if (pack && pack.chapters && pack.chapters.length) draw();
   }, 1200);
+  addEventListener('promii:lang', draw);
+  // also re-render when PromiiOS / site-shell flips lang
+  document.querySelectorAll('[data-lang-btn]').forEach(function(btn){
+    btn.addEventListener('click', function(){ setTimeout(draw, 50); });
+  });
+  var _obs = setInterval(function(){
+    if (window.PromiiOS && PromiiOS.onChange) {
+      PromiiOS.onChange(function(){ draw(); });
+      clearInterval(_obs);
+    }
+  }, 200);
+  setTimeout(function(){ clearInterval(_obs); }, 5000);
 })();
