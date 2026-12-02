@@ -13,149 +13,7 @@
   <meta property="og:image" content="https://promii.co/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/assets/promii-ecosystem.css">
-  <style>
-    :root {
-      --os-bg: #F5F7F7; --os-ink: #10161F; --os-muted: #4C5768;
-      --os-glass: rgba(255,255,255,0.72); --os-glass-strong: rgba(255,255,255,0.88);
-      --os-border: rgba(16,22,31,0.13); --os-accent: #0F9D84; --os-glow: rgba(15,157,132,0.22);
-    }
-    body.hf-obsidian {
-      --os-bg: #070A10; --os-ink: #F4F7FB; --os-muted: rgba(244,247,251,0.68);
-      --os-glass: rgba(14,20,32,0.68); --os-glass-strong: rgba(18,26,40,0.86);
-      --os-border: rgba(244,247,251,0.15); --os-accent: #22E0C8; --os-glow: rgba(34,224,200,0.24);
-    }
-    html, body {
-      margin: 0; padding: 0; background: var(--os-bg); color: var(--os-ink);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      transition: background-color 0.65s cubic-bezier(0.22,1,0.36,1), color 0.5s ease;
-      overflow-x: hidden;
-    }
-    #promii-webgl-canvas {
-      position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;
-    }
-    .os-topbar {
-      position: sticky; top: 16px; z-index: 55; max-width: 1260px; margin: 16px auto 0; padding: 0 20px;
-    }
-    .os-topbar-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 10px 18px; border-radius: 999px; background: var(--os-glass-strong);
-      backdrop-filter: blur(20px); border: 1px solid var(--os-border);
-      box-shadow: 0 16px 40px rgba(0,0,0,0.08);
-    }
-    .os-brand {
-      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--os-ink);
-      font-size: 12.5px; font-weight: 700; letter-spacing: 1.6px;
-    }
-    .os-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: var(--os-accent);
-      box-shadow: 0 0 0 4px var(--os-glow);
-    }
-    .os-clocks {
-      display: flex; align-items: center; gap: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--os-muted);
-    }
-    .os-clocks strong { color: var(--os-ink); }
-    @media (max-width: 960px) { .os-clocks { display: none; } }
-    .os-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .os-pill-btn {
-      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--os-border);
-      background: transparent; color: var(--os-ink); font-size: 11px; font-weight: 600; cursor: pointer;
-    }
-    .os-pill-btn:hover, .os-pill-btn.active {
-      border-color: var(--os-accent); color: var(--os-accent); background: var(--os-glow);
-    }
-    .os-shell { position: relative; z-index: 3; max-width: 1260px; margin: 0 auto; padding: 34px 20px 64px; }
-    .os-hero-grid {
-      display: grid; grid-template-columns: minmax(0,1.15fr) minmax(320px,0.85fr);
-      gap: 22px; margin-bottom: 24px;
-    }
-    @media (max-width: 940px) { .os-hero-grid { grid-template-columns: 1fr; } }
-    .os-card {
-      position: relative; padding: 26px; border-radius: 24px; background: var(--os-glass);
-      backdrop-filter: blur(18px); border: 1px solid var(--os-border);
-      box-shadow: 0 20px 48px rgba(0,0,0,0.07); overflow: hidden;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
-    }
-    .os-card:hover { border-color: var(--os-accent); box-shadow: 0 24px 56px var(--os-glow); }
-    .os-card::before {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(420px circle at var(--mx,50%) var(--my,20%), rgba(255,255,255,0.22), transparent 60%);
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
-    }
-    .os-card:hover::before { opacity: 1; }
-    .os-eyebrow {
-      font-size: 10.5px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase;
-      color: var(--os-accent); margin-bottom: 10px; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .os-eyebrow::before { content: ""; width: 20px; height: 1.5px; background: var(--os-accent); }
-    .os-h1 {
-      font-family: Georgia, 'Times New Roman', serif; font-weight: normal;
-      font-size: clamp(28px, 3.8vw, 44px); line-height: 1.12; margin: 0 0 12px;
-    }
-    .os-lead { font-size: 14.5px; color: var(--os-muted); line-height: 1.58; margin: 0 0 20px; }
-    .cmd-bar {
-      display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px;
-      background: var(--os-glass-strong); border: 1px solid var(--os-border); margin-bottom: 18px;
-    }
-    .cmd-bar input {
-      flex: 1; border: none; background: transparent; color: var(--os-ink); font-size: 13.5px; outline: none;
-    }
-    .cmd-bar kbd {
-      font-family: monospace; font-size: 11px; padding: 3px 7px; border-radius: 6px;
-      border: 1px solid var(--os-border); color: var(--os-muted);
-    }
-    .stage-viewport-card {
-      display: flex; flex-direction: column; justify-content: space-between; min-height: 310px;
-      background: radial-gradient(circle at 50% 45%, rgba(34,224,200,0.08), var(--os-glass));
-    }
-    .stage-mode-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-top: 14px; }
-    .stage-mode-btn {
-      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--os-border);
-      background: var(--os-glass-strong); color: var(--os-ink); font-size: 11.5px; font-weight: 600;
-      text-align: left; cursor: pointer;
-    }
-    .stage-mode-btn:hover, .stage-mode-btn.active {
-      border-color: var(--os-accent); color: var(--os-accent); background: var(--os-glow);
-    }
-    .stage-mode-btn small { display: block; font-size: 10px; font-weight: 400; color: var(--os-muted); margin-top: 2px; }
-    .spatial-bento {
-      display: grid; grid-template-columns: repeat(12,1fr); gap: 18px; margin-top: 8px;
-    }
-    .span-6 { grid-column: span 6; }
-    .span-4 { grid-column: span 4; }
-    .span-8 { grid-column: span 8; }
-    @media (max-width: 980px) {
-      .span-6, .span-4, .span-8 { grid-column: span 12; }
-    }
-    .deck-card { display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; color: var(--os-ink); }
-    .deck-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .deck-badge {
-      padding: 4px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 1px;
-      text-transform: uppercase; border: 1px solid var(--os-border); color: var(--os-accent); background: var(--os-glow);
-    }
-    .deck-card h3 {
-      font-family: Georgia, serif; font-weight: normal; font-size: 21px; margin: 0 0 8px; line-height: 1.24;
-    }
-    .deck-card p { font-size: 13px; color: var(--os-muted); margin: 0 0 16px; line-height: 1.52; }
-    .deck-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .deck-tags span {
-      font-size: 10.5px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--os-border); color: var(--os-muted);
-    }
-    .deck-cta { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--os-accent); }
-    .std-banner {
-      margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-    }
-    .btn-os-primary {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
-      background: var(--os-ink); color: var(--os-bg); text-decoration: none; font-size: 12.5px; font-weight: 700;
-    }
-    .btn-os-ghost {
-      display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px;
-      background: transparent; color: var(--os-ink); text-decoration: none; font-size: 12.5px; font-weight: 600;
-      border: 1px solid var(--os-border);
-    }
-    .btn-os-ghost:hover { border-color: var(--os-accent); color: var(--os-accent); }
-  </style>
+  <link rel="stylesheet" href="/home/home-os.css">
 </head>
 <body class="hf-light">
 
@@ -186,16 +44,16 @@
     <section class="os-hero-grid" data-hf-act="droplet" data-hf-accent="#0F9D84">
       <div class="os-card" data-hf-tilt>
         <div class="os-eyebrow">ZULETA OS · ARCHITECTURAL & AI COMMAND DECK</div>
-        <h1 class="os-h1">Studio Brian Zuleta — Ingeniería espacial, sistemas agénticos y media.</h1>
-        <p class="os-lead">Consola rápida a las 5 verticales, estimadores USD ↔ COP, remodelación Denver/Bogotá, campus de IA y bóveda interactiva.</p>
+        <h1 class="os-h1" data-i18n-es="Studio Brian Zuleta — Ingeniería espacial, sistemas agénticos y media." data-i18n-en="Studio Brian Zuleta — Spatial engineering, agentic systems, and media.">Studio Brian Zuleta — Ingeniería espacial, sistemas agénticos y media.</h1>
+        <p class="os-lead" data-i18n-es="Consola rápida a las 5 verticales, estimadores USD ↔ COP, remodelación Denver/Bogotá, campus de IA y bóveda interactiva." data-i18n-en="Quick console to the 5 verticals, USD ↔ COP estimators, Denver/Bogotá remodeling, AI campus, and interactive vault.">Consola rápida a las 5 verticales, estimadores USD ↔ COP, remodelación Denver/Bogotá, campus de IA y bóveda interactiva.</p>
         <div class="cmd-bar">
           <span>⌕</span>
           <input type="search" id="deckSearch" placeholder="Filtrar: Denver, Bogotá, BIM, Growth, Libro, Arcade..." oninput="filterDeckCards()">
           <kbd>/</kbd>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn-os-primary" data-hf-magnetic="0.32" href="/cotizador/">🧮 Cotizador Maestro 12 Servicios →</a>
-          <a class="btn-os-ghost" data-hf-magnetic="0.24" href="/servicios/">Hub de Servicios</a>
+          <a class="btn-os-primary" data-hf-magnetic="0.32" href="/cotizador/" data-i18n-es="🧮 Cotizador Maestro 12 Servicios →" data-i18n-en="🧮 Master Quote · 12 Services →">🧮 Cotizador Maestro 12 Servicios →</a>
+          <a class="btn-os-ghost" data-hf-magnetic="0.24" href="/servicios/" data-i18n-es="Hub de Servicios" data-i18n-en="Services Hub">Hub de Servicios</a>
           <a class="btn-os-ghost" data-hf-magnetic="0.24" href="https://wa.me/573160570258?text=Hola%20Brian%2C%20vengo%20desde%20promii.co%2Fhome" target="_blank" rel="noopener">💬 WhatsApp</a>
         </div>
       </div>
@@ -211,18 +69,10 @@
           </p>
         </div>
         <div class="stage-mode-grid">
-          <button type="button" class="stage-mode-btn active" onclick="switchCore('droplet','#0F9D84',this)">
-            01 · Liquid Drop<small>Gota hiperfluida</small>
-          </button>
-          <button type="button" class="stage-mode-btn" onclick="switchCore('bim-slabs','#0F9D84',this)">
-            02 · BIM Slabs<small>Exploded axonometry</small>
-          </button>
-          <button type="button" class="stage-mode-btn" onclick="switchCore('trinity-nodes','#2563EB',this)">
-            03 · Trinity<small>ArchiKatz · Lumen</small>
-          </button>
-          <button type="button" class="stage-mode-btn" onclick="switchCore('globe','#0F9D84',this)">
-            04 · Globe<small>Bogotá · Denver</small>
-          </button>
+          <button type="button" class="stage-mode-btn active" onclick="switchCore('droplet','#0F9D84',this)">01 · Liquid Drop<small>Gota hiperfluida</small></button>
+          <button type="button" class="stage-mode-btn" onclick="switchCore('bim-slabs','#0F9D84',this)">02 · BIM Slab<small>Exploded axonometry</small></button>
+          <button type="button" class="stage-mode-btn" onclick="switchCore('trinity-nodes','#2563EB',this)">03 · Trinity<small>ArchiKatz · Lumen</small></button>
+          <button type="button" class="stage-mode-btn" onclick="switchCore('globe','#0F9D84',this)">04 · Globe<small>Bogotá · Denver</small></button>
         </div>
       </div>
     </section>
@@ -231,67 +81,67 @@
       <a class="os-card deck-card span-6" data-hf-tilt data-keywords="remodeling denver bogota baac" onmouseenter="previewCore('bim-slabs','#0F9D84')" href="/remodeling/">
         <div>
           <div class="deck-top"><span class="deck-badge">PROMII REMODELING</span></div>
-          <h3>Denver BAAC & Bogotá · Estimación y obra</h3>
-          <p>Dual-hub remodeling con SOW paramétrico, walkthrough y pay-on-approval.</p>
+          <h3 data-i18n-es="Denver BAAC & Bogotá · Estimación y obra" data-i18n-en="Denver BAAC & Bogotá · Estimating & build">Denver BAAC & Bogotá · Estimación y obra</h3>
+          <p data-i18n-es="Dual-hub remodeling con SOW paramétrico, walkthrough y pay-on-approval." data-i18n-en="Dual-hub remodeling with parametric SOW, walkthrough, and pay-on-approval.">Dual-hub remodeling con SOW paramétrico, walkthrough y pay-on-approval.</p>
           <div class="deck-tags"><span>Denver</span><span>Bogotá</span><span>Estimator</span></div>
         </div>
-        <span class="deck-cta">Abrir Estimador & Agendar →</span>
+        <span class="deck-cta" data-i18n-es="Abrir Estimador & Agendar →" data-i18n-en="Open Estimator & Book →">Abrir Estimador & Agendar →</span>
       </a>
 
       <a class="os-card deck-card span-6" data-hf-tilt data-keywords="bim revit nyc dob scan" onmouseenter="previewCore('bim-slabs','#0F9D84')" href="/cotizador/?preset=bim">
         <div>
           <div class="deck-top"><span class="deck-badge">STUDIO BZ · AEC</span><span style="font-size:12px;font-weight:700;">US$950+</span></div>
-          <h3>Pods BIM, Scan-to-BIM & NYC DOB / FBC</h3>
-          <p>15+ sets NYC DOB, Scan-to-BIM LOD 200–400, visualización D5/Lumion.</p>
+          <h3 data-i18n-es="Pods BIM, Scan-to-BIM & NYC DOB / FBC" data-i18n-en="BIM pods, Scan-to-BIM & NYC DOB / FBC">Pods BIM, Scan-to-BIM & NYC DOB / FBC</h3>
+          <p data-i18n-es="15+ sets NYC DOB, Scan-to-BIM LOD 200–400, visualización D5/Lumion." data-i18n-en="15+ NYC DOB sets, Scan-to-BIM LOD 200–400, D5/Lumion visualization.">15+ sets NYC DOB, Scan-to-BIM LOD 200–400, visualización D5/Lumion.</p>
           <div class="deck-tags"><span>Revit</span><span>NYC DOB</span><span>EST Sync</span></div>
         </div>
-        <span class="deck-cta">Configurar Paquete BIM →</span>
+        <span class="deck-cta" data-i18n-es="Configurar Paquete BIM →" data-i18n-en="Configure BIM Package →">Configurar Paquete BIM →</span>
       </a>
 
       <a class="os-card deck-card span-4" data-hf-tilt data-keywords="growth crm n8n auditoria" onmouseenter="previewCore('trinity-nodes','#2563EB')" href="/servicios/">
         <div>
           <div class="deck-top"><span class="deck-badge">PROMII GROWTH</span><span style="font-size:11px;color:var(--os-muted);">AUDIT</span></div>
-          <h3>Fundación Digital, CRM & Flujos IA</h3>
-          <p>Diagnóstico 0–100, web, calendario 10 semanas, GoHighLevel/Odoo y n8n.</p>
+          <h3 data-i18n-es="Fundación Digital, CRM & Flujos IA" data-i18n-en="Digital foundation, CRM & AI flows">Fundación Digital, CRM & Flujos IA</h3>
+          <p data-i18n-es="Diagnóstico 0–100, web, calendario 10 semanas, GoHighLevel/Odoo y n8n." data-i18n-en="0–100 diagnostic, web, 10-week calendar, GoHighLevel/Odoo and n8n.">Diagnóstico 0–100, web, calendario 10 semanas, GoHighLevel/Odoo y n8n.</p>
         </div>
-        <span class="deck-cta">Hacer Diagnóstico →</span>
+        <span class="deck-cta" data-i18n-es="Hacer Diagnóstico →" data-i18n-en="Run Diagnostic →">Hacer Diagnóstico →</span>
       </a>
 
       <a class="os-card deck-card span-4" data-hf-tilt data-keywords="libro editorial press" onmouseenter="previewCore('droplet','#C88A1E')" href="/editorial/">
         <div>
           <div class="deck-top"><span class="deck-badge">ARCHIKATZ PRESS</span><span style="font-size:12px;font-weight:700;">US$590+</span></div>
-          <h3>Tu Libro Digital o Impreso</h3>
-          <p>De notas a KDP/ePub/ISO 216 con preview 3D y 100% regalías.</p>
+          <h3 data-i18n-es="Tu Libro Digital o Impreso" data-i18n-en="Your Digital or Print Book">Tu Libro Digital o Impreso</h3>
+          <p data-i18n-es="De notas a KDP/ePub/ISO 216 con preview 3D y 100% regalías." data-i18n-en="From notes to KDP/ePub/ISO 216 with 3D preview and 100% royalties.">De notas a KDP/ePub/ISO 216 con preview 3D y 100% regalías.</p>
         </div>
-        <span class="deck-cta">Diseñar Mi Libro →</span>
+        <span class="deck-cta" data-i18n-es="Diseñar Mi Libro →" data-i18n-en="Design My Book →">Diseñar Mi Libro →</span>
       </a>
 
       <a class="os-card deck-card span-4" data-hf-tilt data-keywords="eventos webinars rsvp" onmouseenter="previewCore('globe','#E0533C')" href="/eventos/">
         <div>
           <div class="deck-top"><span class="deck-badge">MOMENTS & WEBINARS</span></div>
-          <h3>Video-Invitaciones RSVP & Webinars</h3>
-          <p>Simulador 9:16 + Nextgen Webinar System.</p>
+          <h3 data-i18n-es="Video-Invitaciones RSVP & Webinars" data-i18n-en="RSVP Video Invitations & Webinars">Video-Invitaciones RSVP & Webinars</h3>
+          <p data-i18n-es="Simulador 9:16 + Nextgen Webinar System." data-i18n-en="9:16 simulator + Nextgen Webinar System.">Simulador 9:16 + Nextgen Webinar System.</p>
         </div>
-        <span class="deck-cta">Abrir Estudio de Eventos →</span>
+        <span class="deck-cta" data-i18n-es="Abrir Estudio de Eventos →" data-i18n-en="Open Events Studio →">Abrir Estudio de Eventos →</span>
       </a>
 
       <a class="os-card deck-card span-8" data-hf-tilt data-keywords="academy ia webgl tec-01" onmouseenter="previewCore('trinity-nodes','#0891B2')" href="/academy/">
         <div>
           <div class="deck-top"><span class="deck-badge">ARCHIKATZ ACADEMY</span><span style="font-size:11px;font-weight:700;color:var(--os-accent);">SIGN-UP</span></div>
-          <h3>IA Aplicada (IA-01) & WebGL Hiperfluido (TEC-01)</h3>
-          <p>Método C.O.T.A., prompts copiables, motor WebGL Liquid Glass v4.0 documentado.</p>
+          <h3 data-i18n-es="IA Aplicada (IA-01) & WebGL Hiperfluido (TEC-01)" data-i18n-en="Applied AI (IA-01) & Hyperfluid WebGL (TEC-01)">IA Aplicada (IA-01) & WebGL Hiperfluido (TEC-01)</h3>
+          <p data-i18n-es="Método C.O.T.A., prompts copiables, motor WebGL Liquid Glass v4.0 documentado." data-i18n-en="C.O.T.A. method, copyable prompts, documented Liquid Glass WebGL v4.0 engine.">Método C.O.T.A., prompts copiables, motor WebGL Liquid Glass v4.0 documentado.</p>
           <div class="deck-tags"><span>IA-01</span><span>TEC-01</span><span>BIM · PMI</span></div>
         </div>
-        <span class="deck-cta">Entrar al Campus →</span>
+        <span class="deck-cta" data-i18n-es="Entrar al Campus →" data-i18n-en="Enter Campus →">Entrar al Campus →</span>
       </a>
 
       <a class="os-card deck-card span-4" data-hf-tilt data-keywords="arcade juegos games" onmouseenter="previewCore('droplet','#22E0C8')" href="/arcade/">
         <div>
           <div class="deck-top"><span class="deck-badge">PROMII ARCADE</span><span style="font-size:11px;color:var(--os-muted);">20/20</span></div>
-          <h3>Bóveda IMII: 20 Protocolos</h3>
-          <p>Juegos vectoriales 60–120 FPS con audio Re Dórico.</p>
+          <h3 data-i18n-es="Bóveda IMII: 20 Protocolos" data-i18n-en="IMII Vault: 20 Protocols">Bóveda IMII: 20 Protocolos</h3>
+          <p data-i18n-es="Juegos vectoriales 60–120 FPS con audio Re Dórico." data-i18n-en="Vector games 60–120 FPS with Re Dorian audio.">Juegos vectoriales 60–120 FPS con audio Re Dórico.</p>
         </div>
-        <span class="deck-cta">Jugar Ahora →</span>
+        <span class="deck-cta" data-i18n-es="Jugar Ahora →" data-i18n-en="Play Now →">Jugar Ahora →</span>
       </a>
     </section>
 
@@ -299,11 +149,11 @@
       <div style="max-width:740px;">
         <div class="os-eyebrow" style="margin-bottom:4px;">OPEN ARCHITECTURE · HYPERFLUID v4.0</div>
         <strong style="font-size:16px;display:block;margin-bottom:4px;">¿Cómo construimos este motor WebGL + Cristal Líquido en < 180 KB?</strong>
-        <span style="font-size:13px;color:var(--os-muted);">Documentado en el estándar del repo y en ArchiKatz Academy (TEC-01).</span>
+        <span style="font-size:13px;color:var(--os-muted);" data-i18n-es="Documentado en el estándar del repo y en ArchiKatz Academy (TEC-01)." data-i18n-en="Documented in the repo standard and ArchiKatz Academy (TEC-01).">Documentado en el estándar del repo y en ArchiKatz Academy (TEC-01).</span>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn-os-primary" href="/academy/">🎓 Estudiar en Academy →</a>
-        <button type="button" class="btn-os-ghost" style="cursor:pointer;" onclick="document.querySelector('[data-hf-admin-btn]').click()">⚙ Probar Stage Admin</button>
+        <a class="btn-os-primary" href="/academy/" data-i18n-es="🎓 Estudiar en Academy →" data-i18n-en="🎓 Study at Academy →">🎓 Estudiar en Academy →</a>
+        <button type="button" class="btn-os-ghost" style="cursor:pointer;" onclick="document.querySelector('[data-hf-admin-btn]').click()" data-i18n-es="⚙ Probar Stage Admin" data-i18n-en="⚙ Try Stage Admin">⚙ Probar Stage Admin</button>
       </div>
     </section>
 
@@ -343,18 +193,12 @@
       const q = (document.getElementById('deckSearch').value || '').toLowerCase().trim();
       document.querySelectorAll('#bentoDeck .deck-card').forEach(card => {
         const hay = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
-        card.style.display = !q || hay.includes(q) ? 'flex' : 'none';
+        card.style.display = !q || hay.includes(q) ? '' : 'none';
       });
     }
-    window.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-        e.preventDefault();
-        document.getElementById('deckSearch').focus();
-      }
-    });
-    function updateStudioClocks() {
-      const now = new Date();
-      const fmt = (tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+
+    function tickClocks() {
+      const fmt = (tz) => new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
       const bog = document.getElementById('clkBog');
       const den = document.getElementById('clkDen');
       const nyc = document.getElementById('clkNyc');
@@ -362,8 +206,8 @@
       if (den) den.textContent = fmt('America/Denver');
       if (nyc) nyc.textContent = fmt('America/New_York');
     }
-    updateStudioClocks();
-    setInterval(updateStudioClocks, 20000);
+    tickClocks(); setInterval(tickClocks, 30000);
   </script>
+  <script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
 </body>
 </html>
