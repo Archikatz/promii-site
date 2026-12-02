@@ -61,22 +61,22 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
   <div class="topbar">
     <a href="/" style="display:inline-flex;align-items:center;gap:8px"><img src="/assets/logo/bz-mark-glass.svg" width="24" height="24" alt="Brian Zuleta"><span>PROMII</span></a>
     <nav style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px">
-      <a href="/servicios/">Servicios</a>
-      <a href="/editorial/">Editorial</a>
-      <a href="/academy/">Academy</a>
-      <a href="/#contacto">Contacto</a>
+      <a href="/servicios/" data-i18n-es="Servicios" data-i18n-en="Services">Servicios</a>
+      <a href="/editorial/" data-i18n-es="Editorial" data-i18n-en="Editorial">Editorial</a>
+      <a href="/academy/" data-i18n-es="Academy" data-i18n-en="Academy">Academy</a>
+      <a href="/#contacto" data-i18n-es="Contacto" data-i18n-en="Contact">Contacto</a>
     </nav>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <input id="curatorAlias" placeholder="Alias" style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff">
       <button class="btn-glass" type="button" id="btnSound" onclick="toggleArcadeSound()">SOUND ON</button>
       <button class="btn-glass" type="button" onclick="openRank()">RANK</button>
       <button class="btn-glass" type="button" onclick="openRate()">RATE</button>
-      <a class="btn-glass" href="/cotizador/" style="text-decoration:none">REQUEST A GAME</a>
+      <a class="btn-glass" href="/cotizador/" style="text-decoration:none" data-i18n-es="REQUEST A GAME" data-i18n-en="REQUEST A GAME">REQUEST A GAME</a>
     </div>
   </div>
   <div class="hero">
-    <h1>Promii Arcade</h1>
-    <p>20 kinetic protocols — liquid glass physics, BIM originals, and party runners. Filter by category or difficulty.</p>
+    <h1 data-i18n-es="Promii Arcade" data-i18n-en="Promii Arcade">Promii Arcade</h1>
+    <p data-i18n-es="20 protocolos cinéticos — física liquid glass, originales BIM y party runners. Filtra por categoría o dificultad." data-i18n-en="20 kinetic protocols — liquid glass physics, BIM originals, and party runners. Filter by category or difficulty.">20 kinetic protocols — liquid glass physics, BIM originals, and party runners. Filter by category or difficulty.</p>
   </div>
   <div class="filters" id="catFilters">
     <button class="filter-btn active" type="button" onclick="setCat('ALL',this)">ALL</button>
@@ -95,7 +95,7 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
   <div class="grid" id="grid"></div>
 </div>
 <footer class="site-foot-arcade" style="margin-top:40px;padding:24px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:12px">
-  <p style="margin:0 0 8px"><a href="/" style="color:var(--cyan)">promii.co</a> · <a href="/servicios/" style="color:var(--cyan)">Servicios</a> · <a href="/editorial/" style="color:var(--cyan)">Editorial</a> · <a href="/academy/" style="color:var(--cyan)">Academy</a> · <a href="/#contacto" style="color:var(--cyan)">Contacto</a></p>
+  <p style="margin:0 0 8px"><a href="/" style="color:var(--cyan)">promii.co</a> · <a href="/servicios/" style="color:var(--cyan)" data-i18n-es="Servicios" data-i18n-en="Services">Servicios</a> · <a href="/editorial/" style="color:var(--cyan)">Editorial</a> · <a href="/academy/" style="color:var(--cyan)">Academy</a> · <a href="/#contacto" style="color:var(--cyan)" data-i18n-es="Contacto" data-i18n-en="Contact">Contacto</a></p>
   <p style="margin:0">© Studio Brian Zuleta · Bogotá · Americas · LATAM · Europa</p>
 </footer>
 <div id="theater">
@@ -107,7 +107,7 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
 </div>
 <div id="rateHub" class="modal-scrim">
   <div class="modal-card">
-    <h3 style="margin-top:0">Rate the session</h3>
+    <h3 style="margin-top:0" data-i18n-es="Rate the session" data-i18n-en="Rate the session">Rate the session</h3>
     <div id="starRow" style="display:flex;gap:6px;margin:10px 0">
       <button type="button" data-s="1" class="btn-glass">1</button>
       <button type="button" data-s="2" class="btn-glass">2</button>
@@ -122,7 +122,7 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
 </div>
 <div id="rankHub" class="modal-scrim">
   <div class="modal-card">
-    <h3 style="margin-top:0">Peak ranking</h3>
+    <h3 style="margin-top:0" data-i18n-es="Peak ranking" data-i18n-en="Peak ranking">Peak ranking</h3>
     <ul id="rankList"></ul>
     <button class="btn-glass" style="width:100%;margin-top:12px" type="button" onclick="closeRank()">CLOSE</button>
   </div>
