@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Promii Moments · Video-Invitaciones & Webinars</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <meta name="description" content="Promii Moments: video-invitaciones RSVP 9:16 y webinars de alto registro. Bodas, galas y lanzamientos.">
 <link rel="canonical" href="https://promii.co/eventos/">
 <meta property="og:title" content="Promii Moments · Eventos">
@@ -35,12 +36,12 @@ main,.prm-container,.pack a,.glass-card{position:relative;z-index:3}
 <main class="prm-container" style="position:relative;z-index:3;padding-top:28px;padding-bottom:60px">
 <div class="cad-eyebrow">S-04 · MOMENTS & LIVE</div>
 <h1 class="prm-h1" data-i18n-es="Video-invitaciones RSVP y webinars de alto registro" data-i18n-en="RSVP video invitations and high-registration webinars">Video-invitaciones RSVP y webinars de alto registro</h1>
-<p class="prm-lead" data-i18n-es="Simulador móvil 9:16 para bodas y galas, envíos personalizados y el sistema Nextgen Webinar (+1,200 registros de referencia)." data-i18n-en="9:16 mobile simulator for weddings and galas, personalized sends, and the Nextgen Webinar system (+1,200 registration reference).">Simulador móvil 9:16 para bodas y galas, envíos personalizados y el sistema Nextgen Webinar (+1,200 registros de referencia).</p>
+<p class="prm-lead" data-i18n-es="Piezas 9:16 para bodas, galas y lanzamientos, más sistemas de webinar con embudo de registro." data-i18n-en="9:16 pieces for weddings, galas and launches, plus webinar systems with registration funnels.">Piezas 9:16 para bodas, galas y lanzamientos, más sistemas de webinar con embudo de registro.</p>
 <div class="pack">
 <a class="glass-card" data-hf-magnetic="0.28" href="/cotizador/?preset=eventos">
-<span class="prm-badge">RSVP VIDEO</span>
+<span class="prm-badge">RSVP</span>
 <h3 data-i18n-es="Video-invitación 9:16" data-i18n-en="9:16 video invitation">Video-invitación 9:16</h3>
-<p data-i18n-es="Tráiler con IA, tarjeta RSVP y broadcast a invitados. Ideal bodas, galas y lanzamientos." data-i18n-en="AI trailer, RSVP card, and guest broadcast. Built for weddings, galas, and launches.">Tráiler con IA, tarjeta RSVP y broadcast a invitados. Ideal bodas, galas y lanzamientos.</p>
+<p data-i18n-es="Guion, motion y CTA de confirmación. Entrega lista para WhatsApp e Instagram." data-i18n-en="Script, motion and confirmation CTA. Delivery ready for WhatsApp and Instagram.">Guion, motion y CTA de confirmación. Entrega lista para WhatsApp e Instagram.</p>
 </a>
 <a class="glass-card" data-hf-magnetic="0.28" href="/cotizador/?preset=eventos">
 <span class="prm-badge">WEBINAR</span>
@@ -65,17 +66,10 @@ main,.prm-container,.pack a,.glass-card{position:relative;z-index:3}
 </section>
 <div data-promii-footer></div>
 </main>
-<script src="/assets/promii-ecosystem.js"></script>
-<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
+<script src="/assets/promii-ecosystem.js" defer></script>
+<script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
 <script>if(window.PromiiOS)PromiiOS.initShell({});</script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.22"></canvas>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/assets/promii-hyperfluid-config.js"></script>
-<script src="/assets/promii-hyperfluid-engine.js"></script>
-<script>
-if (window.PromiiHyperfluid) {
-  PromiiHyperfluid.init({ canvasId: 'promii-webgl-canvas', ambient: true, act: 'globe', accent: '#E0533C', canvasOpacity: '0.22' });
-}
-</script>
+<script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="droplet" data-accent="#0F9D84" data-opacity="0.18"></script>
 </body>
 </html>
