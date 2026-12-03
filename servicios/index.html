@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Servicios Promii · BIM, Growth, Remodeling, Academy | Studio Brian Zuleta</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <meta name="description" content="Hub de servicios Promii: remodeling Americas & LATAM, growth digital, cotizador SOW, editorial ArchiKatz, academy IA/BIM y arcade. Alcance internacional.">
 <link rel="canonical" href="https://promii.co/servicios/">
 <meta property="og:type" content="website">
@@ -38,7 +39,6 @@ html[data-theme=dark] .card span{color:#a6a6bc}
     <h1 data-i18n-es="Hub de servicios modular" data-i18n-en="Modular services hub">Hub de servicios modular</h1>
     <p class="lead" data-i18n-es="Remodeling, Growth, Cotizador, Editorial, Eventos y Academy — misma arquitectura visual CAD + liquid glass del ecosistema. Alcance internacional (LATAM · Americas · Europa)." data-i18n-en="Remodeling, Growth, Estimator, Editorial, Events and Academy — same CAD + liquid glass architecture. International reach (LATAM · Americas · Europe).">Remodeling, Growth, Cotizador, Editorial, Eventos y Academy — misma arquitectura visual CAD + liquid glass del ecosistema. Alcance internacional (LATAM · Americas · Europa).</p>
   </div>
-  <p class="lead" style="margin-top:18px" data-i18n-es="Zero-Risk · Pay on Approval · Bilingüe ES/EN · Contactar · Cotizar en vivo" data-i18n-en="Zero-Risk · Pay on Approval · Bilingual ES/EN · Contact · Live quote">Zero-Risk · Pay on Approval · Bilingüe ES/EN · <a href="/#contacto" style="color:#0F9D84">Contactar</a> · <a href="/cotizador/" style="color:#0F9D84">Cotizar en vivo</a></p>
   <div class="grid">
     <a class="card" data-hf-magnetic="0.28" href="/remodeling/"><strong data-i18n-es="Remodeling · Americas & LATAM" data-i18n-en="Remodeling · Americas & LATAM">Remodeling · Americas & LATAM</strong><span data-i18n-es="Estimador internacional · SOW · agenda de visita" data-i18n-en="International estimator · SOW · site visit">Estimador internacional · SOW · agenda de visita</span></a>
     <a class="card" data-hf-magnetic="0.28" href="/servicios/growth.html"><strong>Promii Growth</strong><span data-i18n-es="Auditoría 0–100 · 4 etapas · radar" data-i18n-en="0–100 audit · 4 stages · radar">Auditoría 0–100 · 4 etapas · radar</span></a>
@@ -51,17 +51,10 @@ html[data-theme=dark] .card span{color:#a6a6bc}
   </div>
   <div data-promii-footer></div>
 </div>
-<script src="/assets/promii-ecosystem.js"></script>
-<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
+<script src="/assets/promii-ecosystem.js" defer></script>
+<script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
 <script>if(window.PromiiOS)PromiiOS.initShell({});</script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.20"></canvas>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/assets/promii-hyperfluid-config.js"></script>
-<script src="/assets/promii-hyperfluid-engine.js"></script>
-<script>
-if (window.PromiiHyperfluid) {
-  PromiiHyperfluid.init({ canvasId: 'promii-webgl-canvas', ambient: true, act: 'trinity-nodes', accent: '#2563EB', canvasOpacity: '0.20' });
-}
-</script>
+<script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="droplet" data-accent="#0F9D84" data-opacity="0.2"></script>
 </body>
 </html>
