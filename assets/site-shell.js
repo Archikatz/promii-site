@@ -1,4 +1,6 @@
-/* Promii chrome · nav, ES/EN, theme, footer — unified across verticals */
+/* Promii chrome · nav, ES/EN, theme, footer — unified across verticals
+ * v=chrome6 · 2026-12-03
+ */
 (function () {
   var SITE = window.PROMII_SITE = {
     nav: [
@@ -11,6 +13,7 @@
       { k: 'academy', t: { es: 'Academy', en: 'Academy' }, href: '/academy/' },
       { k: 'arcade', t: { es: 'Arcade', en: 'Arcade' }, href: '/games/' },
       { k: 'blog', t: { es: 'Blog', en: 'Blog' }, href: '/blog/' },
+      { k: 'bitacora', t: { es: 'Bitácora', en: 'Log' }, href: '/bitacora/' },
       { k: 'contact', t: { es: 'Contacto', en: 'Contact' }, href: '/#contacto' }
     ],
     social: [
@@ -102,6 +105,9 @@
     document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
     });
+    document.querySelectorAll('.pm-lang button[data-l]').forEach(function (btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-l') === lang);
+    });
   }
   function setLang(l) {
     lang = l === 'en' ? 'en' : 'es';
@@ -110,6 +116,7 @@
     if (window.PromiiOS && typeof window.PromiiOS.setLang === 'function') {
       try { window.PromiiOS.setLang(lang); } catch (e) {}
     }
+    try { window.dispatchEvent(new CustomEvent('promii:lang', { detail: { lang: lang } })); } catch (e) {}
     drawChrome();
   }
   function toggleTheme() {
@@ -145,10 +152,9 @@
       '.pm-foot h4{margin:0 0 8px;font-size:11px;letter-spacing:1.4px;opacity:.55}' +
       '.pm-foot a{display:block;color:inherit;opacity:.8;text-decoration:none;font-size:13px;margin:4px 0}' +
       '.pm-foot a:hover{opacity:1}.pm-foot p,.pm-foot small{opacity:.7;font-size:13px;line-height:1.45}' +
-      /* enrich vertical topbars */
-      '.prm-topbar .pm-tools-inline{display:flex;align-items:center;gap:6px;margin-left:8px;flex-wrap:wrap}' +
-      '.prm-topbar .pm-tools-inline button,.prm-topbar .pm-tools-inline a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:999px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;text-decoration:none;padding:0;font-size:11px}' +
-      'html[data-theme=light] .prm-topbar .pm-tools-inline button,html[data-theme=light] .prm-topbar .pm-tools-inline a{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1)}';
+      '.prm-topbar .pm-tools-inline,.os-topbar .pm-tools-inline{display:flex;align-items:center;gap:6px;margin-left:8px;flex-wrap:wrap}' +
+      '.prm-topbar .pm-tools-inline button,.prm-topbar .pm-tools-inline a,.os-topbar .pm-tools-inline button,.os-topbar .pm-tools-inline a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:inherit;border-radius:999px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;text-decoration:none;padding:0;font-size:11px}' +
+      'html[data-theme=light] .prm-topbar .pm-tools-inline button,html[data-theme=light] .prm-topbar .pm-tools-inline a,html[data-theme=light] .os-topbar .pm-tools-inline button,html[data-theme=light] .os-topbar .pm-tools-inline a{background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.1)}';
     document.head.appendChild(st);
   }
 
@@ -160,7 +166,7 @@
       '<div><h4>' + esc(L(SITE.ui.explore)) + '</h4>' +
       SITE.nav.map(function (n) { return '<a href="' + n.href + '">' + esc(L(n.t)) + '</a>'; }).join('') + '</div>' +
       '<div><h4>' + esc(L(SITE.ui.learn)) + '</h4>' +
-      '<a href="/about/">About</a><a href="/blog/">Blog</a><a href="/editorial/">Editorial</a>' +
+      '<a href="/about/">About</a><a href="/blog/">Blog</a><a href="/bitacora/">Bitácora</a><a href="/editorial/">Editorial</a>' +
       '<a href="/academy/">Academy</a><a href="/lab/">Lab</a><a href="/games/">Arcade</a><a href="/servicios/">Servicios</a><a href="/cotizador/">Cotizador</a></div>' +
       '<div><h4>' + esc(L(SITE.ui.social)) + '</h4>' +
       SITE.social.map(function (s) {
@@ -191,16 +197,73 @@
     foot.innerHTML = footerHtml();
   }
 
+  function toolsInlineHtml() {
+    return (
+      '<a href="/" title="Home">' + DROP + '</a>' +
+      '<button type="button" class="pm-theme" title="' + esc(L(SITE.ui.theme)) + '">' + (theme() === 'light' ? '☾' : '☀') + '</button>' +
+      '<div class="pm-lang" role="group" style="display:flex;gap:4px">' +
+      '<button type="button" data-l="es" class="' + (lang === 'es' ? 'on' : '') + '" style="width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer">ES</button>' +
+      '<button type="button" data-l="en" class="' + (lang === 'en' ? 'on' : '') + '" style="width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer">EN</button></div>'
+    );
+  }
+
+  function wireLangButtons(root) {
+    if (!root) return;
+    root.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+      if (!btn.getAttribute('data-pm-bound')) {
+        btn.setAttribute('data-pm-bound', '1');
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-lang-btn'));
+        });
+      }
+    });
+  }
+
+  function enrichExistingTopbar(top) {
+    var inner = top.querySelector('.prm-topbar-inner, .os-topbar-inner') || top;
+    var navEl = inner.querySelector('.prm-nav-links, .os-nav');
+    if (navEl && navEl.children.length < 6) {
+      var extra = [
+        ['/', 'Inicio'],
+        ['/editorial/', 'Editorial'],
+        ['/games/', 'Arcade'],
+        ['/academy/', 'Academy'],
+        ['/#contacto', 'Contacto']
+      ];
+      extra.forEach(function (pair) {
+        var exists = false;
+        navEl.querySelectorAll('a').forEach(function (a) {
+          if (a.getAttribute('href') === pair[0]) exists = true;
+        });
+        if (!exists) {
+          var a = document.createElement('a');
+          a.href = pair[0];
+          a.textContent = pair[1];
+          navEl.appendChild(a);
+        }
+      });
+    }
+    var tools = inner.querySelector('.prm-toggles, .os-tools') || inner;
+    if (!inner.querySelector('.pm-tools-inline')) {
+      var box = document.createElement('div');
+      box.className = 'pm-tools-inline';
+      box.innerHTML = toolsInlineHtml();
+      tools.appendChild(box);
+    }
+    wireLangButtons(inner);
+  }
+
   function ensureHeader() {
     if (document.body && document.body.getAttribute('data-no-shell') === '1') return;
     if (document.querySelector('.hf-header')) return;
     var path = (location.pathname || '/');
     if (path.indexOf('/games') === 0) return;
 
-    // Vertical pages with prm-topbar: keep their bar, enrich tools, still full footer
-    var top = document.querySelector('.prm-topbar');
-    if (top) {
-      enrichPrmTopbar(top);
+    // Native vertical bars — enrich only, never inject second header
+    var native = document.querySelector('.prm-topbar, .os-topbar');
+    if (native) {
+      enrichExistingTopbar(native);
       return;
     }
 
@@ -224,55 +287,6 @@
       '<button type="button" class="pm-menu">' + esc(L(SITE.ui.menu)) + '</button></div>';
   }
 
-  function enrichPrmTopbar(top) {
-    var inner = top.querySelector('.prm-topbar-inner') || top;
-    // Add global nav links if sparse
-    var navEl = inner.querySelector('.prm-nav-links');
-    if (navEl && navEl.children.length < 6) {
-      var extra = [
-        ['/', 'Inicio'],
-        ['/editorial/', 'Editorial'],
-        ['/games/', 'Arcade'],
-        ['/academy/', 'Academy'],
-        ['/#contacto', 'Contacto']
-      ];
-      extra.forEach(function (pair) {
-        var exists = false;
-        navEl.querySelectorAll('a').forEach(function (a) {
-          if (a.getAttribute('href') === pair[0]) exists = true;
-        });
-        if (!exists) {
-          var a = document.createElement('a');
-          a.href = pair[0];
-          a.textContent = pair[1];
-          navEl.appendChild(a);
-        }
-      });
-    }
-    var tools = inner.querySelector('.prm-toggles') || inner;
-    if (!inner.querySelector('.pm-tools-inline')) {
-      var box = document.createElement('div');
-      box.className = 'pm-tools-inline';
-      box.innerHTML =
-        '<a href="/" title="Home">' + DROP + '</a>' +
-        '<button type="button" class="pm-theme" title="' + esc(L(SITE.ui.theme)) + '">' + (theme() === 'light' ? '☾' : '☀') + '</button>' +
-        '<div class="pm-lang" role="group" style="display:flex;gap:4px">' +
-        '<button type="button" data-l="es" class="' + (lang === 'es' ? 'on' : '') + '" style="width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer">ES</button>' +
-        '<button type="button" data-l="en" class="' + (lang === 'en' ? 'on' : '') + '" style="width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:inherit;cursor:pointer">EN</button></div>';
-      tools.appendChild(box);
-    }
-    // Wire existing data-lang-btn
-    inner.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
-      btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
-      if (!btn.getAttribute('data-pm-bound')) {
-        btn.setAttribute('data-pm-bound', '1');
-        btn.addEventListener('click', function () {
-          setLang(btn.getAttribute('data-lang-btn'));
-        });
-      }
-    });
-  }
-
   function drawChrome() {
     if (mode === 'data') return;
     if (!document.body) return;
@@ -294,6 +308,11 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    var langBtn = t.closest('[data-lang-btn]');
+    if (langBtn && langBtn.getAttribute('data-lang-btn')) {
+      setLang(langBtn.getAttribute('data-lang-btn'));
+      return;
+    }
     var lb = t.closest('.pm-lang button, button[data-l]');
     if (lb && lb.getAttribute('data-l')) {
       setLang(lb.getAttribute('data-l'));
@@ -318,7 +337,6 @@
   window.PROMII_SET_THEME = applyTheme;
   window.PROMII_DRAW_CHROME = drawChrome;
 
-  // optional helpers
   (function loadExtras() {
     function add(src, id) {
       if (document.getElementById(id)) return;
