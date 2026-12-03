@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Promii OS · Command Deck & Studio Brian Zuleta | /home</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <meta name="description" content="Promii OS Command Deck — consola espacial del ecosistema: verticales, servicios, arcade y editorial. Studio Brian Zuleta.">
   <link rel="canonical" href="https://promii.co/home/">
   <meta property="og:type" content="website">
@@ -162,23 +163,30 @@
 
   <div data-promii-footer style="position:relative;z-index:5;"></div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="/assets/promii-ecosystem.js"></script>
-  <script src="/assets/promii-hyperfluid-config.js"></script>
-  <script src="/assets/promii-hyperfluid-engine.js"></script>
+  <script src="/assets/promii-ecosystem.js" defer></script>
+  <script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
   <script>
-    if (window.PromiiOS) { PromiiOS.initShell({ basePath: '..' }); }
-    if (window.PromiiHyperfluid) { PromiiHyperfluid.init({ canvasId: 'promii-webgl-canvas' }); }
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.PromiiOS) { PromiiOS.initShell({ basePath: '..' }); }
 
-    document.querySelectorAll('.os-card').forEach(card => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      document.querySelectorAll('.os-card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
       });
+
+      function tickClocks() {
+        const fmt = (tz) => new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
+        const bog = document.getElementById('clkBog');
+        const den = document.getElementById('clkDen');
+        const nyc = document.getElementById('clkNyc');
+        if (bog) bog.textContent = fmt('America/Bogota');
+        if (den) den.textContent = fmt('America/Denver');
+        if (nyc) nyc.textContent = fmt('America/New_York');
+      }
+      tickClocks(); setInterval(tickClocks, 30000);
     });
 
     function switchCore(actName, hex, btnEl) {
@@ -196,18 +204,7 @@
         card.style.display = !q || hay.includes(q) ? '' : 'none';
       });
     }
-
-    function tickClocks() {
-      const fmt = (tz) => new Date().toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
-      const bog = document.getElementById('clkBog');
-      const den = document.getElementById('clkDen');
-      const nyc = document.getElementById('clkNyc');
-      if (bog) bog.textContent = fmt('America/Bogota');
-      if (den) den.textContent = fmt('America/Denver');
-      if (nyc) nyc.textContent = fmt('America/New_York');
-    }
-    tickClocks(); setInterval(tickClocks, 30000);
   </script>
-  <script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
+  <script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="droplet" data-accent="#0F9D84" data-opacity="0.15"></script>
 </body>
 </html>
