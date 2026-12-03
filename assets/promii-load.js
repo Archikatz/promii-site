@@ -1,12 +1,6 @@
-/* Promii progressive loader · v1
- * - Defers heavy CDN libs (three ~590KB, gsap, lenis) until after HTML parse
- * - Skips WebGL stack when reduced-motion, Save-Data, or no WebGL
- * - data-mode="full" → three + gsap + ScrollTrigger + lenis + hyperfluid + home-ui-fix
- * - data-mode="ambient" → three + hyperfluid only (verticals)
- * - data-mode="none" → no WebGL (forms/chrome only)
- *
- * Usage:
- *   <script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="droplet" data-accent="#0F9D84" data-opacity="0.18"></script>
+/* Promii progressive loader · v1.1
+ * Defers three/gsap/lenis; skips WebGL on reduced-motion / Save-Data / no GL.
+ * data-mode=full|ambient|none
  */
 (function () {
   var script = document.currentScript;
@@ -16,7 +10,9 @@
   var opacity = (script && script.getAttribute('data-opacity')) || '';
   var canvasId = (script && script.getAttribute('data-canvas')) || 'promii-webgl-canvas';
 
-  function qs(sel) { return document.querySelector(sel); }
+  // Pinned full engine while /assets copy is restored (includes scene code)
+  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@9611b70975cd0492ae3764738f619f905b33d0da/assets/promii-hyperfluid-engine.js';
+  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=perf2';
 
   function shouldLoadWebGL() {
     try {
@@ -29,8 +25,7 @@
     } catch (e) {}
     try {
       var canvas = document.createElement('canvas');
-      var gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-      return !!gl;
+      return !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
     } catch (e) {
       return false;
     }
@@ -47,17 +42,32 @@
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       if (!src) return resolve();
-      // already present?
       var found = Array.prototype.some.call(document.scripts, function (s) {
-        return s.src && s.src.indexOf(src.split('?')[0]) !== -1;
+        return s.src && (s.src === src || s.src.indexOf(src.split('?')[0].replace(/^https?:/, '')) !== -1 || s.src.indexOf(src.split('/').pop()) !== -1);
       });
-      if (found) return resolve();
+      if (found && src.indexOf('hyperfluid-engine') === -1) return resolve();
       var s = document.createElement('script');
       s.src = src;
-      s.async = false; // preserve order within chain
+      s.async = false;
       s.onload = function () { resolve(); };
       s.onerror = function () { reject(new Error('fail ' + src)); };
       document.head.appendChild(s);
+    });
+  }
+
+  function loadEngine() {
+    return loadScript(ENGINE_LOCAL).catch(function () {
+      return loadScript(ENGINE_CDN);
+    }).then(function () {
+      // If local was a stub (no setAct real), fall back to CDN
+      if (window.PromiiHyperfluid && typeof window.PromiiHyperfluid.setAct === 'function') {
+        try {
+          var cfg = window.PromiiHyperfluid.getConfig && window.PromiiHyperfluid.getConfig();
+          // stub has empty setAct that is still a function — detect via toString length
+          var body = Function.prototype.toString.call(window.PromiiHyperfluid.setAct);
+          if (body.length < 40) return loadScript(ENGINE_CDN);
+        } catch (e) {}
+      }
     });
   }
 
@@ -100,19 +110,19 @@
         'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',
         'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js',
         'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js',
-        '/assets/promii-hyperfluid-config.js',
-        '/assets/promii-hyperfluid-engine.js',
-        '/assets/home-ui-fix.js?v=drop1'
+        '/assets/promii-hyperfluid-config.js'
       ];
     } else {
-      // ambient verticals
       urls = [
         'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-        '/assets/promii-hyperfluid-config.js',
-        '/assets/promii-hyperfluid-engine.js'
+        '/assets/promii-hyperfluid-config.js'
       ];
     }
     chain(urls)
+      .then(loadEngine)
+      .then(function () {
+        if (mode === 'full') return loadScript('/assets/home-ui-fix.js?v=drop1');
+      })
       .then(bootHyperfluid)
       .catch(function (err) {
         console.warn('[promii-load]', err);
