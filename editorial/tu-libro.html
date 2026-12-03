@@ -15,13 +15,14 @@
 .spine{position:absolute;left:-18px;top:0;width:18px;height:100%;background:linear-gradient(90deg,#0d9488,#115e59);transform:rotateY(-90deg);transform-origin:right center;border-radius:4px 0 0 4px}
 .pages{position:absolute;right:-8px;top:4px;bottom:4px;width:8px;background:repeating-linear-gradient(#f8fafc,#f8fafc 2px,#e2e8f0 2px,#e2e8f0 3px);border-radius:0 2px 2px 0}
 .cfg label{display:block;font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-muted);margin:14px 0 6px}
-.cfg select,.cfg input{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.65);background:rgba(255,255,255,.5);backdrop-filter:blur(8px);font-size:13px}
+.cfg select,.cfg input{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(255,255,255,.65);background:rgba(255,255,255,.5);backdrop-filter:blur(8px);font-size:13px;box-sizing:border-box}
 .price-box{margin-top:18px;padding:16px;border-radius:16px}
 .price-box .big{font-family:Georgia,serif;font-size:28px;color:#22E0C8}
 .opt{display:flex;gap:8px;flex-wrap:wrap}
 .opt button{padding:8px 14px;border-radius:999px;cursor:pointer;font-size:12px}
 body[data-vertical=press]{--accent:#C88A1E;--accent-soft:rgba(200,138,30,.11);--accent-border:rgba(200,138,30,.35)}
 main,.prm-container,.book-layout,.cfg{position:relative;z-index:3}
+#cFormStatus{font-size:12px;min-height:1.2em;margin:8px 0 0;color:#e0533c}
 @media (max-width:768px){#promii-webgl-canvas{opacity:0.12 !important}}
 @media (prefers-reduced-motion: reduce){#promii-webgl-canvas{display:none !important}}
 </style>
@@ -78,15 +79,17 @@ main,.prm-container,.book-layout,.cfg{position:relative;z-index:3}
       <div style="font-size:11px;margin-top:6px;opacity:.7">Ticket <span id="ticket"></span></div>
     </div>
     <label style="margin-top:14px" data-i18n-es="Nombre *" data-i18n-en="Name *">Nombre *</label>
-    <input id="cName" placeholder="Tu nombre">
+    <input id="cName" name="name" placeholder="Tu nombre" autocomplete="name" required aria-required="true">
     <label data-i18n-es="Email *" data-i18n-en="Email *">Email *</label>
-    <input id="cMail" type="email" placeholder="tu@email.com">
+    <input id="cMail" name="email" type="email" placeholder="tu@email.com" autocomplete="email" required aria-required="true">
+    <p id="cFormStatus" role="status" aria-live="polite"></p>
     <button type="button" class="btn-prm" data-hf-magnetic="0.28" style="width:100%;justify-content:center;margin-top:14px" onclick="send()" data-i18n-es="Solicitar por WhatsApp →" data-i18n-en="Request via WhatsApp →">Solicitar por WhatsApp →</button>
   </div>
 </div>
 <div data-promii-footer></div>
 </main>
 <script src="/assets/promii-ecosystem.js"></script>
+<script src="/assets/promii-validate.js?v=1"></script>
 <script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
 <script>
 let fmt='digital';
@@ -112,13 +115,27 @@ function sync(){
 }
 function send(){
  const b=window.__book||{};
- const name=document.getElementById('cName').value.trim();
- const mail=document.getElementById('cMail').value.trim();
- if(!name||!mail){alert('Nombre y email requeridos');return;}
- const msg=['ARCHIKATZ PRESS '+ticket,'Libro: '+b.title,'Formato: '+b.fmt,'Páginas: '+b.pages,'Idioma: '+b.lang,'Arte: '+(b.art?'sí':'no'),'Landing: '+(b.web?'sí':'no'),'Estimado: US$'+b.base,'Contacto: '+name+' · '+mail].join('\n');
+ const nameEl=document.getElementById('cName');
+ const mailEl=document.getElementById('cMail');
+ const statusEl=document.getElementById('cFormStatus');
+ let data=null;
+ if(window.PromiiValidate){
+   data=PromiiValidate.validateContact({ nameEl:nameEl, emailEl:mailEl, statusEl:statusEl });
+ } else {
+   const name=nameEl.value.trim(), mail=mailEl.value.trim();
+   if(!name||!mail||mail.indexOf('@')<1){ statusEl.textContent='Nombre y email válidos requeridos'; return; }
+   data={name:name,email:mail};
+ }
+ if(!data) return;
+ statusEl.textContent='';
+ const msg=['ARCHIKATZ PRESS '+ticket,'Libro: '+b.title,'Formato: '+b.fmt,'Páginas: '+b.pages,'Idioma: '+b.lang,'Arte: '+(b.art?'sí':'no'),'Landing: '+(b.web?'sí':'no'),'Estimado: US$'+b.base,'Contacto: '+data.name+' · '+data.email].join('\n');
  if(window.PromiiOS) PromiiOS.openWhatsApp(msg); else window.open('https://wa.me/573160570258?text='+encodeURIComponent(msg),'_blank');
 }
 if(window.PromiiOS) PromiiOS.initShell({});
+if(window.PromiiValidate){
+  PromiiValidate.bindLive(document.getElementById('cName'),'name');
+  PromiiValidate.bindLive(document.getElementById('cMail'),'email');
+}
 sync();
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.20"></canvas>
