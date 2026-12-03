@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ArchiKatz Press · Tu Libro | Promii Editorial</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/promii-ecosystem.css">
 <style>
 .book-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);gap:28px;align-items:start}
@@ -90,7 +91,7 @@ main,.prm-container,.book-layout,.cfg{position:relative;z-index:3}
 </main>
 <script src="/assets/promii-ecosystem.js"></script>
 <script src="/assets/promii-validate.js?v=1"></script>
-<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
+<script src="/assets/site-shell.js?v=chrome6" data-mode="full"></script>
 <script>
 let fmt='digital';
 const ticket='PRM-BK-'+Math.floor(100+Math.random()*899);
@@ -139,13 +140,6 @@ if(window.PromiiValidate){
 sync();
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.20"></canvas>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/assets/promii-hyperfluid-config.js"></script>
-<script src="/assets/promii-hyperfluid-engine.js"></script>
-<script>
-if (window.PromiiHyperfluid) {
-  PromiiHyperfluid.init({ canvasId: 'promii-webgl-canvas', ambient: true, act: 'droplet', accent: '#C88A1E', canvasOpacity: '0.20' });
-}
-</script>
+<script src="/assets/promii-load.js?v=2" defer data-mode="ambient" data-act="droplet" data-accent="#C88A1E" data-opacity="0.20"></script>
 </body>
 </html>
