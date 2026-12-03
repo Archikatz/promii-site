@@ -5,6 +5,7 @@
 <script>try{var t=localStorage.getItem("promii-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Editorial · Fractalia & Psicodelia · ArchiKatz</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <meta name="description" content="Tomo I: Fractalia y Psicodelia. Libros íntegros del manuscrito PDF en segunda persona. ArchiKatz Press · Promii.">
 <link rel="canonical" href="https://promii.co/editorial/">
 <meta property="og:type" content="website">
@@ -33,32 +34,31 @@ h1{font:700 clamp(30px,5vw,48px)/1.1 "Playfair Display",serif}
 html[data-theme="light"] body{background:#f4f0e6;color:#1a1814}
 html[data-theme="light"] .lede,html[data-theme="light"] .book p{color:#6a6658}
 main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
-@media (max-width:768px){#promii-webgl-canvas{opacity:0.14 !important}}
+@media (max-width:768px){#promii-webgl-canvas{opacity:0.12 !important}}
 @media (prefers-reduced-motion: reduce){#promii-webgl-canvas{display:none !important}}
 </style>
 </head>
-<body style="position:relative">
+<body>
 <main class="wrap">
-  <p class="k" data-i18n-es="Sello editorial · Tomo I" data-i18n-en="Publishing imprint · Volume I">Sello editorial · Tomo I</p>
-  <h1 data-i18n-es="ArchiKatz Editorial" data-i18n-en="ArchiKatz Editorial">ArchiKatz Editorial</h1>
-  <p class="lede" data-i18n-es="Dos libros. Una cinta de Möbius. Texto narrativo íntegro del manuscrito PDF — en segunda persona, como lo redactaste." data-i18n-en="Two books. One Möbius strip. Full narrative text from the PDF manuscript — second person, as written.">Dos libros. Una cinta de Möbius. Texto narrativo íntegro del manuscrito PDF — en segunda persona, como lo redactaste.</p>
+  <p class="k">ArchiKatz Press · Tomo I</p>
+  <h1 data-i18n-es="Fractalia & Psicodelia" data-i18n-en="Fractalia & Psicodelia">Fractalia & Psicodelia</h1>
+  <p class="lede" data-i18n-es="Dos libros íntegros en segunda persona. Lee en el sitio o abre el manuscrito PDF." data-i18n-en="Two complete books in second person. Read on-site or open the manuscript PDF.">Dos libros íntegros en segunda persona. Lee en el sitio o abre el manuscrito PDF.</p>
   <div class="grid">
     <a class="book" href="libro.html?libro=fractalia">
-      <p class="k" data-i18n-es="Orden · Geometría" data-i18n-en="Order · Geometry">Orden · Geometría</p>
+      <p class="k">01</p>
       <h2>Fractalia</h2>
-      <p data-i18n-es="El Universo de la Razón y el Orden Geométrico. Ocho capítulos Fibonacci." data-i18n-en="The Universe of Reason and Geometric Order. Eight Fibonacci chapters.">El Universo de la Razón y el Orden Geométrico. Ocho capítulos Fibonacci.</p>
-      <div class="go" data-i18n-es="Leer Fractalia →" data-i18n-en="Read Fractalia →">Leer Fractalia →</div>
+      <p data-i18n-es="El plano, el umbral y la ciudad que respira." data-i18n-en="The plan, the threshold, and the city that breathes.">El plano, el umbral y la ciudad que respira.</p>
+      <p class="go" data-i18n-es="Leer →" data-i18n-en="Read →">Leer →</p>
     </a>
     <a class="book psi" href="libro.html?libro=psicodelia">
-      <p class="k" data-i18n-es="Caos · Fluidez" data-i18n-en="Chaos · Flow">Caos · Fluidez</p>
+      <p class="k">02</p>
       <h2>Psicodelia</h2>
-      <p data-i18n-es="El Universo del Caos y la Fluidez Emocional. Espejo del mismo rayo de luz." data-i18n-en="The Universe of Chaos and Emotional Flow. Mirror of the same ray of light.">El Universo del Caos y la Fluidez Emocional. Espejo del mismo rayo de luz.</p>
-      <div class="go" data-i18n-es="Leer Psicodelia →" data-i18n-en="Read Psicodelia →">Leer Psicodelia →</div>
+      <p data-i18n-es="Neón, memoria y el otro lado del umbral." data-i18n-en="Neon, memory, and the other side of the threshold.">Neón, memoria y el otro lado del umbral.</p>
+      <p class="go" data-i18n-es="Leer →" data-i18n-en="Read →">Leer →</p>
     </a>
   </div>
   <div class="side">
-    <p class="k" data-i18n-es="También en el sello" data-i18n-en="Also in the imprint">También en el sello</p>
-    <p style="margin:8px 0"><a href="toon.html?ep=ep00-la-guardiana-del-umbral" data-i18n-es="Ep. 0 · Guardiana del Umbral" data-i18n-en="Ep. 0 · Guardian of the Threshold">Ep. 0 · Guardiana del Umbral</a> (webtoon)</p>
+    <p style="margin:8px 0"><a href="toon.html" data-i18n-es="Ep. 0 · Guardiana del Umbral" data-i18n-en="Ep. 0 · Guardian of the Threshold">Ep. 0 · Guardiana del Umbral</a> (webtoon)</p>
     <p style="margin:8px 0"><a href="proceso-creador.html" data-i18n-es="Making-of · Manuscrito del Creador" data-i18n-en="Making-of · Creator’s manuscript">Making-of · Manuscrito del Creador</a></p>
     <p style="margin:8px 0"><a href="/archikatz/" data-i18n-es="Universo ArchiKatz" data-i18n-en="ArchiKatz universe">Universo ArchiKatz</a></p>
   </div>
@@ -73,16 +73,9 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
   </section>
   <div data-promii-footer></div>
 </main>
-<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
-<script src="/assets/engagement.js?v=2"></script>
+<script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
+<script src="/assets/engagement.js?v=2" defer></script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.26"></canvas>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/assets/promii-hyperfluid-config.js"></script>
-<script src="/assets/promii-hyperfluid-engine.js"></script>
-<script>
-if (window.PromiiHyperfluid) {
-  PromiiHyperfluid.init({ canvasId: 'promii-webgl-canvas', ambient: true, act: 'droplet', accent: '#D4AF37', canvasOpacity: '0.26' });
-}
-</script>
+<script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="obsidian-vault" data-accent="#C88A1E" data-opacity="0.2"></script>
 </body>
 </html>
