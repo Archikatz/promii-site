@@ -14,18 +14,21 @@
 <meta property="og:description" content="Libros íntegros, toons y universo narrativo ArchiKatz Press.">
 <meta property="og:image" content="https://promii.co/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap"></noscript>
 <style>
-body{margin:0;background:#0a0a0f;color:#f2efe6;font:16px/1.5 Inter,system-ui}
+body{margin:0;background:#0a0a0f;color:#f2efe6;font:16px/1.5 Inter,system-ui,sans-serif}
 .wrap{max-width:920px;margin:0 auto;padding:32px 16px 90px}
-.k{font:600 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:#d4af37}
-h1{font:700 clamp(30px,5vw,48px)/1.1 "Playfair Display",serif}
+.k{font:600 11px Inter,system-ui;letter-spacing:.16em;text-transform:uppercase;color:#d4af37}
+h1{font:700 clamp(30px,5vw,48px)/1.1 "Playfair Display",Georgia,serif}
 .lede{color:#9a9688;max-width:50ch}
 .grid{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin:28px 0}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 .book{display:block;padding:24px;border-radius:20px;border:1px solid rgba(212,175,55,.35);background:linear-gradient(145deg,rgba(212,175,55,.1),rgba(255,255,255,.03));text-decoration:none;color:inherit;min-height:180px}
 .book.psi{border-color:rgba(201,160,255,.4);background:linear-gradient(145deg,rgba(201,160,255,.12),rgba(255,255,255,.03))}
-.book h2{font:700 26px "Playfair Display",serif;margin:8px 0}
+.book h2{font:700 26px "Playfair Display",Georgia,serif;margin:8px 0}
 .book p{color:#a6a6bc;font-size:14.5px}
 .go{margin-top:14px;color:#d4af37;font-weight:600}
 .book.psi .go{color:#c9a0ff}
@@ -41,7 +44,7 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
 <body>
 <main class="wrap">
   <p class="k">ArchiKatz Press · Tomo I</p>
-  <h1 data-i18n-es="Fractalia & Psicodelia" data-i18n-en="Fractalia & Psicodelia">Fractalia & Psicodelia</h1>
+  <h1 data-i18n-es="Fractalia &amp; Psicodelia" data-i18n-en="Fractalia &amp; Psicodelia">Fractalia &amp; Psicodelia</h1>
   <p class="lede" data-i18n-es="Dos libros íntegros en segunda persona. Lee en el sitio o abre el manuscrito PDF." data-i18n-en="Two complete books in second person. Read on-site or open the manuscript PDF.">Dos libros íntegros en segunda persona. Lee en el sitio o abre el manuscrito PDF.</p>
   <div class="grid">
     <a class="book" href="libro.html?libro=fractalia">
@@ -64,7 +67,7 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
   </div>
   <section class="cta-strip" style="margin:40px 0 24px;padding:28px 24px;border-radius:20px;border:1px solid rgba(212,175,55,.35);background:linear-gradient(145deg,rgba(212,175,55,.12),rgba(255,255,255,.03))">
     <p class="k" style="margin:0 0 8px" data-i18n-es="Publica con ArchiKatz Press" data-i18n-en="Publish with ArchiKatz Press">Publica con ArchiKatz Press</p>
-    <h2 style="font:700 clamp(22px,3vw,30px)/1.15 Playfair Display,serif;margin:0 0 10px" data-i18n-es="¿Quieres ver tu historia aquí?" data-i18n-en="Want your story here?">¿Quieres ver tu historia aquí?</h2>
+    <h2 style="font:700 clamp(22px,3vw,30px)/1.15 Playfair Display,Georgia,serif;margin:0 0 10px" data-i18n-es="¿Quieres ver tu historia aquí?" data-i18n-en="Want your story here?">¿Quieres ver tu historia aquí?</h2>
     <p style="color:#9a9688;max-width:48ch;margin:0 0 16px" data-i18n-es="Co-autoría, maqueta y publicación digital/impresa. Escríbenos con el synopsis o el manuscrito." data-i18n-en="Co-authorship, layout and digital/print publication. Send a synopsis or manuscript.">Co-autoría, maqueta y publicación digital/impresa. Escríbenos con el synopsis o el manuscrito.</p>
     <p style="margin:0">
       <a href="mailto:hi@promii.co?subject=Editorial%20ArchiKatz%20—%20propuesta" style="display:inline-block;padding:12px 18px;border-radius:999px;background:#d4af37;color:#0a0a0f;font-weight:700;text-decoration:none" data-i18n-es="Contactar editorial →" data-i18n-en="Contact editorial →">Contactar editorial →</a>
