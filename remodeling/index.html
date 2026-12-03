@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Promii Remodeling · Americas & LATAM</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <meta name="description" content="Promii Remodeling — estimado paramétrico, SOW y remodelación en Americas & LATAM. Denver y Bogotá hubs · Pay on Approval.">
 <link rel="canonical" href="https://promii.co/remodeling/">
 <meta property="og:type" content="website">
@@ -83,8 +84,8 @@
 </section>
 <div data-promii-footer></div>
 </main>
-<script src="/assets/promii-ecosystem.js"></script>
-<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
+<script src="/assets/promii-ecosystem.js" defer></script>
+<script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
 <script>
 function setHub(id, btn){
   document.querySelectorAll('.hub-tab').forEach(b=>b.classList.remove('active'));
@@ -100,13 +101,6 @@ if(window.PromiiOS) PromiiOS.initShell({});
 else if(window.PROMII_DRAW_CHROME) PROMII_DRAW_CHROME();
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.24"></canvas>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/assets/promii-hyperfluid-config.js"></script>
-<script src="/assets/promii-hyperfluid-engine.js"></script>
-<script>
-if (window.PromiiHyperfluid) {
-  PromiiHyperfluid.init({ canvasId: 'promii-webgl-canvas', ambient: true, act: 'bim-slabs', accent: '#0F9D84', canvasOpacity: '0.24' });
-}
-</script>
+<script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="bim-slabs" data-accent="#0F9D84" data-opacity="0.2"></script>
 </body>
 </html>
