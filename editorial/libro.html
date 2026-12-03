@@ -7,7 +7,10 @@
 <title>Libro · ArchiKatz Editorial</title>
 <meta name="description" content="Fractalia y Psicodelia — manuscrito íntegro con entorno WebGL liquid glass.">
 <link rel="canonical" href="https://promii.co/editorial/libro.html">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="libro.css">
 </head>
 <body>
@@ -36,8 +39,8 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="books-loader.js"></script>
-<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
-<script src="/assets/engagement.js?v=2"></script>
+<script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
+<script src="/assets/engagement.js?v=2" defer></script>
 <script src="libro-art.js"></script>
 <script src="libro-runtime.js"></script>
 </body>
