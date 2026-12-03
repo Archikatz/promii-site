@@ -32,6 +32,8 @@ git push origin main
 | `vercel.json` | Cache largo + security headers |
 | `editorial/toon.html` + `tu-libro.html` | chrome6 + three diferido via promii-load |
 | `docs/PENDIENTES_CHATGPT.md` | este archivo |
+| `site.webmanifest` | PWA ligero (name, icons SVG, theme) |
+| `docs/LIGHTHOUSE_CHECKLIST.md` | checklist scores post-push |
 | `STATUS_2026-12-03.md` | estado |
 
 ## 2. QA post-push
@@ -43,12 +45,19 @@ git push origin main
 5. ES/EN + formulario  
 6. reduced-motion: sin WebGL pesado  
 
+## 2b. Enlace del manifest (1 línea en index.html)
+
+Al publicar `index.html`, incluir en `<head>`:
+
+```html
+<link rel="manifest" href="/site.webmanifest">
+```
+
 ## 3. Backlog (no bloquea push)
 
 - Lighthouse móvil cuantitativo  
 - Canónico Arcade `/arcade/` vs `/games/`  
 - sizes/srcset responsive  
-- Manifest PWA opcional  
 - Contrast a11y chips header  
 
 ## 4. Ya en remoto (no repetir)
@@ -57,7 +66,8 @@ git push origin main
 - toon chrome6 (parcial)  
 - promii-load + chrome6 mayoría  
 - coverImg() en bitácora (faltan binarios WebP)  
+- `site.webmanifest` + Lighthouse checklist (docs)  
 
 ## 5. Nota para ChatGPT
 
-No reescribir el menú ni el loader desde cero. **Prioridad: push de WebP + index.html + site-shell.js**. Verificar QA §2.
+No reescribir el menú ni el loader desde cero. **Prioridad: push de WebP + index.html + site-shell.js**. Verificar QA §2. Enlazar el manifest en el head del flagship.

@@ -1,0 +1,28 @@
+{
+  "name": "Promii · Studio Brian Zuleta",
+  "short_name": "Promii",
+  "description": "Arquitectura, BIM, AI systems y media hiperfluida · LATAM · Americas · Europa",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070A10",
+  "theme_color": "#0F9D84",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["business", "design", "productivity"],
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo/bz-mark-glass.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

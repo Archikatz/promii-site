@@ -52,3 +52,15 @@ No incluir `<script src="three.min.js">` a mano si usas el loader.
 - `loading="lazy"` en covers de bitácora/blog (ya parcial)
 - Cache-Control largo en assets versionados vía CDN propio
 - Comprimir OG image
+
+## Checklist cuantitativo
+
+Ver `docs/LIGHTHOUSE_CHECKLIST.md` (scores post-push) y `docs/PENDIENTES_CHATGPT.md` (WebP + nav antes de medir).
+
+## PWA
+
+`site.webmanifest` en la raíz. Enlazar en el flagship:
+
+```html
+<link rel="manifest" href="/site.webmanifest">
+```
