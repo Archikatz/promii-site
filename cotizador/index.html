@@ -6,6 +6,7 @@
 <title>Promii · Estimador Maestro 12 Servicios</title>
 <meta name="description" content="Cotizador Promii — 12 servicios productizados, SOW en vivo, USD ↔ COP, bundles BIM y growth.">
 <link rel="canonical" href="https://promii.co/cotizador/">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://promii.co/cotizador/">
 <meta property="og:title" content="Cotizador Promii · Estimador Maestro">
@@ -67,9 +68,9 @@
 </div>
 <div data-promii-footer></div>
 </main>
-<script src="/assets/promii-ecosystem.js"></script>
-<script src="/assets/promii-validate.js?v=1"></script>
-<script src="/assets/site-shell.js?v=chrome5" data-mode="full"></script>
+<script src="/assets/promii-ecosystem.js" defer></script>
+<script src="/assets/promii-validate.js?v=1" defer></script>
+<script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
 <script>
 const SRV=[
 {id:'s01',cat:'spaces',es:'Consultoría espacial / walkthrough',en:'Spatial consult',usd:350,cop:1400000},
@@ -162,13 +163,6 @@ function copySOW(){ navigator.clipboard&&navigator.clipboard.writeText(build());
 })();
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.18"></canvas>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="/assets/promii-hyperfluid-config.js"></script>
-<script src="/assets/promii-hyperfluid-engine.js"></script>
-<script>
-if (window.PromiiHyperfluid) {
-  PromiiHyperfluid.init({ canvasId: 'promii-webgl-canvas', ambient: true, act: 'droplet', accent: '#0F9D84', canvasOpacity: '0.18' });
-}
-</script>
+<script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="droplet" data-accent="#0F9D84" data-opacity="0.18"></script>
 </body>
 </html>
