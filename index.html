@@ -14,6 +14,8 @@
   <meta property="og:description" content="Arquitectura, BIM, AI systems y media hiperfluida. Bogotá · Americas · LATAM · Europa.">
   <meta property="og:image" content="https://promii.co/assets/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="stylesheet" href="/assets/promii-ecosystem.css">
   <link rel="stylesheet" href="/assets/promii-palette-lock.css?v=neon2">
   <link rel="stylesheet" href="/index-hf.css?v=1">
@@ -164,86 +166,80 @@
     </section>
   </main>
   <div data-promii-footer style="position:relative;z-index:5"></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="/assets/promii-ecosystem.js?v=chrome3"></script>
-  <script src="/assets/promii-validate.js?v=1"></script>
-  <script src="/assets/promii-hyperfluid-config.js"></script>
-  <script src="/assets/promii-hyperfluid-engine.js"></script>
+  <script src="/assets/promii-ecosystem.js?v=chrome3" defer></script>
+  <script src="/assets/promii-validate.js?v=1" defer></script>
+  <script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
   <script>
-  (function(){
+  document.addEventListener('DOMContentLoaded', function () {
     var form=document.getElementById('hfContactForm');
-    if(!form) return;
-    var nameEl=document.getElementById('hfName');
-    var emailEl=document.getElementById('hfEmail');
-    var msgEl=document.getElementById('hfMessage');
-    var statusEl=document.getElementById('hfContactMsg');
-    if(window.PromiiValidate){
-      PromiiValidate.bindLive(nameEl,'name');
-      PromiiValidate.bindLive(emailEl,'email');
-    }
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      var data=null;
+    if(form){
+      var nameEl=document.getElementById('hfName');
+      var emailEl=document.getElementById('hfEmail');
+      var msgEl=document.getElementById('hfMessage');
+      var statusEl=document.getElementById('hfContactMsg');
       if(window.PromiiValidate){
-        data=PromiiValidate.validateContact({
-          nameEl:nameEl, emailEl:emailEl, msgEl:msgEl, statusEl:statusEl, requireMessage:false
-        });
-      } else {
-        var name=(nameEl.value||'').trim(), email=(emailEl.value||'').trim();
-        if(!name||!email||email.indexOf('@')<1){
-          statusEl.textContent='Nombre y correo válidos son requeridos.';
-          statusEl.style.color='#e0533c';
-          return;
+        PromiiValidate.bindLive(nameEl,'name');
+        PromiiValidate.bindLive(emailEl,'email');
+      }
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var data=null;
+        if(window.PromiiValidate){
+          data=PromiiValidate.validateContact({nameEl:nameEl,emailEl:emailEl,msgEl:msgEl,statusEl:statusEl,requireMessage:false});
+        } else {
+          var name=(nameEl.value||'').trim(), email=(emailEl.value||'').trim();
+          if(!name||!email||email.indexOf('@')<1){
+            statusEl.textContent='Nombre y correo válidos son requeridos.';
+            statusEl.style.color='#e0533c';
+            return;
+          }
+          data={name:name,email:email,message:(msgEl.value||'').trim()};
         }
-        data={name:name,email:email,message:(msgEl.value||'').trim()};
-      }
-      if(!data) return;
-      statusEl.style.color='';
-      statusEl.textContent=window.PromiiValidate?PromiiValidate.msg('sending'):'Abriendo tu cliente de correo…';
-      var body='Nombre: '+data.name+'\nCorreo: '+data.email+'\n\n'+(data.message||'');
-      window.location.href='mailto:hi@promii.co?subject='+encodeURIComponent('Contacto promii.co — '+data.name)+'&body='+encodeURIComponent(body);
-    });
-  })();
-  (function(){
-    function applyTheme(t){
-      var dark=t==='dark';
-      document.body.classList.toggle('hf-obsidian',dark);
-      document.body.classList.toggle('hf-light',!dark);
-      document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-      try{localStorage.setItem('promii-theme',dark?'dark':'light')}catch(e){}
-    }
-    function applyLang(l){
-      if(window.PromiiOS&&PromiiOS.setLang) PromiiOS.setLang(l);
-      else {
-        document.documentElement.lang=l;
-        document.querySelectorAll('[data-i18n-es]').forEach(function(el){
-          el.textContent=l==='en'?el.getAttribute('data-i18n-en'):el.getAttribute('data-i18n-es');
-        });
-      }
-      document.querySelectorAll('[data-lang-btn]').forEach(function(b){
-        b.classList.toggle('active', b.getAttribute('data-lang-btn')===l);
+        if(!data) return;
+        statusEl.style.color='';
+        statusEl.textContent=window.PromiiValidate?PromiiValidate.msg('sending'):'Abriendo tu cliente de correo…';
+        var body='Nombre: '+data.name+'\nCorreo: '+data.email+'\n\n'+(data.message||'');
+        window.location.href='mailto:hi@promii.co?subject='+encodeURIComponent('Contacto promii.co — '+data.name)+'&body='+encodeURIComponent(body);
       });
     }
-    try{var th=localStorage.getItem('promii-theme');if(th)applyTheme(th);}catch(e){}
-    document.getElementById('btnTheme').addEventListener('click',function(){
-      applyTheme(document.body.classList.contains('hf-obsidian')?'light':'dark');
-    });
-    document.getElementById('btnLangEs').addEventListener('click',function(){applyLang('es')});
-    document.getElementById('btnLangEn').addEventListener('click',function(){applyLang('en')});
-  })();
-  if(window.PromiiOS) PromiiOS.initShell({basePath:'.'});
-  if(window.PromiiHyperfluid) PromiiHyperfluid.init({canvasId:'promii-webgl-canvas'});
-  (function(){
-    var btn=document.getElementById('hfMenuBtn'), nav=document.getElementById('hfMobileNav');
-    if(!btn||!nav) return;
-    btn.addEventListener('click', function(){ nav.classList.toggle('open'); });
-    nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); }); });
-  })();
+    (function(){
+      function applyTheme(t){
+        var dark=t==='dark';
+        document.body.classList.toggle('hf-obsidian',dark);
+        document.body.classList.toggle('hf-light',!dark);
+        document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+        try{localStorage.setItem('promii-theme',dark?'dark':'light')}catch(e){}
+      }
+      function applyLang(l){
+        if(window.PromiiOS&&PromiiOS.setLang) PromiiOS.setLang(l);
+        else {
+          document.documentElement.lang=l;
+          document.querySelectorAll('[data-i18n-es]').forEach(function(el){
+            el.textContent=l==='en'?el.getAttribute('data-i18n-en'):el.getAttribute('data-i18n-es');
+          });
+        }
+        document.querySelectorAll('[data-lang-btn]').forEach(function(b){
+          b.classList.toggle('active', b.getAttribute('data-lang-btn')===l);
+        });
+      }
+      try{var th=localStorage.getItem('promii-theme');if(th)applyTheme(th);}catch(e){}
+      var btnTheme=document.getElementById('btnTheme');
+      if(btnTheme) btnTheme.addEventListener('click',function(){
+        applyTheme(document.body.classList.contains('hf-obsidian')?'light':'dark');
+      });
+      var be=document.getElementById('btnLangEs'), bn=document.getElementById('btnLangEn');
+      if(be) be.addEventListener('click',function(){applyLang('es')});
+      if(bn) bn.addEventListener('click',function(){applyLang('en')});
+    })();
+    if(window.PromiiOS) PromiiOS.initShell({basePath:'.'});
+    (function(){
+      var btn=document.getElementById('hfMenuBtn'), nav=document.getElementById('hfMobileNav');
+      if(!btn||!nav) return;
+      btn.addEventListener('click', function(){ nav.classList.toggle('open'); });
+      nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); }); });
+    })();
+  });
   </script>
-  <script src="/assets/home-ui-fix.js?v=drop1"></script>
-  <script src="/assets/site-shell.js?v=chrome6" data-mode="full"></script>
+  <script src="/assets/promii-load.js?v=1" defer data-mode="full" data-act="droplet" data-accent="#0F9D84"></script>
 </body>
 </html>
