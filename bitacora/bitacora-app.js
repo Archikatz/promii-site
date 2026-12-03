@@ -5,7 +5,7 @@
 
   function inline(t) {
     t = esc(t);
-    t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => `<img src="${u}" alt="${a}">`);
+    t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, a, u) => `<img src="${u}" alt="${a}" loading="lazy" decoding="async">`);
     t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, a, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${a}</a>`);
     t = t.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
     return t;
@@ -76,13 +76,21 @@
     document.querySelector('meta[property="og:title"]').content = title; document.querySelector('meta[property="og:description"]').content = desc;
     if (img) document.querySelector('meta[property="og:image"]').content = new URL(img, location.href).href;
   }
+  function coverImg(src) {
+    const s = esc(src);
+    const webp = s.replace(/\.jpe?g$/i, '.webp');
+    if (webp !== s) {
+      return `<picture><source srcset="${webp}" type="image/webp"><img src="${s}" alt="" width="640" height="400" loading="lazy" decoding="async"></picture>`;
+    }
+    return `<img src="${s}" alt="" width="640" height="400" loading="lazy" decoding="async">`;
+  }
   let POSTS = null;
   async function draw() {
     if (!POSTS) { POSTS = await (await fetch('posts.json')).json(); POSTS.sort((a, b) => b.date.localeCompare(a.date)); }
     const posts = POSTS, t = T();
     if (!slug) {
       app.innerHTML = `<header class="top"><div class="eyebrow">${t.eye}</div><h1>${t.h1}</h1><p class="lead">${t.lead}</p></header>
-        <div class="list">${posts.map(p => `<a class="card glass" href="?p=${encodeURIComponent(p.slug)}"><img src="${esc(p.cover)}" alt="" loading="lazy"><div class="c"><div class="meta"><span>${fmtL(p.date)}</span><span>· ${p.minutes} ${t.min}</span></div><h2>${esc(F(p, 'title'))}</h2><p>${esc(F(p, 'summary'))}</p><div class="meta">${F(p, 'tags').map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><span class="more">${t.read}</span></div></a>`).join('')}</div>` + subBoxL();
+        <div class="list">${posts.map(p => `<a class="card glass" href="?p=${encodeURIComponent(p.slug)}">${coverImg(p.cover)}<div class="c"><div class="meta"><span>${fmtL(p.date)}</span><span>· ${p.minutes} ${t.min}</span></div><h2>${esc(F(p, 'title'))}</h2><p>${esc(F(p, 'summary'))}</p><div class="meta">${F(p, 'tags').map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div><span class="more">${t.read}</span></div></a>`).join('')}</div>` + subBoxL();
       document.title = (LG() === 'en' ? 'Blog · Promii · Brian Zuleta' : 'Blog · Bitácora Promii · Brian Zuleta');
       bindSubL('promii.co/bitacora');
       return;
@@ -95,7 +103,12 @@
     const html = mdToHtml(md);
     app.innerHTML = `<article><div class="head"><a class="back" href="./">${t.back}</a><div class="eyebrow" style="margin-top:22px">${fmtL(p.date)} · ${p.minutes} ${t.minRead}</div><h1>${esc(F(p, 'title'))}</h1><p class="lead">${esc(F(p, 'summary'))}</p><div class="meta" style="margin-top:14px">${F(p, 'tags').map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div></div>
       <div class="prose" id="prose">${html}</div></article>` + subBoxL();
-    document.querySelectorAll('#prose img').forEach(img => { img.loading = 'lazy'; if (img.alt) { const c = document.createElement('span'); c.className = 'cap'; c.textContent = img.alt; img.insertAdjacentElement('afterend', c); } });
+    document.querySelectorAll('#prose img').forEach(img => {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (!img.getAttribute('width')) img.setAttribute('width', '800');
+      if (img.alt) { const c = document.createElement('span'); c.className = 'cap'; c.textContent = img.alt; img.insertAdjacentElement('afterend', c); }
+    });
     setMeta(F(p, 'title') + ' · ' + t.site, F(p, 'summary'), p.cover);
     bindSubL('promii.co/bitacora/' + p.slug);
   }
