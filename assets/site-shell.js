@@ -126,7 +126,7 @@
 
   var DROP = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11z"/></svg>';
   var LOCK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-  var LOGO = '<img class="pm-logo" src="/assets/logo/bz-mark-glass.svg" width="28" height="28" alt="Brian Zuleta" decoding="async">';
+  var LOGO = '<img class="pm-logo" src="/assets/logo/bz-mark-glass.svg" width="28" height="28" alt="Brian Zuleta" decoding="async" fetchpriority="low">';
 
   function ensureCss() {
     if (document.getElementById('pm-css')) return;
@@ -260,7 +260,6 @@
     var path = (location.pathname || '/');
     if (path.indexOf('/games') === 0) return;
 
-    // Native vertical bars — enrich only, never inject second header
     var native = document.querySelector('.prm-topbar, .os-topbar');
     if (native) {
       enrichExistingTopbar(native);
