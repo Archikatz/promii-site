@@ -1,4 +1,4 @@
-/* Promii progressive loader · v1.4 — engine glass8 / crystal v4.4 */
+/* Promii progressive loader · v1.5 — engine glass9 / lupa v4.5 */
 (function () {
   var script = document.currentScript;
   var mode = (script && script.getAttribute('data-mode')) || 'ambient';
@@ -8,8 +8,8 @@
   var canvasId = (script && script.getAttribute('data-canvas')) || 'promii-webgl-canvas';
   var eager = !!(script && script.getAttribute('data-eager'));
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
-  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@6456319d81b5dde373b09ca65a5d6759ff0d4498/assets/promii-hyperfluid-engine.js';
-  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass8';
+  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@e5afb9f36f213ec322039c1a1261f2b2ad1679dc/assets/promii-hyperfluid-engine.js';
+  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass9';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var GSAP = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
   var ST = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js';
