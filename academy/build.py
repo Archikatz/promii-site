@@ -102,30 +102,12 @@ page = f'''<!doctype html>
   <li>{bi("<b>Pasos:</b> el proceso en orden, con capturas.", "<b>Steps:</b> the process in order, with screenshots.")}</li>
   <li>{bi("<b>Herramientas y plantillas:</b> lo que necesitas para hacerlo hoy.", "<b>Tools and templates:</b> what you need to do it today.")}</li>
   <li>{bi("<b>Cómo medirlo:</b> la señal de que funcionó.", "<b>How to measure it:</b> the sign that it worked.")}</li></ol></section>
-<section class="sub glass" id="suscribirse">{bi("Avísame cuando salga cada guía", "Tell me when each guide is out", "b")}{bi("Una guía nueva cada pocas semanas. Sin spam.", "A new guide every few weeks. No spam.")}
-  <form id="subForm" novalidate><label class="hp" for="hp">No llenar</label><input class="hp" id="hp" name="_honey" tabindex="-1" autocomplete="off"><label for="subEmail" style="position:absolute;left:-9999px">Email</label><input id="subEmail" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com" data-en-ph="you@email.com">{bi("Avisarme", "Notify me", "button")}</form><p class="st" id="subSt" role="status"></p></section>
+<section class="sub glass" id="suscribirse">
+  <a href="mailto:hi@promii.co?subject=Academy">{bi("Escríbenos sobre Academy", "Email us about Academy", "span")}</a>
+</section>
 </main>
 <script src="../analytics/config.js"></script>
 <script src="../analytics/track.js" defer></script>
-<script>
-(function () {{
-  const f = document.getElementById('subForm'), EN = () => document.documentElement.lang === 'en';
-  f.querySelector('button').type = 'submit';
-  f.addEventListener('submit', async e => {{
-    e.preventDefault(); const st = document.getElementById('subSt'), m = f.email.value.trim();
-    if (f._honey.value) return;
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(m)) {{ st.className = 'st err'; st.textContent = EN() ? 'Enter a valid email.' : 'Escribe un correo válido.'; return; }}
-    st.className = 'st'; st.textContent = EN() ? 'Sending…' : 'Enviando…';
-    const M = (window.PROMII_FORMS || {{}}).mailerlite || {{}};
-    try {{
-      const fd = new FormData(); fd.append('fields[email]', m); fd.append('fields[signup_source]', 'promii.co/academy' + (EN() ? ' (en)' : '')); fd.append('fields[interests]', 'academy'); fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
-      const r = await fetch('https://assets.mailerlite.com/jsonp/' + M.account + '/forms/' + M.form + '/subscribe', {{ method: 'POST', body: fd }});
-      const j = await r.json(); if (!j.success) throw 0;
-      st.className = 'st ok'; st.textContent = EN() ? 'Done! I will let you know when each guide is out.' : '¡Listo! Te aviso cuando salga cada guía.'; f.reset();
-    }} catch (x) {{ st.className = 'st err'; st.textContent = EN() ? 'Could not send. Write to hi@promii.co.' : 'No se pudo enviar. Escríbeme a hi@promii.co.'; }}
-  }});
-}})();
-</script>
 <script src="/assets/site-shell.js" data-mode="full"></script>
 </body>
 </html>

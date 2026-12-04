@@ -66,6 +66,7 @@
 <button type="button" class="btn-sow" data-hf-magnetic="0.28" onclick="send('wa')" data-i18n-es="Enviar por WhatsApp" data-i18n-en="Send via WhatsApp">Enviar por WhatsApp</button>
 <button type="button" class="btn-alt" onclick="send('mail')" data-i18n-es="Enviar por Email" data-i18n-en="Send via Email">Enviar por Email</button>
 <button type="button" class="btn-alt" onclick="copySOW()" data-i18n-es="Copiar SOW" data-i18n-en="Copy SOW">Copiar SOW</button>
+<p><a href="/#promii-newsletter" data-i18n-es="Suscribirme a novedades de Promii" data-i18n-en="Subscribe to Promii updates">Suscribirme a novedades de Promii</a></p>
 </aside>
 </div>
 <div data-promii-footer></div>
@@ -93,9 +94,11 @@ let selected=new Set(['s05']);
 let filter='all';
 const sowId='SOW-'+Date.now().toString(36).toUpperCase();
 function lang(){ try{ return (localStorage.getItem('promii-lang')||localStorage.getItem('promii_lang_v3')||document.documentElement.lang||'es').slice(0,2);}catch(e){return 'es'} }
-function money(u,c){
+function currency(){
   const st=(window.PromiiOS&&PromiiOS.getState&&PromiiOS.getState())||{};
-  const cur=st.curr||'USD';
+  return st.curr==='COP'?'COP':'USD';
+}
+function money(u,c,cur=currency()){
   if(cur==='COP') return new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(c);
   return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(u);
 }
@@ -122,7 +125,17 @@ function build(){
  const email=document.getElementById('cEmail').value.trim()||'—';
  const s=window.__sow||{rows:[],netU:0,netC:0,disc:0};
  const L=lang();
- return ['PROMII SOW '+sowId,'Servicios:'].concat(s.rows.map(r=>' - '+(L==='en'?r.en:r.es)+' '+money(r.usd,r.cop))).concat(['Descuento: -'+Math.round((s.disc||0)*100)+'%','Cliente: '+name+' · '+email]).join('\n');
+ const cur=currency();
+ const en=L==='en';
+ return [
+   'PROMII SOW '+sowId,
+   en?'Services:':'Servicios:',
+   ...s.rows.map(r=>' - '+(en?r.en:r.es)+' '+money(r.usd,r.cop,cur)),
+   (en?'Discount: ':'Descuento: ')+Math.round(s.disc*100)+'%',
+   (en?'Estimated total: ':'Total estimado: ')+cur+' '+money(s.netU,s.netC,cur),
+   (en?'Estimated range: ':'Rango estimado: ')+cur+' '+money(s.netU*0.95,s.netC*0.95,cur)+' – '+money(s.netU*1.12,s.netC*1.12,cur),
+   (en?'Client: ':'Cliente: ')+name+' · '+email
+ ].join('\n');
 }
 function send(ch){
   var nameEl=document.getElementById('cName');
