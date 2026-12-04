@@ -1,4 +1,4 @@
-/* Promii progressive loader · v1.4 — engine glass7 / crystal v4.3 */
+/* Promii progressive loader · v1.4 — engine glass8 / crystal v4.4 */
 (function () {
   var script = document.currentScript;
   var mode = (script && script.getAttribute('data-mode')) || 'ambient';
@@ -8,16 +8,14 @@
   var canvasId = (script && script.getAttribute('data-canvas')) || 'promii-webgl-canvas';
   var eager = !!(script && script.getAttribute('data-eager'));
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
-
-  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@d05fe7f6470c75c70b6cfdd283e72c8ab6dce464/assets/promii-hyperfluid-engine.js';
-  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass7';
+  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@6456319d81b5dde373b09ca65a5d6759ff0d4498/assets/promii-hyperfluid-engine.js';
+  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass8';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var GSAP = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
   var ST = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js';
   var CONFIG = '/assets/promii-hyperfluid-config.js';
   var HOME_FIX = '/assets/home-ui-fix.js?v=drop1';
   var started = false;
-
   function shouldLoadWebGL() {
     try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) {}
     try {
@@ -65,14 +63,7 @@
     });
   }
   function loadEngine() {
-    return loadScript(ENGINE_LOCAL).catch(function () { return loadScript(ENGINE_CDN); }).then(function () {
-      if (window.PromiiHyperfluid && typeof window.PromiiHyperfluid.setAct === 'function') {
-        try {
-          var body = Function.prototype.toString.call(window.PromiiHyperfluid.setAct);
-          if (body.length < 40) return loadScript(ENGINE_CDN);
-        } catch (e) {}
-      }
-    });
+    return loadScript(ENGINE_LOCAL).catch(function () { return loadScript(ENGINE_CDN); });
   }
   function chain(urls) {
     return urls.reduce(function (p, url) { return p.then(function () { return loadScript(url); }); }, Promise.resolve());
@@ -82,7 +73,7 @@
     var opts = { canvasId: canvasId, ambient: mode !== 'full', act: act || undefined, accent: accent || undefined };
     if (opacity !== '') opts.canvasOpacity = opacity;
     try { window.PromiiHyperfluid.init(opts); revealCanvas(); }
-    catch (e) { console.warn('[promii-load] hyperfluid init', e); hideCanvas(); }
+    catch (e) { console.warn('[promii-load]', e); hideCanvas(); }
   }
   function run() {
     if (started) return; started = true;
