@@ -1,13 +1,13 @@
 /* ==========================================================================
-   PROMII HYPERFLUID ENGINE v4.2 — all droplets = transparent liquid glass
+   PROMII HYPERFLUID ENGINE v4.3 — crystal sphere (not mint, not ghost cloud), slow motion
    ========================================================================== */
 (() => {
   const STORAGE_ADMIN_KEY = 'promii_hf_stage_override_v4';
   const DEFAULT_CFG = Object.assign({
     defaultAtmosphere: 'ARCHITECTURAL_LIGHT',
     ior: 1.45,
-    liquidDistortion: 0.38,
-    chromaticDispersion: 0.42,
+    liquidDistortion: 0.18,
+    chromaticDispersion: 0.38,
     scrollVelocitySkew: 0,
     lenisLerp: 1,
     magneticStrength: 0.22,
@@ -99,13 +99,13 @@
     varying vec3 vNormalW; varying vec3 vViewDir; varying vec3 vLocalPos; varying float vDisplacement;
     vec3 sampleStudioEnv(vec3 dir, float darkMode) {
       float up = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
-      vec3 lightSky = mix(vec3(0.89, 0.93, 0.93), vec3(1.0, 1.0, 1.0), smoothstep(0.2, 0.95, up));
-      vec3 darkSky  = mix(vec3(0.03, 0.05, 0.09), vec3(0.11, 0.20, 0.28), smoothstep(0.15, 0.92, up));
+      vec3 lightSky = mix(vec3(0.78, 0.80, 0.84), vec3(0.98, 0.99, 1.0), smoothstep(0.15, 0.95, up));
+      vec3 darkSky  = mix(vec3(0.04, 0.05, 0.08), vec3(0.18, 0.22, 0.30), smoothstep(0.15, 0.92, up));
       vec3 baseEnv  = mix(lightSky, darkSky, darkMode);
-      float softbox1 = pow(max(0.0, dot(dir, normalize(vec3(0.55, 0.78, 0.35)))), 14.0);
-      float softbox2 = pow(max(0.0, dot(dir, normalize(vec3(-0.65, 0.45, 0.58)))), 10.0);
-      float rimBand  = pow(max(0.0, sin(dir.x * 9.0 + dir.y * 5.0 + uTime * 0.5)), 8.0) * 0.16;
-      return baseEnv + vec3(1.0) * (softbox1 * 0.95) + uAccent * (softbox2 * 0.22 + rimBand * 0.5);
+      float softbox1 = pow(max(0.0, dot(dir, normalize(vec3(0.55, 0.78, 0.35)))), 18.0);
+      float softbox2 = pow(max(0.0, dot(dir, normalize(vec3(-0.55, 0.55, 0.55)))), 12.0);
+      float rimBand  = pow(max(0.0, sin(dir.x * 7.0 + dir.y * 4.0 + uTime * 0.4)), 10.0) * 0.10;
+      return baseEnv + vec3(1.0) * (softbox1 * 1.15 + softbox2 * 0.35) + vec3(0.85, 0.95, 1.0) * rimBand;
     }
     void main() {
       vec3 N = normalize(vNormalW); vec3 V = normalize(vViewDir);
@@ -119,15 +119,15 @@
       vec3 refractedColor = vec3(sampleStudioEnv(refrR, uDarkMix).r, sampleStudioEnv(refrG, uDarkMix).g, sampleStudioEnv(refrB, uDarkMix).b);
       vec3 reflDir = reflect(-V, N);
       vec3 reflectedColor = sampleStudioEnv(reflDir, uDarkMix);
-      vec3 rimTint = mix(vec3(0.92, 0.97, 1.0), uAccent, 0.22);
-      float causticGlow = smoothstep(-0.12, 0.22, vDisplacement) * 0.12;
-      vec3 glassColor = mix(refractedColor, reflectedColor, clamp(fresnel * 1.15, 0.05, 0.88));
-      glassColor = mix(glassColor, rimTint, fresnel * 0.18);
-      glassColor += uAccent * (causticGlow * 0.35);
-      float spec = pow(max(0.0, dot(reflDir, normalize(vec3(0.35, 0.72, 0.62)))), 42.0);
-      glassColor += vec3(1.0) * spec * 0.95;
-      float alpha = mix(0.16, 0.55, fresnel);
-      alpha = clamp(alpha + causticGlow * 0.06, 0.12, 0.65);
+      float causticGlow = smoothstep(-0.10, 0.18, vDisplacement) * 0.08;
+      vec3 glassColor = mix(refractedColor, reflectedColor, clamp(fresnel * 1.35, 0.12, 0.92));
+      glassColor = mix(glassColor, vec3(0.94, 0.97, 1.0), fresnel * 0.28);
+      glassColor += uAccent * (causticGlow * 0.12);
+      float spec = pow(max(0.0, dot(reflDir, normalize(vec3(0.25, 0.75, 0.55)))), 48.0);
+      float spec2 = pow(max(0.0, dot(reflDir, normalize(vec3(-0.4, 0.5, 0.7)))), 24.0);
+      glassColor += vec3(1.0) * (spec * 1.15 + spec2 * 0.45);
+      float alpha = mix(0.32, 0.78, pow(fresnel, 0.85));
+      alpha = clamp(alpha + causticGlow * 0.05, 0.28, 0.88);
       gl_FragColor = vec4(glassColor, alpha);
     }
   `;
@@ -166,7 +166,7 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     scene.add(new THREE.AmbientLight(0xffffff, 0.9));
     const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.35); dirLight1.position.set(4, 6, 5);
-    const dirLight2 = new THREE.PointLight(0x22e0c8, 1.4, 18); dirLight2.position.set(-4, -3, 3);
+    const dirLight2 = new THREE.PointLight(0xffffff, 1.2, 18); dirLight2.position.set(-4, -3, 3);
     scene.add(dirLight1, dirLight2);
     liquidUniforms = {
       uTime: { value: 0 }, uDistortion: { value: cfg.liquidDistortion }, uVelocity: { value: 0 },
@@ -179,15 +179,13 @@
       uniforms: liquidUniforms, transparent: true, depthWrite: false, side: THREE.FrontSide
     });
     groupDroplet = new THREE.Group();
-    const detail = isMobile ? 44 : 96;
-    dropletMesh = new THREE.Mesh(new THREE.SphereGeometry(1.55, detail, detail), liquidMat);
+    const detail = isMobile ? 48 : 96;
+    dropletMesh = new THREE.Mesh(new THREE.SphereGeometry(1.35, detail, detail), liquidMat);
     groupDroplet.add(dropletMesh);
-    const satGeo = new THREE.SphereGeometry(0.22, 28, 28);
+    const satGeo = new THREE.SphereGeometry(0.18, 28, 28);
     sat1 = new THREE.Mesh(satGeo, liquidMat);
     sat2 = new THREE.Mesh(satGeo, liquidMat);
-    const orbitRing = new THREE.Mesh(new THREE.RingGeometry(1.95, 1.98, 96), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.12 }));
-    orbitRing.rotation.x = Math.PI * 0.36; orbitRing.rotation.y = Math.PI * 0.12;
-    groupDroplet.add(sat1, sat2, orbitRing); scene.add(groupDroplet);
+    groupDroplet.add(sat1, sat2); scene.add(groupDroplet);
 
     groupBim = new THREE.Group(); groupBim.visible = false;
     const slabColors = [0x0f9d84, 0x2563eb, 0x22e0c8, 0xe8b23a];
@@ -232,8 +230,6 @@
     if (groupBim) groupBim.visible = activeAct === 'bim-slabs';
     if (groupTrinity) groupTrinity.visible = activeAct === 'trinity-nodes';
     if (groupGlobe) groupGlobe.visible = activeAct === 'globe';
-    const label = document.getElementById('hfActiveActLabel');
-    if (label) label.textContent = 'STAGE \u00b7 ' + String(activeAct).toUpperCase();
   }
 
   function updateActFromScroll(p) {
@@ -267,25 +263,25 @@
     pointer.x += (pointer.targetX - pointer.x) * 0.08;
     pointer.y += (pointer.targetY - pointer.y) * 0.08;
     if (groupDroplet && groupDroplet.visible) {
-      var targetX = (0.5 - scrollProgress) * 2.8 + pointer.x * 0.55;
-      var targetY = (scrollProgress - 0.45) * -2.1 + pointer.y * 0.35;
-      var targetZ = Math.sin(scrollProgress * Math.PI) * -0.45;
+      var targetX = (0.5 - scrollProgress) * 1.15 + pointer.x * 0.22;
+      var targetY = (scrollProgress - 0.4) * -0.85 + pointer.y * 0.15;
+      var targetZ = Math.sin(scrollProgress * Math.PI) * -0.2;
       if (groupDroplet.userData.ix == null) {
         groupDroplet.userData.ix = targetX; groupDroplet.userData.iy = targetY; groupDroplet.userData.iz = targetZ;
         groupDroplet.userData.rv = 0;
       }
       var ix = groupDroplet.userData.ix, iy = groupDroplet.userData.iy, iz = groupDroplet.userData.iz;
-      ix += (targetX - ix) * 0.045;
-      iy += (targetY - iy) * 0.045;
-      iz += (targetZ - iz) * 0.045;
+      ix += (targetX - ix) * 0.018;
+      iy += (targetY - iy) * 0.018;
+      iz += (targetZ - iz) * 0.018;
       groupDroplet.userData.ix = ix; groupDroplet.userData.iy = iy; groupDroplet.userData.iz = iz;
       groupDroplet.position.set(ix, iy, iz);
-      groupDroplet.userData.rv += (-scrollVelocity * 0.0022 - groupDroplet.userData.rv) * 0.06;
-      groupDroplet.rotation.y = time * 0.18 + groupDroplet.userData.rv * 12 + ix * 0.35;
-      groupDroplet.rotation.x = Math.sin(time * 0.35) * 0.1 + groupDroplet.userData.rv * 4;
-      groupDroplet.rotation.z = -groupDroplet.userData.rv * 6;
-      if (sat1) sat1.position.set(Math.cos(time * 1.2) * 2.35, Math.sin(time * 0.9) * 0.5, Math.sin(time * 1.2) * 2.35);
-      if (sat2) sat2.position.set(Math.cos(time * 1.5 + 2.1) * 2.6, Math.cos(time * 0.7) * 0.55, Math.sin(time * 1.5 + 2.1) * 2.6);
+      groupDroplet.userData.rv += (-scrollVelocity * 0.0009 - groupDroplet.userData.rv) * 0.04;
+      groupDroplet.rotation.y = time * 0.12 + groupDroplet.userData.rv * 6 + ix * 0.15;
+      groupDroplet.rotation.x = Math.sin(time * 0.22) * 0.06 + groupDroplet.userData.rv * 2;
+      groupDroplet.rotation.z = -groupDroplet.userData.rv * 3;
+      if (sat1) sat1.position.set(Math.cos(time * 0.55) * 2.0, Math.sin(time * 0.4) * 0.35, Math.sin(time * 0.55) * 2.0);
+      if (sat2) sat2.position.set(Math.cos(time * 0.7 + 2.1) * 2.25, Math.cos(time * 0.35) * 0.4, Math.sin(time * 0.7 + 2.1) * 2.25);
     }
     if (groupBim && groupBim.visible) {
       groupBim.rotation.y = -0.62 + Math.sin(time * 0.2) * 0.05;
@@ -370,8 +366,6 @@
     });
   }
 
-  function setupAdminPanel() {}
-
   function initHyperfluidStage(opts) {
     opts = opts || {};
     const canvasId = opts.canvasId || 'promii-webgl-canvas';
@@ -386,7 +380,7 @@
       cfg.scrollVelocitySkew = 0;
     }
     if (ambient) {
-      cfg.liquidDistortion = Math.min(cfg.liquidDistortion, 0.22);
+      cfg.liquidDistortion = Math.min(cfg.liquidDistortion, 0.18);
       canvas.style.opacity = opts.canvasOpacity != null ? String(opts.canvasOpacity) : '0.42';
     }
     buildScene(canvas);
