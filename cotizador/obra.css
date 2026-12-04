@@ -32,3 +32,5 @@ summary{cursor:pointer;font-weight:700}details label{margin:10px 0}
 
 .assistant{background:#edf6f1;border-radius:10px;margin-top:16px;padding:12px}.assistant h3{margin:0;font-size:1rem}.assistant ul{padding-left:20px;margin:6px 0 0;font-size:.875rem}.assistant li+li{margin-top:5px}
 .draft-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}.draft-actions span{font-size:.85rem}
+
+.nav>div{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.line-evidence{margin-top:12px}.line-evidence .fields{margin-top:12px}.summary label+label{margin-top:6px}
