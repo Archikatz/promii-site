@@ -2,7 +2,7 @@
 const PROTOCOLS = [
   {id:'01',title:'01 · DUET GLASS',cat:'Skill & Physics',diff:'normal',file:'games/01_duet_glass.html',desc:'Twin orbital droplets in anti-phase. Dodge monoliths.'},
   {id:'02',title:'02 · RESONANCE KEYS',cat:'Skill & Physics',diff:'normal',file:'games/02_resonance_keys.html',desc:'4-lane harmonic codex erecting parametric glass towers.'},
-  {id:'03',title:'03 · GLASS COLLAPSE',cat:'Skill & Physics',diff:'hard',file:'games/03_glass_collapse.html',desc:'Ballistic demolition with structural gravity crush.'},
+  {id:'03',title:'03 · GLASS COLLAPSE',cat:'Skill & Physics',diff:'hard',file:'games/03_glass_collapse.html',v2:'v2/glass-collapse/',desc:'Ballistic demolition with structural gravity crush.'},
   {id:'04',title:'04 · AETHER DRIFT',cat:'Skill & Physics',diff:'normal',file:'games/04_aether_drift.html',desc:'Buoyant flight; refraction rings multiply your swarm.'},
   {id:'05',title:'05 · ARCHI-ARCANA',cat:'Skill & Physics',diff:'hard',file:'games/05_archi_arcana.html',desc:'Translucent roguelite deck of architectural triads.'},
   {id:'06',title:'06 · MONOLITH RELIC',cat:'Skill & Physics',diff:'normal',file:'games/06_monolith_relic.html',desc:'Rotate prisms to illuminate brutalist sanctuaries.'},
@@ -46,7 +46,7 @@ window.PromiiToast = window.PromiiToast || function(msg){
   setTimeout(()=>{el.style.opacity='0'},1800);
 };
 
-let activeCat='ALL', activeDiff='ALL', modalOpen=false, hubStars=0, lastPlayedId=null;
+let activeCat='ALL', activeDiff='ALL', modalOpen=false, hubStars=0, lastPlayedId=null, lastPlayedVersion='v1';
 try { activeDiff = localStorage.getItem('promii_arcade_diff') || 'ALL'; } catch(e) {}
 
 const aliasInput=document.getElementById('curatorAlias');
@@ -92,16 +92,23 @@ function renderCards(){
     if(activeDiff!=='ALL' && (p.diff||'normal')!==activeDiff) return false;
     return true;
   });
+  const isEnglish=document.documentElement.lang==='en';
   grid.innerHTML=list.map(p=>{
     const peak=(PeakStore.getPeak?PeakStore.getPeak(p.id):(PeakStore.get?PeakStore.get(p.id):0))||0;
     const d=p.diff||'normal';
+    const versions=p.v2
+      ? '<div class="card-versions" onclick="event.stopPropagation()">'
+        +'<button class="btn-glass" type="button" onclick="openTheater(\''+p.id+'\')">V1 · Web</button>'
+        +'<button class="btn-glass" type="button" onclick="openTheater(\''+p.id+'\',\'v2\')">'
+        +(isEnglish?'V2 · Web prototype':'V2 · Prototipo web')+'</button></div>'
+      : '<div class="card-cta">PLAY PROTOCOL →</div>';
     return '<article class="card" data-id="'+p.id+'" data-diff="'+d+'" onclick="openTheater(\''+p.id+'\')">'
       +logoMarkup(p.id)
       +'<div class="card-top"><span class="badge">'+p.cat+'</span>'
       +'<span class="badge" style="margin-left:6px;opacity:.85">'+diffLabel(d)+'</span>'
       +(peak?'<span class="peak">PEAK '+peak+'</span>':'')
       +'</div><h3>'+p.title+'</h3><p>'+p.desc+'</p>'
-      +'<div class="card-cta">PLAY PROTOCOL →</div></article>';
+      +versions+'</article>';
   }).join('');
   if(!list.length){
     grid.innerHTML='<p style="color:var(--muted);grid-column:1/-1;text-align:center">No protocols in this filter.</p>';
@@ -142,18 +149,25 @@ function setDiff(diff,btn){
   renderCards();
 }
 
-function openTheater(id){
+function openTheater(id,version){
   const p=PROTOCOLS.find(x=>x.id===id); if(!p) return;
   modalOpen=true;
   lastPlayedId=id;
+  const isV2=version==='v2' && Boolean(p.v2);
+  lastPlayedVersion=isV2?'v2':'v1';
   const modal=document.getElementById('theater');
   if(!modal) return;
   modal.classList.add('open');
   const frame=document.getElementById('theaterFrame');
   const title=document.getElementById('theaterTitle');
-  if(title) title.textContent=p.title;
+  if(title) title.textContent=p.title+(p.v2?(isV2?' · V2':' · V1'):'');
   var diff = activeDiff!=='ALL' ? activeDiff : (p.diff||'normal');
-  if(frame) frame.src='/games/'+p.file+'?diff='+encodeURIComponent(diff)+'&v=diff2';
+  if(frame){
+    const query=new URLSearchParams({diff});
+    if(isV2) query.set('lang',document.documentElement.lang);
+    else query.set('v','diff2');
+    frame.src='/games/'+(isV2?p.v2:p.file)+'?'+query;
+  }
 }
 
 function closeTheater(){
@@ -181,7 +195,7 @@ function closeRate(){
 function saveHubRating(){
   try{
     const all=JSON.parse(localStorage.getItem('promii_hub_ratings')||'[]');
-    all.push({stars:hubStars,note:(document.getElementById('rateNote')||{}).value||'',protocol:lastPlayedId,ts:Date.now()});
+    all.push({stars:hubStars,note:(document.getElementById('rateNote')||{}).value||'',protocol:lastPlayedId,...(lastPlayedVersion==='v2'?{version:'v2'}:{}),ts:Date.now()});
     localStorage.setItem('promii_hub_ratings',JSON.stringify(all.slice(-50)));
     PromiiToast('RATING SAVED');
   }catch(e){}
