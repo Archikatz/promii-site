@@ -8,12 +8,12 @@
 <script src="./obra.js" defer></script>
 </head>
 <body>
-<header class="nav"><a class="brand" href="https://promii.co/">PROMII</a><a href="https://promii.co/cotizador/">Volver al cotizador</a></header>
+<header class="nav"><a class="brand" href="https://promii.co/">PROMII</a><div><a href="https://promii.co/sops/estimacion.html">SOP de estimación</a> <a href="https://promii.co/cotizador/">Volver al cotizador</a></div></header>
 <main>
 <header class="intro"><h1>Presupuesto de obra</h1><p>Trae el metrado, verifica las partidas y prepara tu precio de venta.</p></header>
 <form id="estimate">
 <section class="panel">
-<h2>Proyecto y documentos</h2>
+<h2>Invitación y documentos</h2>
 <div class="draft-actions">
 <button type="button" id="save-draft">Descargar borrador</button>
 <button type="button" id="open-draft">Abrir borrador</button>
@@ -22,12 +22,18 @@
 </div>
 <div class="fields">
 <label>Proyecto<input name="project" placeholder="Nombre del proyecto"></label>
+<label>Paquete de obra<input name="trade" placeholder="Ej. Site Concrete"></label>
+<label>Responsable<input name="owner"></label>
+<label>Decisión<select name="decision"><option value="">Pendiente</option><option value="pursue">Cotizar</option><option value="blocked">Falta información</option><option value="pass">Descartar</option><option value="expired">Vencida</option></select></label>
+<label>Motivo y próxima acción<input name="nextAction"></label>
 <label>Cliente<input name="client" placeholder="Empresa o cliente"></label>
 <label>Entrega<input name="deadline" type="datetime-local"></label>
 <label>Zona horaria<input name="timezone" placeholder="Ej. America/New_York"></label>
 <label>Carpeta de planos y especificaciones<input name="documents" placeholder="Enlace o referencia documental"></label>
 <label>Adendas y revisión vigente<input name="revision" placeholder="Ej. Rev. A / Adenda 02"></label>
 <label>Ubicación<input name="location" placeholder="Ciudad, dirección o ZIP"></label>
+<label>Revisión documental<select name="documentsCheck"><option value="">Pendiente</option><option value="checked">Planos abiertos y adendas verificadas</option></select></label>
+<label>Preparación operativa<select name="capacity"><option value="">Pendiente</option><option value="checked">Cuadrilla, acceso y movilización revisados</option></select></label>
 <label>Canal de entrega<input name="delivery" placeholder="Portal o correo indicado por el cliente"></label>
 <label>Moneda de las tarifas<select name="currency"><option>USD</option><option>COP</option></select></label>
 </div>
@@ -65,12 +71,23 @@
 <label>Porcentaje aprobado<input name="percent" type="number" min="0" step="any" placeholder="Ej. 20"></label>
 </div>
 <small>Las tarifas se capturan en la moneda seleccionada. Cambiar moneda no convierte valores.</small>
+<label>Base de indirectos<input name="overhead" placeholder="Incluidos en tarifas o desglosados"></label>
 <div id="totals"></div>
 <section class="assistant"><h3>Ask Promii</h3><ul id="review"></ul></section><p id="status" role="status"></p>
 <button type="button" id="print" class="primary">Imprimir / Guardar PDF</button>
 <p id="storage" role="status"></p>
 </aside>
 </div>
+<section class="panel"><h2>Aprobación y seguimiento</h2>
+<div class="fields">
+<label>Revisión de propuesta<input name="proposalRevision" placeholder="Ej. R01"></label>
+<label>Revisor autorizado<input name="approver"></label>
+<label>Destinatario del GC<input name="recipient"></label>
+<label>Fecha de seguimiento<input name="followup" type="date"></label>
+<label>Envío registrado<input name="sentAt" type="datetime-local"></label>
+<label>Acuse o referencia de entrega<input name="receipt"></label>
+</div>
+<p id="release-record" role="status"></p><button type="button" id="approve">Registrar aprobación de esta revisión</button></section>
 </form>
 </main>
 <article id="proposal" aria-hidden="true"></article>
@@ -87,6 +104,16 @@
 <label>Costo unitario<input data-field="rate" type="number" min="0" step="any"></label>
 <label class="check"><input data-field="verified" type="checkbox"> Metrado verificado</label>
 </div>
+<details class="line-evidence"><summary>Medición y fuente de tarifa</summary><div class="fields">
+<label>Fórmula o base de medición<input data-field="measurement" placeholder="Dimensiones, escala y deducciones"></label>
+<label>Cantidad bruta<input data-field="gross" type="number" min="0" step="any"></label>
+<label>Deducciones<input data-field="deductions" type="number" min="0" step="any"></label>
+<label>Merma (%)<input data-field="waste" type="number" min="0" step="any"></label>
+<label>Base de la cantidad para precio<select data-field="quantityBasis"><option value="net">Neta</option><option value="purchase">Con merma</option></select></label>
+<label>Tipo de tarifa<select data-field="rateType"><option value="">Pendiente</option><option value="approved">Costo aprobado</option><option value="quote">Cotización vigente validada</option><option value="allowance">Provisión aprobada</option><option value="historical">Histórica por validar</option></select></label>
+<label>Fuente de tarifa<input data-field="rateSource"></label>
+<label>Fecha de tarifa<input data-field="rateDate" type="date"></label>
+</div><p><output class="measure-output"></output></p><button type="button" class="apply-measure">Aplicar cantidad calculada</button></details>
 <div class="line-footer"><output></output><button type="button" class="remove">Quitar partida</button></div>
 </fieldset>
 </template>
