@@ -28,9 +28,8 @@ Deployed 2026-11-25 from Entregas 1–5 production packages.
 ## Smoke checklist
 1. `/servicios/` — intent filters, concierge, world map, droplets.
 2. `/servicios/growth.html` — radar updates with answers.
-3. `/cotizador/?preset=bim` — preset selection.
-4. `/remodeling/?hub=denver` and `?hub=bogota` — currency/unit switch.
-5. `/editorial/tu-libro.html` — 3D mockup title updates.
-6. `/eventos/#webinars` — simulator.
-7. `/academy/` — sign-up gate before classroom.
-8. ES/EN and USD/COP toggles on each ecosystem page.
+
+## Liquid Glass / Hyperfluid
+
+Estándar vivo (shaders, config, Stage Admin, QA, protocolo de iteración):
+[`PROMII_HYPERFLUID_DESIGN_STANDARD.md`](./PROMII_HYPERFLUID_DESIGN_STANDARD.md)
