@@ -124,6 +124,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
     particles = particles.filter(p=>p.life>0);
     particles.forEach(p=>{
       p.x+=p.vx; p.y+=p.vy; p.life-=.03;
+      if(p.life<=0) return;
       ctx.beginPath(); ctx.arc(p.x,p.y,2.5*p.life,0,Math.PI*2);
       ctx.fillStyle=`hsla(${p.hue},80%,60%,${p.life})`; ctx.fill();
     });
