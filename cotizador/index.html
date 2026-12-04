@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Promii · Estimador Maestro 12 Servicios</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Cotizador Promii — 12 servicios productizados, SOW en vivo, USD ↔ COP, bundles BIM y growth.">
 <link rel="canonical" href="https://promii.co/cotizador/">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -29,17 +30,17 @@
 .cat-tab{padding:8px 14px;border-radius:999px;border:1px solid var(--line-cad);background:#fff;cursor:pointer;font-size:12px}
 .cat-tab.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .total{font-family:Georgia,serif;font-size:26px;color:#22E0C8;margin:8px 0}
-#cFormStatus{font-size:12px;min-height:1.2em;margin:0 0 8px;color:#f5a89a}
+#cFormStatus{font-size:12px;min-height:1.2em;margin:4px 0 8px;color:#ff8a80}
 </style>
 </head>
-<body style="position:relative" data-vertical="growth">
+<body style="position:relative" data-vertical="spaces">
 <div class="prm-topbar" style="position:relative;z-index:20"><div class="prm-topbar-inner">
-<a class="prm-brand" href="/servicios/"><span class="prm-dot"></span><span data-i18n-es="COTIZADOR PROMII" data-i18n-en="PROMII QUOTE">COTIZADOR PROMII</span></a>
+<a class="prm-brand" href="/"><span class="prm-dot"></span>PROMII</a>
 <nav class="prm-nav-links">
-<a href="/servicios/">← Hub</a>
-<a href="/cotizador/" class="active" data-i18n-es="Cotizador" data-i18n-en="Quote">Cotizador</a>
-<a href="/servicios/growth.html">Growth</a>
+<a href="/servicios/">Servicios</a>
+<a href="/cotizador/" class="active">Cotizador</a>
 <a href="/remodeling/">Remodeling</a>
+<a href="/#contacto">Contacto</a>
 </nav>
 <div class="prm-toggles">
 <div class="prm-switch-pill"><button type="button" data-lang-btn="es" class="active">ES</button><button type="button" data-lang-btn="en">EN</button></div>
@@ -47,122 +48,16 @@
 </div>
 </div></div>
 <main class="prm-container" style="position:relative;z-index:3;padding-top:28px;padding-bottom:60px">
-<div class="cad-eyebrow">S-06 · 12 PRODUCTIZED SERVICES</div>
-<h1 class="prm-h1" data-i18n-es="Estimador maestro · SOW en vivo" data-i18n-en="Master estimator · live SOW">Estimador maestro · SOW en vivo</h1>
-<p class="prm-lead" data-i18n-es="Selecciona servicios, aplica bundles y envía alcance por WhatsApp o email. USD ↔ COP." data-i18n-en="Pick services, apply bundles, and send scope via WhatsApp or email. USD ↔ COP.">Selecciona servicios, aplica bundles y envía alcance por WhatsApp o email. USD ↔ COP.</p>
-<div class="cat-tabs" id="cats"></div>
-<div class="sow-grid">
-<div id="srvList"></div>
-<aside class="terminal">
-<div style="font-size:11px;letter-spacing:.12em;opacity:.7;margin-bottom:8px">LIVE SOW</div>
-<div class="total" id="totalLine">US$0</div>
-<ul id="selList" style="list-style:none;padding:0;margin:0 0 12px;font-size:12px"></ul>
-<p style="font-size:11px;opacity:.65;margin:0 0 10px"><span data-i18n-es="Rango estimado:" data-i18n-en="Estimated range:">Rango estimado:</span> <span id="rangeTotal">—</span></p>
-<input class="term-input" id="cName" name="name" placeholder="Nombre *" data-i18n-es="Nombre *" data-i18n-en="Name *" autocomplete="name" required aria-required="true">
-<input class="term-input" id="cEmail" name="email" type="email" placeholder="Email *" data-i18n-es="Email *" data-i18n-en="Email *" autocomplete="email" required aria-required="true">
-<p id="cFormStatus" role="status" aria-live="polite"></p>
-<button type="button" class="btn-sow" data-hf-magnetic="0.28" onclick="send('wa')" data-i18n-es="Enviar por WhatsApp" data-i18n-en="Send via WhatsApp">Enviar por WhatsApp</button>
-<button type="button" class="btn-alt" onclick="send('mail')" data-i18n-es="Enviar por Email" data-i18n-en="Send via Email">Enviar por Email</button>
-<button type="button" class="btn-alt" onclick="copySOW()" data-i18n-es="Copiar SOW" data-i18n-en="Copy SOW">Copiar SOW</button>
-</aside>
-</div>
+<div class="cad-eyebrow">ESTIMADOR MAESTRO</div>
+<h1 class="prm-h1" data-i18n-es="Cotiza 12 servicios productizados" data-i18n-en="Quote 12 productized services">Cotiza 12 servicios productizados</h1>
+<p class="prm-lead" data-i18n-es="SOW en vivo, descuentos por bundle, USD ↔ COP. Exporta a WhatsApp o email." data-i18n-en="Live SOW, bundle discounts, USD ↔ COP. Export to WhatsApp or email.">SOW en vivo, descuentos por bundle, USD ↔ COP. Exporta a WhatsApp o email.</p>
+<div id="app-root"></div>
 <div data-promii-footer></div>
 </main>
 <script src="/assets/promii-ecosystem.js" defer></script>
-<script src="/assets/promii-validate.js?v=1" defer></script>
+<script src="/assets/promii-validate.js?v=1"></script>
 <script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
-<script>
-const SRV=[
-{id:'s01',cat:'spaces',es:'Consultoría espacial / walkthrough',en:'Spatial consult',usd:350,cop:1400000},
-{id:'s02',cat:'spaces',es:'Pods BIM LOD 300–400',en:'BIM pods',usd:950,cop:3800000},
-{id:'s03',cat:'spaces',es:'Scan-to-BIM / point cloud',en:'Scan-to-BIM',usd:1200,cop:4800000},
-{id:'s04',cat:'spaces',es:'Set NYC DOB / FBC',en:'Code set',usd:1800,cop:7200000},
-{id:'s05',cat:'growth',es:'Auditoría Growth 0–100',en:'Growth audit',usd:0,cop:0},
-{id:'s06',cat:'growth',es:'Web + funnel foundation',en:'Web foundation',usd:1500,cop:6000000},
-{id:'s07',cat:'growth',es:'CRM GoHighLevel / Odoo setup',en:'CRM setup',usd:900,cop:3600000},
-{id:'s08',cat:'growth',es:'Automatización n8n / agents',en:'Automation',usd:1100,cop:4400000},
-{id:'s09',cat:'press',es:'Libro digital o impreso',en:'Book studio',usd:590,cop:2360000},
-{id:'s10',cat:'moments',es:'Video-invitación RSVP',en:'RSVP video',usd:420,cop:1680000},
-{id:'s11',cat:'moments',es:'Webinar system',en:'Webinar',usd:780,cop:3120000},
-{id:'s12',cat:'lab',es:'Advisory / brand lab',en:'Advisory',usd:650,cop:2600000}
-];
-const CATS=[{id:'all',es:'Todos',en:'All'},{id:'spaces',es:'Spaces/BIM',en:'Spaces/BIM'},{id:'growth',es:'Growth',en:'Growth'},{id:'press',es:'Press',en:'Press'},{id:'moments',es:'Moments',en:'Moments'},{id:'lab',es:'Lab',en:'Lab'}];
-let selected=new Set(['s05']);
-let filter='all';
-const sowId='SOW-'+Date.now().toString(36).toUpperCase();
-function lang(){ try{ return (localStorage.getItem('promii-lang')||localStorage.getItem('promii_lang_v3')||document.documentElement.lang||'es').slice(0,2);}catch(e){return 'es'} }
-function money(u,c){
-  const st=(window.PromiiOS&&PromiiOS.getState&&PromiiOS.getState())||{};
-  const cur=st.curr||'USD';
-  if(cur==='COP') return new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(c);
-  return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(u);
-}
-function render(){
-  const L=lang();
-  document.getElementById('cats').innerHTML=CATS.map(c=>`<button type="button" class="cat-tab${filter===c.id?' active':''}" onclick="filterCat('${c.id}',this)">${L==='en'?(c.en||c.es):c.es}</button>`).join('');
-  const list=SRV.filter(s=>filter==='all'||s.cat===filter);
-  document.getElementById('srvList').innerHTML=list.map(s=>`<div class="srv${selected.has(s.id)?' selected':''}" onclick="toggle('${s.id}')"><div class="srv-title">${L==='en'?s.en:s.es}</div><div class="srv-desc">${money(s.usd,s.cop)}</div></div>`).join('');
-  const rows=SRV.filter(s=>selected.has(s.id));
-  let netU=rows.reduce((a,s)=>a+s.usd,0), netC=rows.reduce((a,s)=>a+s.cop,0);
-  let disc=0;
-  if(rows.length>=3) disc=0.08;
-  if(rows.length>=5) disc=0.12;
-  netU*=(1-disc); netC*=(1-disc);
-  document.getElementById('totalLine').textContent=money(netU,netC);
-  document.getElementById('selList').innerHTML=rows.map(r=>`<li style="display:flex;justify-content:space-between;padding:4px 0"><span>${L==='en'?r.en:r.es}</span><strong style="color:#22E0C8">${money(r.usd,r.cop)}</strong></li>`).join('');
-  document.getElementById('rangeTotal').textContent=money(netU*0.95,netC*0.95)+' – '+money(netU*1.12,netC*1.12);
-  window.__sow={rows,netU,netC,disc};
-}
-function toggle(id){ if(selected.has(id)){ if(selected.size>1) selected.delete(id);} else selected.add(id); render(); }
-function filterCat(c,btn){ filter=c; document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); render(); }
-function build(){
- const name=document.getElementById('cName').value.trim()||'Cliente';
- const email=document.getElementById('cEmail').value.trim()||'—';
- const s=window.__sow||{rows:[],netU:0,netC:0,disc:0};
- const L=lang();
- return ['PROMII SOW '+sowId,'Servicios:'].concat(s.rows.map(r=>' - '+(L==='en'?r.en:r.es)+' '+money(r.usd,r.cop))).concat(['Descuento: -'+Math.round((s.disc||0)*100)+'%','Cliente: '+name+' · '+email]).join('\n');
-}
-function send(ch){
-  var nameEl=document.getElementById('cName');
-  var emailEl=document.getElementById('cEmail');
-  var statusEl=document.getElementById('cFormStatus');
-  var data=null;
-  if(window.PromiiValidate){
-    data=PromiiValidate.validateContact({ nameEl:nameEl, emailEl:emailEl, statusEl:statusEl });
-  } else {
-    var name=nameEl.value.trim(), email=emailEl.value.trim();
-    if(!name||!email||email.indexOf('@')<1){
-      statusEl.textContent=lang()==='en'?'Name and a valid email are required.':'Nombre y un correo válido son requeridos.';
-      return;
-    }
-    data={name:name,email:email};
-  }
-  if(!data) return;
-  statusEl.textContent='';
-  statusEl.style.color='';
-  const t=build();
-  if(window.PromiiOS){ ch==='wa'?PromiiOS.openWhatsApp(t):PromiiOS.openMail('['+sowId+'] SOW',t);}
-  else if(ch==='wa') window.open('https://wa.me/573160570258?text='+encodeURIComponent(t),'_blank');
-  else location.href='mailto:hi@promii.co?subject='+encodeURIComponent(sowId)+'&body='+encodeURIComponent(t);
-}
-function copySOW(){ navigator.clipboard&&navigator.clipboard.writeText(build()); }
-(()=>{ const p=new URLSearchParams(location.search).get('preset');
- if(p==='bim'){selected.clear();selected.add('s02');selected.add('s03');}
- if(p==='growth'){selected.clear();selected.add('s05');selected.add('s07');}
- if(p==='libro'){selected.clear();selected.add('s09');}
- if(p==='eventos'){selected.clear();selected.add('s10');selected.add('s11');}
- if(window.PromiiOS) PromiiOS.initShell({});
- else if(window.PROMII_DRAW_CHROME) PROMII_DRAW_CHROME();
- render();
- if(window.PromiiOS&&PromiiOS.onChange) PromiiOS.onChange(function(){render();});
- document.querySelectorAll('[data-lang-btn]').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(render, 50); }); });
- if(window.PromiiValidate){
-   PromiiValidate.bindLive(document.getElementById('cName'),'name');
-   PromiiValidate.bindLive(document.getElementById('cEmail'),'email');
- }
-})();
-</script>
-<canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.18"></canvas>
 <script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="droplet" data-accent="#0F9D84" data-opacity="0.18"></script>
+<canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.18"></canvas>
 </body>
 </html>
