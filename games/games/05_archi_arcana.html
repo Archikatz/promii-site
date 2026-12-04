@@ -31,7 +31,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   </div>
 </div>
 <canvas id="c"></canvas>
-<p class="hint"><strong>How to play:</strong> Match the suit sequence. Tap plates in the correct order to complete the ritual.</p>
+<p class="hint"><strong>How to play:</strong> Tap three different plates with the same symbol to complete the ritual. Tap a selected plate again to deselect it.</p>
 <script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (()=>{const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let W,H,dpr,score=0;const scEl=document.getElementById('sc'),bestEl=document.getElementById('best');
@@ -41,13 +41,32 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight
 const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1};
 function addScore(n){score+=Math.round(n*D.score);scEl.textContent=score;try{PeakStore.set('05',score);bestEl.textContent=PeakStore.get('05')}catch(e){}}
 const suits=['◆','▲','●','■'];let plates=[],selected=[];
-function seed(){plates=[];for(let i=0;i<6;i++)plates.push({suit:Math.floor(Math.random()*4),x:0,y:0,on:false,pulse:Math.random()*6})}
+function seed(){
+  const match=Math.floor(Math.random()*suits.length);
+  const symbols=[match,match,match,...Array.from({length:3},()=>Math.floor(Math.random()*suits.length))];
+  for(let i=symbols.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [symbols[i],symbols[j]]=[symbols[j],symbols[i]];
+  }
+  plates=symbols.map(suit=>({suit,x:0,y:0,on:false,pulse:Math.random()*6}));
+  layout();
+}
 function layout(){const R=Math.min(W,H)*0.28,cx=W/2,cy=H*0.48;plates.forEach((p,i)=>{const a=-Math.PI/2+i*(Math.PI*2/6);p.x=cx+Math.cos(a)*R;p.y=cy+Math.sin(a)*R})}
 function frame(){requestAnimationFrame(frame);ctx.fillStyle='rgba(5,5,10,.28)';ctx.fillRect(0,0,W,H);layout();
 plates.forEach(p=>{p.pulse+=0.04;const r=28+Math.sin(p.pulse)*2;const g=ctx.createRadialGradient(p.x-6,p.y-6,2,p.x,p.y,r);g.addColorStop(0,p.on?'rgba(34,224,200,.7)':'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(34,224,200,0)');ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=p.on?'#22E0C8':'rgba(244,244,248,.25)';ctx.stroke();ctx.fillStyle='#F4F4F8';ctx.font='700 16px Inter';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(suits[p.suit],p.x,p.y+1)})}
 canvas.addEventListener('pointerdown',e=>{try{Synth.init()}catch(err){}
-plates.forEach(p=>{if(Math.hypot(e.clientX-p.x,e.clientY-p.y)<36){p.on=!p.on;selected.push(p.suit);try{Synth.note(p.suit+2,.08)}catch(err){}
-if(selected.length>=3){const ok=selected[0]===selected[1]&&selected[1]===selected[2];if(ok)addScore(30);selected=[];plates.forEach(x=>x.on=false);if(ok)seed()}}})});
+const plate=plates.find(p=>Math.hypot(e.clientX-p.x,e.clientY-p.y)<36);
+if(!plate)return;
+plate.on=!plate.on;
+if(!plate.on){selected=selected.filter(p=>p!==plate);return;}
+selected.push(plate);
+try{Synth.note(plate.suit+2,.08)}catch(err){}
+if(selected.length!==3)return;
+const match=selected.every(p=>p.suit===plate.suit);
+selected=[];
+if(match){addScore(30);seed();}
+else plates.forEach(p=>{p.on=false;});
+});
 addEventListener('resize',resize);resize();seed();requestAnimationFrame(frame);
 })();
 </script>
