@@ -7,247 +7,80 @@
   <link rel="icon" href="/assets/logo/bz-mark-glass.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/logo/bz-mark-glass.svg">
-
   <meta name="description" content="Promii / Studio Brian Zuleta: arquitectura BIM multi-código, AI Ops, growth digital, editorial ArchiKatz y arcade liquid-glass. Bogotá HQ · Americas · LATAM · Europa.">
   <link rel="canonical" href="https://promii.co/">
-  <link rel="alternate" hreflang="es" href="https://promii.co/">
-  <link rel="alternate" hreflang="en" href="https://promii.co/?lang=en">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://promii.co/">
-  <meta property="og:title" content="Promii · Studio Brian Zuleta">
-  <meta property="og:description" content="Arquitectura, BIM, AI systems y media hiperfluida. Bogotá · Americas · LATAM · Europa.">
-  <meta property="og:image" content="https://promii.co/assets/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="dns-prefetch" href="https://unpkg.com">
-  <style id="critical-css">/* critical · index-hf */:root{--hf-bg:#F6F8F7;--hf-ink:#10161F;--hf-muted:#4B5668;--hf-card:rgba(255,255,255,.68);--hf-border:rgba(16,22,31,.13);--hf-accent:#0F9D84}body.hf-obsidian{--hf-bg:#070A10;--hf-ink:#F4F7FB;--hf-muted:rgba(244,247,251,.68);--hf-card:rgba(15,22,34,.66);--hf-border:rgba(244,247,251,.16);--hf-accent:#22E0C8}html,body{margin:0;padding:0;background:var(--hf-bg);color:var(--hf-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;transition:background-color .7s cubic-bezier(.22,1,.36,1),color .55s ease;overflow-x:hidden}#promii-webgl-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}.hf-cad-frame{position:fixed;inset:14px;border:1px solid var(--hf-border);border-radius:22px;pointer-events:none;z-index:2}.hf-telemetry-bar{position:fixed;bottom:22px;left:28px;z-index:35;display:flex;gap:12px;align-items:center;font:10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px;color:var(--hf-muted);background:var(--hf-card);backdrop-filter:blur(14px);border:1px solid var(--hf-border);padding:7px 14px;border-radius:999px}@media(max-width:768px){.hf-cad-frame,.hf-telemetry-bar{display:none}}.hf-header{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:40;width:min(1120px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:999px;background:var(--hf-card);backdrop-filter:blur(18px);border:1px solid var(--hf-border);box-shadow:0 16px 40px rgba(0,0,0,.08)}.hf-logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--hf-ink);font-size:11px;font-weight:700;letter-spacing:1.4px}.hf-pulse{width:8px;height:8px;border-radius:50%;background:var(--hf-accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--hf-accent) 25%,transparent)}.hf-nav{display:flex;gap:10px;flex-wrap:wrap}.hf-nav a{text-decoration:none;color:var(--hf-muted);font-size:11.5px;font-weight:600}.hf-nav a:hover{color:var(--hf-accent)}.hf-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.hf-chip-btn{border:1px solid var(--hf-border);background:transparent;color:var(--hf-ink);border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:600;cursor:pointer}.hf-chip-btn.active{border-color:var(--hf-accent);color:var(--hf-accent)}@media(max-width:900px){.hf-nav{display:none}.hf-menu-btn{display:inline-flex !important}}.hf-menu-btn{display:none}.hf-mobile-nav{display:none;position:fixed;inset:0;z-index:45;background:rgba(8,10,16,.92);padding:80px 24px 24px;flex-direction:column;gap:16px}.hf-mobile-nav.open{display:flex}.hf-mobile-nav a{color:var(--hf-ink);text-decoration:none;font-size:18px;font-weight:600;padding:10px 0;border-bottom:1px solid var(--hf-border)}main{position:relative;z-index:3}.hf-act{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px clamp(20px,5vw,64px) 72px;position:relative}.hf-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--hf-accent);margin-bottom:14px}.hf-display{font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:clamp(32px,5.2vw,58px);line-height:1.08;margin:0 0 18px;max-width:18ch;letter-spacing:-.02em}.hf-h2{font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:clamp(28px,4.2vw,48px);line-height:1.12;margin:0 0 14px;max-width:680px}.hf-sub{font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:var(--hf-muted);max-width:610px;margin:0 0 28px}.hf-cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.hf-btn-mag{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;background:var(--hf-ink);color:var(--hf-bg);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.7px;border:1px solid var(--hf-ink)}.hf-btn-outline{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--hf-card);backdrop-filter:blur(14px);color:var(--hf-ink);text-decoration:none;font-size:13px;font-weight:600;border:1px solid var(--hf-border)}button.hf-btn-mag{cursor:pointer;font-family:inherit}.hf-split{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:center}.hf-col-left{grid-column:1/span 6}.hf-col-right{grid-column:7/span 6}@media(max-width:900px){.hf-col-left,.hf-col-right{grid-column:1/-1}}.hf-glass-panel{padding:26px;border-radius:24px;background:var(--hf-card);backdrop-filter:blur(18px);border:1px solid var(--hf-border);box-shadow:0 20px 50px rgba(0,0,0,.08)}.hf-stat-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}.hf-stat-cell{padding:14px;border-radius:16px;border:1px solid var(--hf-border);background:rgba(128,128,128,.05)}.hf-stat-cell strong{display:block;font-family:Georgia,serif;font-size:26px;color:var(--hf-accent)}.hf-stat-cell span{font-size:11.5px;color:var(--hf-muted)}.hf-worlds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}.hf-world-card{padding:24px;border-radius:22px;background:var(--hf-card);backdrop-filter:blur(18px);border:1px solid var(--hf-border);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--hf-ink)}.hf-world-card:hover{border-color:var(--hf-accent)}.hf-world-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--hf-accent);margin-bottom:8px}.hf-world-card h3{font-family:Georgia,serif;font-weight:normal;font-size:22px;margin:0 0 8px}.hf-world-card p{font-size:13px;color:var(--hf-muted);margin:0 0 18px;line-height:1.5}.hf-input{padding:12px 14px;border-radius:12px;border:1px solid var(--hf-border);background:var(--hf-card);color:var(--hf-ink);font:15px Inter,system-ui;width:100%;box-sizing:border-box}</style>
+  <style id="critical-css">:root{--hf-bg:#F4F7FA;--hf-ink:#10161F;--hf-muted:#4B5668;--hf-card:rgba(255,255,255,.68);--hf-border:rgba(16,22,31,.13);--hf-accent:#0F9D84;--hf-bg-grad:radial-gradient(120% 80% at 85% 15%,rgba(34,224,200,.14),transparent 45%),radial-gradient(90% 70% at 10% 90%,rgba(37,99,235,.08),transparent 50%),linear-gradient(165deg,#EEF3F6 0%,#F7FAFB 42%,#E8F4F1 100%)}body.hf-obsidian{--hf-bg:#070A10;--hf-ink:#F4F7FB;--hf-muted:rgba(244,247,251,.68);--hf-card:rgba(15,22,34,.66);--hf-border:rgba(244,247,251,.16);--hf-accent:#22E0C8;--hf-bg-grad:radial-gradient(100% 80% at 80% 10%,rgba(34,224,200,.12),transparent 42%),radial-gradient(80% 60% at 15% 85%,rgba(99,102,241,.14),transparent 48%),linear-gradient(165deg,#05070C 0%,#0A1018 50%,#0C1520 100%)}html,body{margin:0;padding:0;background:var(--hf-bg);background-image:var(--hf-bg-grad);background-attachment:fixed;color:var(--hf-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;overflow-x:hidden}#promii-webgl-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}.hf-header{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:40;width:min(1120px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border-radius:999px;background:var(--hf-card);backdrop-filter:blur(18px);border:1px solid var(--hf-border)}.hf-logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--hf-ink);font-size:11px;font-weight:700;letter-spacing:1.4px}.hf-nav{display:flex;gap:10px;flex-wrap:wrap}.hf-nav a{text-decoration:none;color:var(--hf-muted);font-size:11.5px;font-weight:600}.hf-controls{display:flex;gap:6px;align-items:center}.hf-chip-btn{border:1px solid var(--hf-border);background:transparent;color:var(--hf-ink);border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:600;cursor:pointer}main{position:relative;z-index:3}.hf-act{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:110px clamp(20px,5vw,64px) 72px}.hf-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--hf-accent);margin-bottom:14px}.hf-display{font-family:Georgia,serif;font-size:clamp(32px,5.2vw,58px);line-height:1.08;margin:0 0 18px;max-width:18ch}.hf-h2{font-family:Georgia,serif;font-size:clamp(28px,4.2vw,48px);line-height:1.12;margin:0 0 14px}.hf-sub{font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:var(--hf-muted);max-width:610px;margin:0 0 28px}.hf-cta-row{display:flex;flex-wrap:wrap;gap:12px}.hf-btn-mag{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border-radius:999px;background:var(--hf-ink);color:var(--hf-bg);text-decoration:none;font-size:13px;font-weight:700}.hf-btn-outline{display:inline-flex;align-items:center;padding:13px 22px;border-radius:999px;background:var(--hf-card);color:var(--hf-ink);text-decoration:none;font-size:13px;font-weight:600;border:1px solid var(--hf-border)}.hf-glass-panel{padding:26px;border-radius:24px;background:var(--hf-card);backdrop-filter:blur(18px);border:1px solid var(--hf-border)}.hf-worlds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}.hf-world-card{padding:24px;border-radius:22px;background:var(--hf-card);border:1px solid var(--hf-border);text-decoration:none;color:var(--hf-ink)}.hf-input{padding:12px 14px;border-radius:12px;border:1px solid var(--hf-border);background:var(--hf-card);color:var(--hf-ink);font:15px Inter,system-ui;width:100%;box-sizing:border-box}</style>
   <link rel="preload" href="/assets/promii-ecosystem.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="/assets/promii-palette-lock.css?v=neon2" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" href="/assets/home-ui-fix.css?v=chrome4" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript>
-    <link rel="stylesheet" href="/assets/promii-ecosystem.css">
-    <link rel="stylesheet" href="/assets/promii-palette-lock.css?v=neon2">
-    <link rel="stylesheet" href="/index-hf.css?v=2">
-    <link rel="stylesheet" href="/assets/home-ui-fix.css?v=chrome4">
-  </noscript>
 </head>
 <body class="hf-light" data-theme="light">
   <canvas id="promii-webgl-canvas" aria-hidden="true"></canvas>
-  <div class="hf-cad-frame" aria-hidden="true"></div>
-  <div class="hf-telemetry-bar">
-    <span id="hfActiveActLabel" style="color:var(--hf-accent);font-weight:700">STAGE · DROPLET</span>
-    <span>|</span>
-    <span id="hfCadCoords">XY(0.00, 0.00) · V:0.0 · 0%</span>
-  </div>
   <header class="hf-header">
-    <a class="hf-logo" href="/">
-      <span class="hf-pulse"></span>
-      <span>PROMII · STUDIO BRIAN ZULETA</span>
-    </a>
-    <nav class="hf-nav" aria-label="Main Ecosystem">
+    <a class="hf-logo" href="/">PROMII · STUDIO BRIAN ZULETA</a>
+    <nav class="hf-nav" aria-label="Main">
       <a href="/home/">Command Deck</a>
-      <a href="/servicios/" data-i18n-es="Servicios" data-i18n-en="Services">Servicios</a>
+      <a href="/servicios/">Servicios</a>
       <a href="/remodeling/">Remodeling</a>
-      <a href="/cotizador/" data-i18n-es="Cotizador" data-i18n-en="Estimator">Cotizador</a>
+      <a href="/cotizador/">Cotizador</a>
       <a href="/academy/">Academy</a>
       <a href="/arcade/">Arcade</a>
     </nav>
     <div class="hf-controls">
-      <button type="button" class="hf-chip-btn hf-menu-btn" id="hfMenuBtn" aria-label="Menu">☰</button>
-      <button type="button" class="hf-chip-btn" data-lang-btn="es" id="btnLangEs">ES</button>
-      <button type="button" class="hf-chip-btn" data-lang-btn="en" id="btnLangEn">EN</button>
-      <button type="button" class="hf-chip-btn" id="btnTheme" title="Claro / oscuro">◐</button>
-      <button type="button" class="hf-chip-btn" data-hf-audio-toggle>🔇 SOUND</button>
-      <button type="button" class="hf-chip-btn" data-hf-admin-btn>⚙ STAGE</button>
+      <button type="button" class="hf-chip-btn" id="btnTheme">◐</button>
+      <button type="button" class="hf-chip-btn" data-hf-audio-toggle>SOUND</button>
+      <button type="button" class="hf-chip-btn" data-hf-admin-btn>STAGE</button>
     </div>
   </header>
-  <nav class="hf-mobile-nav" id="hfMobileNav" aria-label="Mobile">
-    <a href="/home/">Command Deck</a>
-    <a href="/servicios/">Servicios</a>
-    <a href="/remodeling/">Remodeling</a>
-    <a href="/cotizador/">Cotizador</a>
-    <a href="/academy/">Academy</a>
-    <a href="/arcade/">Arcade</a>
-    <a href="/editorial/">Editorial</a>
-    <a href="/#contacto">Contacto</a>
-  </nav>
   <main>
     <section class="hf-act" data-hf-act="droplet" data-hf-accent="#0F9D84">
-      <div data-hf-reveal>
-        <div class="hf-eyebrow">A-01 · HYPERFLUID ARCHITECTURE, AI SYSTEMS & MEDIA</div>
-        <h1 class="hf-display" data-i18n-es="Donde la precisión arquitectónica se funde con sistemas agénticos vivos." data-i18n-en="Where architectural precision meets living agentic systems.">Donde la precisión arquitectónica se funde con sistemas agénticos vivos.</h1>
-        <p class="hf-sub" data-i18n-es="Promii / Studio Brian Zuleta diseña y opera infraestructura espacial (BIM multi-código para Americas & LATAM), motores de crecimiento digital, edición de libros y experiencias interactivas a 60 FPS." data-i18n-en="Promii / Studio Brian Zuleta designs and operates spatial infrastructure (multi-code BIM for the Americas & LATAM), digital growth engines, book publishing and 60 FPS interactive experiences.">Promii / Studio Brian Zuleta diseña y opera infraestructura espacial (BIM multi-código para Americas & LATAM), motores de crecimiento digital, edición de libros y experiencias interactivas a 60 FPS.</p>
-        <div class="hf-cta-row">
-          <a class="hf-btn-mag" data-hf-magnetic="0.36" href="/cotizador/" data-i18n-es="✦ Cotizar Proyecto en Vivo (USD ↔ COP) →" data-i18n-en="✦ Live Project Quote (USD ↔ COP) →">✦ Cotizar Proyecto en Vivo (USD ↔ COP) →</a>
-          <a class="hf-btn-outline" data-hf-magnetic="0.28" href="/home/" data-i18n-es="⊞ Abrir Command Deck" data-i18n-en="⊞ Open Command Deck">⊞ Abrir Command Deck</a>
-          <a class="hf-btn-outline" data-hf-magnetic="0.28" href="/servicios/" data-i18n-es="Explorar las 5 Verticales" data-i18n-en="Explore the 5 Verticals">Explorar las 5 Verticales</a>
-        </div>
+      <div class="hf-eyebrow">A-01 · HYPERFLUID</div>
+      <h1 class="hf-display">Donde la precisión arquitectónica se funde con sistemas agénticos vivos.</h1>
+      <p class="hf-sub">Promii / Studio Brian Zuleta diseña y opera infraestructura espacial, growth digital y experiencias a 60 FPS.</p>
+      <div class="hf-cta-row">
+        <a class="hf-btn-mag" href="/cotizador/">Cotizar Proyecto →</a>
+        <a class="hf-btn-outline" href="/home/">Command Deck</a>
+        <a class="hf-btn-outline" href="/servicios/">Explorar las 5 Verticales</a>
       </div>
     </section>
     <section class="hf-act" data-hf-act="bim-slabs" data-hf-accent="#0F9D84">
-      <div class="hf-split">
-        <div class="hf-col-left hf-glass-panel" data-hf-reveal>
-          <div class="hf-eyebrow">A-02 · SPATIAL ENGINEERING & REMODELING</div>
-          <h2 class="hf-h2" data-i18n-es="Del modelo Revit LOD 400 a la obra ejecutada en Americas y LATAM." data-i18n-en="From Revit LOD 400 models to built work across the Americas & LATAM.">Del modelo Revit LOD 400 a la obra ejecutada en Americas y LATAM.</h2>
-          <p class="hf-sub" style="margin-bottom:16px" data-i18n-es="Documentación normativa multi-código para firmas en EE. UU., LATAM y Europa, y remodelación física llave en mano con estimado paramétrico instantáneo." data-i18n-en="Multi-code regulatory documentation for firms in the US, LATAM and Europe, plus turnkey remodeling with instant parametric estimates.">Documentación normativa multi-código para firmas en EE. UU., LATAM y Europa, y remodelación física llave en mano con estimado paramétrico instantáneo.</p>
-          <div class="hf-stat-strip">
-            <div class="hf-stat-cell"><strong>15+</strong><span>Sets multi-código (DOB, FBC y más)</span></div>
-            <div class="hf-stat-cell"><strong>Global</strong><span>Bogotá HQ · Americas · Europa</span></div>
-            <div class="hf-stat-cell"><strong>90 seg</strong><span>Promii Estimator SOW</span></div>
-          </div>
-          <div class="hf-cta-row">
-            <a class="hf-btn-mag" href="/remodeling/" data-i18n-es="🏠 Abrir Promii Remodeling →" data-i18n-en="🏠 Open Promii Remodeling →">🏠 Abrir Promii Remodeling →</a>
-            <a class="hf-btn-outline" href="/cotizador/?preset=bim">Pods BIM & Scan-to-BIM</a>
-          </div>
-        </div>
+      <div class="hf-glass-panel">
+        <div class="hf-eyebrow">A-02 · SPATIAL</div>
+        <h2 class="hf-h2">Del modelo Revit LOD 400 a la obra en Americas y LATAM.</h2>
+        <a class="hf-btn-mag" href="/remodeling/">Promii Remodeling →</a>
       </div>
     </section>
     <section class="hf-act" data-hf-act="trinity-nodes" data-hf-accent="#2563EB">
-      <div class="hf-split">
-        <div class="hf-col-right hf-glass-panel" data-hf-reveal>
-          <div class="hf-eyebrow">A-03 · TRINITY · ARCHIKATZ · LUMEN</div>
-          <h2 class="hf-h2" data-i18n-es="Tres motores sincronizados para convertir tráfico en operación real." data-i18n-en="Three synced engines that turn traffic into real operations.">Tres motores sincronizados para convertir tráfico en operación real.</h2>
-          <p class="hf-sub" style="margin-bottom:16px"><strong>Trinity</strong> automatiza flujos; <strong>ArchiKatz</strong> dirige narrativa; <strong>Lumen</strong> audita métricas.</p>
-          <div class="hf-cta-row">
-            <a class="hf-btn-mag" href="/servicios/" data-i18n-es="📈 Auditoría Growth →" data-i18n-en="📈 Growth Audit →">📈 Auditoría Growth →</a>
-            <a class="hf-btn-outline" href="/cotizador/?preset=growth">Packs CRM & IA</a>
-          </div>
-        </div>
+      <div class="hf-glass-panel">
+        <div class="hf-eyebrow">A-03 · TRINITY</div>
+        <h2 class="hf-h2">Tres motores sincronizados.</h2>
+        <a class="hf-btn-mag" href="/servicios/">Growth →</a>
       </div>
     </section>
     <section class="hf-act" data-hf-act="obsidian-vault" data-hf-accent="#C88A1E">
-      <div data-hf-reveal>
-        <div class="hf-eyebrow">A-04 · MEDIA · CAMPUS · ARCADE</div>
-        <h2 class="hf-h2" data-i18n-es="Cuatro universos propios." data-i18n-en="Four owned universes.">Cuatro universos propios.</h2>
-        <p class="hf-sub" data-i18n-es="Libros, webinars, academy e arcade." data-i18n-en="Books, webinars, academy and arcade.">Libros, webinars, academy e arcade.</p>
-      </div>
+      <div class="hf-eyebrow">A-04 · MEDIA</div>
+      <h2 class="hf-h2">Cuatro universos propios.</h2>
       <div class="hf-worlds-grid">
-        <a class="hf-world-card" href="/editorial/"><div><div class="hf-world-tag">01 · PRESS</div><h3>Editorial</h3><p>Fractalia, Psicodelia y co-autoría.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)">Entrar →</span></a>
-        <a class="hf-world-card" href="/eventos/"><div><div class="hf-world-tag">02 · LIVE</div><h3>Eventos</h3><p>Webinars e invitaciones.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)">Entrar →</span></a>
-        <a class="hf-world-card" href="/academy/"><div><div class="hf-world-tag">03 · ACADEMY</div><h3>Campus IA</h3><p>Módulos y prompts.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)">Entrar →</span></a>
-        <a class="hf-world-card" href="/arcade/"><div><div class="hf-world-tag">04 · ARCADE</div><h3>20 Protocolos</h3><p>Juegos liquid glass.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)">Jugar →</span></a>
+        <a class="hf-world-card" href="/editorial/">Editorial</a>
+        <a class="hf-world-card" href="/eventos/">Eventos</a>
+        <a class="hf-world-card" href="/academy/">Academy</a>
+        <a class="hf-world-card" href="/arcade/">Arcade</a>
       </div>
     </section>
     <section class="hf-act" data-hf-act="globe" data-hf-accent="#0F9D84">
-      <div class="hf-split">
-        <div class="hf-col-left hf-glass-panel" data-hf-reveal>
-          <div class="hf-eyebrow">A-05 · GLOBAL</div>
-          <h2 class="hf-h2">Bogotá HQ · Americas · Europa</h2>
-          <p class="hf-sub">Bilingüe EN C1 / ES nativo. Zero-Risk · Pay on Approval.</p>
-          <div class="hf-cta-row">
-            <a class="hf-btn-mag" href="https://wa.me/573160570258" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="hf-btn-outline" href="mailto:hi@promii.co">hi@promii.co</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="hf-act" id="contacto" data-hf-act="finale" data-hf-accent="#0F9D84" style="min-height:70vh">
-      <div class="hf-glass-panel" data-hf-reveal style="width:min(720px,100%);margin:0 auto">
-        <div class="hf-eyebrow">CONTACT</div>
-        <h2 class="hf-h2" data-i18n-es="Escríbeme — nombre y correo requeridos" data-i18n-en="Write to me — name and email required">Escríbeme — nombre y correo requeridos</h2>
-        <p class="hf-sub" style="margin-bottom:18px" data-i18n-es="Sin spam. Solo proyectos y oportunidades. CV completo bajo solicitud." data-i18n-en="No spam. Projects and opportunities only. Full CV on request.">Sin spam. Solo proyectos y oportunidades. CV completo bajo solicitud.</p>
-        <form id="hfContactForm" style="display:grid;gap:12px" novalidate>
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Nombre *" data-i18n-en="Name *">Nombre *</span>
-            <input class="hf-input" id="hfName" name="name" required autocomplete="name" aria-required="true" minlength="2" maxlength="120">
-          </label>
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Correo *" data-i18n-en="Email *">Correo *</span>
-            <input class="hf-input" id="hfEmail" type="email" name="email" required autocomplete="email" aria-required="true" inputmode="email">
-          </label>
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Mensaje" data-i18n-en="Message">Mensaje</span>
-            <textarea class="hf-input" id="hfMessage" name="message" rows="4" maxlength="4000"></textarea>
-          </label>
-          <div class="hf-cta-row">
-            <button type="submit" class="hf-btn-mag" data-i18n-es="Enviar →" data-i18n-en="Send →">Enviar →</button>
-            <a class="hf-btn-outline" href="https://wa.me/573160570258" target="_blank" rel="noopener">WhatsApp</a>
-          </div>
-          <p id="hfContactMsg" role="status" aria-live="polite" style="font-size:13px;color:var(--hf-muted);margin:0"></p>
-        </form>
-      </div>
-    </section>
-    <section class="hf-act" data-hf-act="finale" data-hf-accent="#0F9D84" style="min-height:60vh;text-align:center;align-items:center">
-      <div data-hf-reveal style="display:flex;flex-direction:column;align-items:center">
-        <div class="hf-eyebrow">READY TO BUILD</div>
-        <h2 class="hf-display" style="font-size:clamp(34px,5vw,62px)" data-i18n-es="Construyamos tu próximo proyecto." data-i18n-en="Let's build your next project.">Construyamos tu próximo proyecto.</h2>
-        <div class="hf-cta-row" style="justify-content:center">
-          <a class="hf-btn-mag" href="/cotizador/" data-i18n-es="Estimador Maestro →" data-i18n-en="Master Estimator →">Estimador Maestro →</a>
-          <a class="hf-btn-outline" href="/remodeling/">Remodeling</a>
-        </div>
+      <div class="hf-glass-panel">
+        <div class="hf-eyebrow">A-05 · GLOBAL</div>
+        <h2 class="hf-h2">Bogotá HQ · Americas · Europa</h2>
+        <a class="hf-btn-mag" href="https://wa.me/573160570258" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </section>
   </main>
-  <div data-promii-footer style="position:relative;z-index:5"></div>
   <script src="/assets/promii-ecosystem.js?v=chrome3" defer></script>
-  <script src="/assets/promii-validate.js?v=1" defer></script>
   <script src="/assets/site-shell.js?v=chrome6" defer data-mode="full"></script>
   <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    var form=document.getElementById('hfContactForm');
-    if(form){
-      var nameEl=document.getElementById('hfName');
-      var emailEl=document.getElementById('hfEmail');
-      var msgEl=document.getElementById('hfMessage');
-      var statusEl=document.getElementById('hfContactMsg');
-      if(window.PromiiValidate){
-        PromiiValidate.bindLive(nameEl,'name');
-        PromiiValidate.bindLive(emailEl,'email');
-      }
-      form.addEventListener('submit', function(e){
-        e.preventDefault();
-        var data=null;
-        if(window.PromiiValidate){
-          data=PromiiValidate.validateContact({nameEl:nameEl,emailEl:emailEl,msgEl:msgEl,statusEl:statusEl,requireMessage:false});
-        } else {
-          var name=(nameEl.value||'').trim(), email=(emailEl.value||'').trim();
-          if(!name||!email||email.indexOf('@')<1){
-            statusEl.textContent='Nombre y correo válidos son requeridos.';
-            statusEl.style.color='#e0533c';
-            return;
-          }
-          data={name:name,email:email,message:(msgEl.value||'').trim()};
-        }
-        if(!data) return;
-        statusEl.style.color='';
-        statusEl.textContent=window.PromiiValidate?PromiiValidate.msg('sending'):'Abriendo tu cliente de correo…';
-        var body='Nombre: '+data.name+'\nCorreo: '+data.email+'\n\n'+(data.message||'');
-        window.location.href='mailto:hi@promii.co?subject='+encodeURIComponent('Contacto promii.co — '+data.name)+'&body='+encodeURIComponent(body);
-      });
-    }
-    (function(){
-      function applyTheme(t){
-        var dark=t==='dark';
-        document.body.classList.toggle('hf-obsidian',dark);
-        document.body.classList.toggle('hf-light',!dark);
-        document.documentElement.setAttribute('data-theme',dark?'dark':'light');
-        try{localStorage.setItem('promii-theme',dark?'dark':'light')}catch(e){}
-      }
-      function applyLang(l){
-        if(window.PromiiOS&&PromiiOS.setLang) PromiiOS.setLang(l);
-        else {
-          document.documentElement.lang=l;
-          document.querySelectorAll('[data-i18n-es]').forEach(function(el){
-            el.textContent=l==='en'?el.getAttribute('data-i18n-en'):el.getAttribute('data-i18n-es');
-          });
-        }
-        document.querySelectorAll('[data-lang-btn]').forEach(function(b){
-          b.classList.toggle('active', b.getAttribute('data-lang-btn')===l);
-        });
-      }
-      try{var th=localStorage.getItem('promii-theme');if(th)applyTheme(th);}catch(e){}
-      var btnTheme=document.getElementById('btnTheme');
-      if(btnTheme) btnTheme.addEventListener('click',function(){
-        applyTheme(document.body.classList.contains('hf-obsidian')?'light':'dark');
-      });
-      var be=document.getElementById('btnLangEs'), bn=document.getElementById('btnLangEn');
-      if(be) be.addEventListener('click',function(){applyLang('es')});
-      if(bn) bn.addEventListener('click',function(){applyLang('en')});
-    })();
-    if(window.PromiiOS) PromiiOS.initShell({basePath:'.'});
-    (function(){
-      var btn=document.getElementById('hfMenuBtn'), nav=document.getElementById('hfMobileNav');
-      if(!btn||!nav) return;
-      btn.addEventListener('click', function(){ nav.classList.toggle('open'); });
-      nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); }); });
-    })();
+  document.getElementById('btnTheme')&&document.getElementById('btnTheme').addEventListener('click',function(){
+    var dark=!document.body.classList.contains('hf-obsidian');
+    document.body.classList.toggle('hf-obsidian',dark);
+    document.body.classList.toggle('hf-light',!dark);
   });
   </script>
   <script src="/assets/promii-load.js?v=2" defer data-mode="full" data-act="droplet" data-accent="#0F9D84"></script>
