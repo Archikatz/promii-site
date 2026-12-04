@@ -119,7 +119,7 @@
       '<div class="pm-drop-menu" role="menu">'+ 
         '<a href="/home/">Home</a>'+ 
         '<a href="/servicios/">Servicios</a>'+ 
-        '<a href="/arcade/">Arcade</a>'+ 
+        '<a href="/games/">Arcade</a>'+
         '<a href="/editorial/">Editorial</a>'+ 
         '<a href="/academy/">Academy</a>'+ 
         '<a href="/about/">About</a>'+ 

@@ -6,8 +6,6 @@
 <title>Promii Arcade · 20 Protocolos Cinéticos | Juegos Liquid Glass</title>
 <meta name="description" content="Promii Arcade: 20 protocolos cinéticos con física liquid-glass, rankings, ratings y theater. Skill, strategy, party y BIM originals.">
 <link rel="canonical" href="https://promii.co/games/">
-<link rel="alternate" hreflang="es" href="https://promii.co/games/">
-<link rel="alternate" hreflang="en" href="https://promii.co/games/?lang=en">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://promii.co/games/">
 <meta property="og:title" content="Promii Arcade · 20 Kinetic Protocols">
@@ -153,9 +151,19 @@ function applyPageI18n(lang){
 (function(){
   var lang='es';
   try{ lang=localStorage.getItem('promii-lang')||localStorage.getItem('promii_lang_v3')||'es';}catch(e){}
+  var url = new URL(location.href);
+  var requestedLang = url.searchParams.get('lang');
+  if (requestedLang === 'es' || requestedLang === 'en') lang = requestedLang;
   applyPageI18n(lang);
   document.querySelectorAll('[data-lang-btn]').forEach(function(btn){
-    btn.addEventListener('click', function(){ applyPageI18n(btn.getAttribute('data-lang-btn')); });
+    btn.addEventListener('click', function(){
+      var selectedLang = btn.getAttribute('data-lang-btn');
+      applyPageI18n(selectedLang);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', selectedLang);
+        history.replaceState(history.state, '', url);
+      }
+    });
   });
 })();
 function toggleArcadeSound(){

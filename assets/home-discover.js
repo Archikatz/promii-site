@@ -16,7 +16,7 @@
         '<h2>Destacados del ecosistema</h2>'+
         '<div class="pm-disc-grid">'+
           '<a class="pm-disc-card" href="/editorial/"><strong>Editorial</strong><span>Fractalia \u00b7 Sicodelia \u00b7 toons</span></a>'+
-          '<a class="pm-disc-card" href="/arcade/"><strong>Arcade</strong><span>20 protocolos \u00b7 pide un juego</span></a>'+
+          '<a class="pm-disc-card" href="/games/"><strong>Arcade</strong><span>20 protocolos \u00b7 pide un juego</span></a>'+
           '<a class="pm-disc-card" href="/lab/"><strong>Lab</strong><span>Prototipos \u00b7 motion \u00b7 sistemas</span></a>'+
           '<a class="pm-disc-card" href="/servicios/"><strong>Servicios</strong><span>Hub modular \u00b7 Growth \u00b7 Cotizador</span></a>'+
           '<a class="pm-disc-card" href="/academy/"><strong>Academy</strong><span>IA-01 \u00b7 5 escuelas</span></a>'+

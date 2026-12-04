@@ -11,7 +11,7 @@
       {t:{es:'Blog',en:'Blog'},d:{es:'Bit\u00e1cora y casos',en:'Journal & cases'},href:'/blog/',st:'live'}
     ]},
     {g:{es:'Arcade',en:'Arcade'},c:'#22E0C8',items:[
-      {t:{es:'Arcade',en:'Arcade'},d:{es:'20 protocolos',en:'20 protocols'},href:'/arcade/',st:'live',sat:1},
+      {t:{es:'Arcade',en:'Arcade'},d:{es:'20 protocolos',en:'20 protocols'},href:'/games/',st:'live',sat:1},
       {t:{es:'Games hub',en:'Games hub'},d:{es:'Lanzar protocolos',en:'Launch protocols'},href:'/games/',st:'live'}
     ]},
     {g:{es:'Academy & Lab',en:'Academy & Lab'},c:'#6E9BFF',items:[

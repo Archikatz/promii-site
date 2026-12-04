@@ -21,7 +21,7 @@
             '<span class="pm-ban-sub">Manuscritos vivos \u00b7 toons \u00b7 universo ArchiKatz</span>' +
             '<span class="pm-ban-cta">Leer ahora \u2192</span>' +
           '</a>' +
-          '<a class="pm-ban card-ar" href="/arcade/">' +
+          '<a class="pm-ban card-ar" href="/games/">' +
             '<span class="pm-ban-tag">Arcade</span>' +
             '<strong>20 protocolos cin\u00e9ticos</strong>' +
             '<span class="pm-ban-sub">Skill, f\u00edsica, BIM originals \u00b7 pide tu juego</span>' +
