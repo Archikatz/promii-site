@@ -31,12 +31,12 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   </div>
 </div>
 <canvas id="c"></canvas>
-<p class="hint"><strong>How to play:</strong> Drag to pull mass and steer the swarm. Harvest cyan resonance nodes. Avoid total collapse into a single black core.</p>
+<p class="hint"><strong>How to play:</strong> Drag to pull mass and steer the swarm. Harvest the gold resonance nodes. Avoid crowding the droplets together.</p>
 <script src="../assets/promii-core.js?v=diff2"></script>
 <script>
 (() => {
   const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
-  let W,H,dpr,score=0, bodies=[], nodes=[], pull=null;
+  let W,H,dpr,score=0, bodies=[], nodes=[], pull=null, pullPointer=null;
   const D=(window.PromiiDiff&&PromiiDiff.get)?PromiiDiff.get():{speed:1,spawn:1,score:1};
   const scEl=document.getElementById('sc'), bestEl=document.getElementById('best');
   try{bestEl.textContent=PeakStore.get('18')||0}catch(e){}
@@ -126,9 +126,24 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       if(Math.random()<.02*D.spawn){ score=Math.max(0,score-Math.round(5*D.score)); scEl.textContent=score; try{Synth.noise(.15,.1)}catch(e){} }
     }
   }
-  canvas.addEventListener('pointerdown',e=>{ pull={x:e.clientX,y:e.clientY}; try{Synth.init()}catch(err){} });
-  canvas.addEventListener('pointermove',e=>{ if(pull) pull={x:e.clientX,y:e.clientY}; });
-  canvas.addEventListener('pointerup',()=> pull=null);
+  function clearPull(e){
+    if(e.pointerId!==pullPointer) return;
+    pull=null;
+    pullPointer=null;
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    if(e.button!==0 || pullPointer!==null) return;
+    canvas.setPointerCapture(e.pointerId);
+    pullPointer=e.pointerId;
+    pull={x:e.clientX,y:e.clientY};
+    try{Synth.init()}catch(err){}
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(e.pointerId===pullPointer) pull={x:e.clientX,y:e.clientY};
+  });
+  canvas.addEventListener('pointerup',clearPull);
+  canvas.addEventListener('pointercancel',clearPull);
+  canvas.addEventListener('lostpointercapture',clearPull);
   addEventListener('resize',()=>{resize();seed()});
   resize(); seed(); requestAnimationFrame(frame);
 })();

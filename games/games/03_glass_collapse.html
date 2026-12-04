@@ -42,7 +42,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   try{bestEl.textContent=PeakStore.get('03')||0}catch(e){}
   document.getElementById('mute').onclick=function(){try{Synth.toggleMute(this)}catch(e){}};
   const G=0.22;
-  let ball=null, aiming=false, aim={x:0,y:0}, origin={x:0,y:0};
+  let ball=null, aimingPointer=null, aim={x:0,y:0}, origin={x:0,y:0};
   let beams=[], shards=[], cores=[];
   function resize(){
     dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
@@ -120,10 +120,10 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       });
       if(ball.y>H*.88-ball.r){ ball.y=H*.88-ball.r; ball.vy*=-0.45; ball.vx*=0.85; if(Math.abs(ball.vy)<0.6) ball.live=false; }
       if(ball.x<0||ball.x>W) ball.vx*=-1;
-    } else if(!aiming){
+    } else if(aimingPointer===null){
       drawOrb(origin.x,origin.y,11);
     }
-    if(aiming){
+    if(aimingPointer!==null){
       drawOrb(origin.x,origin.y,11);
       ctx.beginPath(); ctx.moveTo(origin.x,origin.y); ctx.lineTo(aim.x,aim.y);
       ctx.strokeStyle='rgba(34,224,200,.5)'; ctx.setLineDash([6,6]); ctx.stroke(); ctx.setLineDash([]);
@@ -142,15 +142,26 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
       setTimeout(()=>{score=0;scEl.textContent=0;resetLevel()},800);
     }
   }
+  function clearAim(e){
+    if(e.pointerId===aimingPointer) aimingPointer=null;
+  }
   canvas.addEventListener('pointerdown',e=>{
-    if(ball&&ball.live) return;
-    aiming=true; aim={x:e.clientX,y:e.clientY}; try{Synth.init()}catch(err){}
+    if(e.button!==0 || aimingPointer!==null || (ball&&ball.live)) return;
+    canvas.setPointerCapture(e.pointerId);
+    aimingPointer=e.pointerId;
+    aim={x:e.clientX,y:e.clientY};
+    try{Synth.init()}catch(err){}
   });
-  canvas.addEventListener('pointermove',e=>{ if(aiming) aim={x:e.clientX,y:e.clientY}; });
+  canvas.addEventListener('pointermove',e=>{
+    if(e.pointerId===aimingPointer) aim={x:e.clientX,y:e.clientY};
+  });
   canvas.addEventListener('pointerup',e=>{
-    if(!aiming) return; aiming=false;
+    if(e.pointerId!==aimingPointer) return;
+    clearAim(e);
     fling(origin.x-e.clientX, origin.y-e.clientY);
   });
+  canvas.addEventListener('pointercancel',clearAim);
+  canvas.addEventListener('lostpointercapture',clearAim);
   addEventListener('resize',()=>{resize();resetLevel()});
   resize(); resetLevel(); requestAnimationFrame(frame);
 })();
