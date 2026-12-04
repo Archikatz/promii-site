@@ -12,8 +12,8 @@
   var eager = !!(script && script.getAttribute('data-eager'));
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
 
-  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@9611b70975cd0492ae3764738f619f905b33d0da/assets/promii-hyperfluid-engine.js';
-  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=full4';
+  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@a0a5f524e6aabccc8ad2b9c5c3f2fbcbf43b5e56/assets/promii-hyperfluid-engine.js';
+  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass5';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var GSAP = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
   var ST = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js';
@@ -124,36 +124,15 @@
   function run() {
     if (started) return;
     started = true;
-
-    if (mode === 'none') {
-      hideCanvas();
-      return;
-    }
-    if (!shouldLoadWebGL()) {
-      hideCanvas();
-      return;
-    }
-
+    if (mode === 'none') { hideCanvas(); return; }
+    if (!shouldLoadWebGL()) { hideCanvas(); return; }
     softHideCanvas();
-
-    var urls;
-    if (mode === 'full') {
-      /* Lenis intentionally omitted — native scroll is instant */
-      urls = [THREE, GSAP, ST, CONFIG];
-    } else {
-      urls = [THREE, CONFIG];
-    }
-
+    var urls = mode === 'full' ? [THREE, GSAP, ST, CONFIG] : [THREE, CONFIG];
     chain(urls)
       .then(loadEngine)
-      .then(function () {
-        if (mode === 'full') return loadScript(HOME_FIX);
-      })
+      .then(function () { if (mode === 'full') return loadScript(HOME_FIX); })
       .then(bootHyperfluid)
-      .catch(function (err) {
-        console.warn('[promii-load]', err);
-        hideCanvas();
-      });
+      .catch(function (err) { console.warn('[promii-load]', err); hideCanvas(); });
   }
 
   function whenIdle(fn, timeout) {
@@ -167,20 +146,14 @@
   function afterFirstPaint(fn) {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        if (delayMs > 0) {
-          setTimeout(function () { whenIdle(fn, 600); }, delayMs);
-        } else {
-          whenIdle(fn, 600);
-        }
+        if (delayMs > 0) setTimeout(function () { whenIdle(fn, 600); }, delayMs);
+        else whenIdle(fn, 600);
       });
     });
   }
 
   function schedule() {
-    if (eager) {
-      run();
-      return;
-    }
+    if (eager) { run(); return; }
     if (document.visibilityState === 'hidden') {
       document.addEventListener('visibilitychange', function onVis() {
         if (document.visibilityState === 'visible') {
@@ -194,11 +167,8 @@
   }
 
   if (eager) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', schedule);
-    } else {
-      schedule();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+    else schedule();
   } else if (document.readyState === 'complete') {
     schedule();
   } else {
