@@ -1,4 +1,4 @@
-/* PROMII HYPERFLUID CONFIG — native scroll (no laggy Lenis) + liquid glass */
+/* PROMII HYPERFLUID CONFIG — transparent liquid glass + native scroll */
 try { localStorage.removeItem('promii_hf_stage_override_v4'); } catch (e) {}
 window.PROMII_STAGE_CONFIG = {
   defaultAtmosphere: 'AUTO_ADAPTIVE',
@@ -9,8 +9,8 @@ window.PROMII_STAGE_CONFIG = {
   accentMoments: '#E0533C',
   accentLab: '#0891B2',
   ior: 1.45,
-  liquidDistortion: 0.32,
-  chromaticDispersion: 0.26,
+  liquidDistortion: 0.38,
+  chromaticDispersion: 0.42,
   scrollVelocitySkew: 0,
   lenisLerp: 1,
   magneticStrength: 0.22,
