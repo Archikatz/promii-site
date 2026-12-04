@@ -36,6 +36,8 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
 .badge{font-size:10px;letter-spacing:1px;color:var(--cyan)}
 .peak{font-size:10px;color:#C88A1E;margin-left:8px}
 .card-top{display:flex;align-items:center;flex-wrap:wrap}
+.card-versions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card-versions button{min-height:44px}
 .card-cta{margin-top:12px;font-size:11px;font-weight:700;color:var(--cyan)}
 .logo-wrap{width:80px;height:80px;margin-bottom:10px;border-radius:18px;overflow:hidden;background:rgba(15,157,132,.08);border:1px solid rgba(34,224,200,.28);display:grid;place-items:center}
 .logo-wrap svg,.logo-wrap img{width:72px;height:72px;display:block}
@@ -133,7 +135,7 @@ background-image:radial-gradient(circle at 20% 10%,rgba(34,224,200,.08),transpar
 </div>
 <script src="/games/assets/promii-core.js?v=peak2"></script>
 <script src="/games/assets/promii-logos.js?v=smil2"></script>
-<script src="/assets/promii-arcade-hub.js?v=diff3"></script>
+<script src="/assets/promii-arcade-hub.js?v=glass-v2"></script>
 <script src="/assets/arcade-rate.js?v=2"></script>
 <script>
 function applyPageI18n(lang){
@@ -161,6 +163,7 @@ function applyPageI18n(lang){
     btn.addEventListener('click', function(){
       var selectedLang = btn.getAttribute('data-lang-btn');
       applyPageI18n(selectedLang);
+      if(typeof renderCards==='function') renderCards();
       if (url.searchParams.has('lang')) {
         url.searchParams.set('lang', selectedLang);
         history.replaceState(history.state, '', url);
