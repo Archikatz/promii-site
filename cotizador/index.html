@@ -147,7 +147,7 @@ function send(ch){
   else location.href='mailto:hi@promii.co?subject='+encodeURIComponent(sowId)+'&body='+encodeURIComponent(t);
 }
 function copySOW(){ navigator.clipboard&&navigator.clipboard.writeText(build()); }
-(()=>{ const p=new URLSearchParams(location.search).get('preset');
+document.addEventListener('DOMContentLoaded', ()=>{ const p=new URLSearchParams(location.search).get('preset');
  if(p==='bim'){selected.clear();selected.add('s02');selected.add('s03');}
  if(p==='growth'){selected.clear();selected.add('s05');selected.add('s07');}
  if(p==='libro'){selected.clear();selected.add('s09');}
@@ -162,7 +162,7 @@ function copySOW(){ navigator.clipboard&&navigator.clipboard.writeText(build());
    PromiiValidate.bindLive(document.getElementById('cName'),'name');
    PromiiValidate.bindLive(document.getElementById('cEmail'),'email');
  }
-})();
+}, {once:true});
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.18"></canvas>
 <script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="droplet" data-accent="#0F9D84" data-opacity="0.18"></script>
