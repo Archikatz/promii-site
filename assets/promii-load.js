@@ -13,7 +13,7 @@
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
 
   var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@9611b70975cd0492ae3764738f619f905b33d0da/assets/promii-hyperfluid-engine.js';
-  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=perf2';
+  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=full3';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var GSAP = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
   var ST = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js';
@@ -32,7 +32,6 @@
       if (c) {
         if (c.saveData) return false;
         if (c.effectiveType === 'slow-2g' || c.effectiveType === '2g') return false;
-        /* full mode is heavy — skip on 3g unless eager */
         if (!eager && mode === 'full' && c.effectiveType === '3g') return false;
       }
     } catch (e) {}
@@ -169,9 +168,9 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         if (delayMs > 0) {
-          setTimeout(function () { whenIdle(fn, 1800); }, delayMs);
+          setTimeout(function () { whenIdle(fn, 400); }, delayMs);
         } else {
-          whenIdle(fn, 1800);
+          whenIdle(fn, 400);
         }
       });
     });
@@ -182,7 +181,6 @@
       run();
       return;
     }
-    /* Wait until the tab is visible so we don't burn data in background */
     if (document.visibilityState === 'hidden') {
       document.addEventListener('visibilitychange', function onVis() {
         if (document.visibilityState === 'visible') {
@@ -195,7 +193,6 @@
     afterFirstPaint(run);
   }
 
-  /* Prefer window load so CSS/fonts/images get a head start on LCP */
   if (eager) {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', schedule);
