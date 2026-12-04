@@ -1,5 +1,5 @@
-/* Promii progressive loader · v1.2
- * WebGL only after first paint + idle. Skips reduced-motion / Save-Data / no GL / hidden tab.
+/* Promii progressive loader · v1.3
+ * WebGL after first paint + idle. Lenis OFF — native trackpad scroll.
  * data-mode=full|ambient|none  data-eager=1  data-delay=ms  data-act  data-accent  data-opacity  data-canvas
  */
 (function () {
@@ -13,11 +13,10 @@
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
 
   var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@9611b70975cd0492ae3764738f619f905b33d0da/assets/promii-hyperfluid-engine.js';
-  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=full3';
+  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=full4';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var GSAP = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
   var ST = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js';
-  var LENIS = 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';
   var CONFIG = '/assets/promii-hyperfluid-config.js';
   var HOME_FIX = '/assets/home-ui-fix.js?v=drop1';
 
@@ -139,7 +138,8 @@
 
     var urls;
     if (mode === 'full') {
-      urls = [THREE, GSAP, ST, LENIS, CONFIG];
+      /* Lenis intentionally omitted — native scroll is instant */
+      urls = [THREE, GSAP, ST, CONFIG];
     } else {
       urls = [THREE, CONFIG];
     }
@@ -168,9 +168,9 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         if (delayMs > 0) {
-          setTimeout(function () { whenIdle(fn, 400); }, delayMs);
+          setTimeout(function () { whenIdle(fn, 600); }, delayMs);
         } else {
-          whenIdle(fn, 400);
+          whenIdle(fn, 600);
         }
       });
     });
