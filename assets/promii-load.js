@@ -1,6 +1,4 @@
-/* Promii progressive loader · v1.3
- * WebGL after first paint + idle. Lenis OFF — native trackpad scroll.
- */
+/* Promii progressive loader · v1.4 — engine glass7 / crystal v4.3 */
 (function () {
   var script = document.currentScript;
   var mode = (script && script.getAttribute('data-mode')) || 'ambient';
@@ -11,20 +9,17 @@
   var eager = !!(script && script.getAttribute('data-eager'));
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
 
-  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@9d3eed2f47c02f976bcd2518967fa007f04669f7/assets/promii-hyperfluid-engine.js';
-  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass6';
+  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@d05fe7f6470c75c70b6cfdd283e72c8ab6dce464/assets/promii-hyperfluid-engine.js';
+  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass7';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var GSAP = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
   var ST = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js';
   var CONFIG = '/assets/promii-hyperfluid-config.js';
   var HOME_FIX = '/assets/home-ui-fix.js?v=drop1';
-
   var started = false;
 
   function shouldLoadWebGL() {
-    try {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    } catch (e) {}
+    try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) {}
     try {
       var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       if (c) {
@@ -36,24 +31,16 @@
     try {
       var canvas = document.createElement('canvas');
       return !!(canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
-    } catch (e) {
-      return false;
-    }
+    } catch (e) { return false; }
   }
-
   function hideCanvas() {
     var el = document.getElementById(canvasId);
     if (el) { el.style.display = 'none'; el.setAttribute('aria-hidden', 'true'); }
   }
-
   function softHideCanvas() {
     var el = document.getElementById(canvasId);
-    if (el && !el.style.opacity) {
-      el.style.opacity = '0';
-      el.style.transition = 'opacity .6s ease';
-    }
+    if (el && !el.style.opacity) { el.style.opacity = '0'; el.style.transition = 'opacity .6s ease'; }
   }
-
   function revealCanvas() {
     var el = document.getElementById(canvasId);
     if (!el) return;
@@ -62,7 +49,6 @@
       el.style.opacity = opacity !== '' ? opacity : (el.style.opacity === '0' ? '1' : el.style.opacity || '1');
     });
   }
-
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       if (!src) return resolve();
@@ -72,18 +58,14 @@
       });
       if (found && leaf.indexOf('hyperfluid-engine') === -1) return resolve();
       var s = document.createElement('script');
-      s.src = src;
-      s.async = false;
+      s.src = src; s.async = false;
       s.onload = function () { resolve(); };
       s.onerror = function () { reject(new Error('fail ' + src)); };
       document.head.appendChild(s);
     });
   }
-
   function loadEngine() {
-    return loadScript(ENGINE_LOCAL).catch(function () {
-      return loadScript(ENGINE_CDN);
-    }).then(function () {
+    return loadScript(ENGINE_LOCAL).catch(function () { return loadScript(ENGINE_CDN); }).then(function () {
       if (window.PromiiHyperfluid && typeof window.PromiiHyperfluid.setAct === 'function') {
         try {
           var body = Function.prototype.toString.call(window.PromiiHyperfluid.setAct);
@@ -92,53 +74,29 @@
       }
     });
   }
-
   function chain(urls) {
-    return urls.reduce(function (p, url) {
-      return p.then(function () { return loadScript(url); });
-    }, Promise.resolve());
+    return urls.reduce(function (p, url) { return p.then(function () { return loadScript(url); }); }, Promise.resolve());
   }
-
   function bootHyperfluid() {
     if (!window.PromiiHyperfluid) return;
-    var opts = {
-      canvasId: canvasId,
-      ambient: mode !== 'full',
-      act: act || undefined,
-      accent: accent || undefined
-    };
+    var opts = { canvasId: canvasId, ambient: mode !== 'full', act: act || undefined, accent: accent || undefined };
     if (opacity !== '') opts.canvasOpacity = opacity;
-    try {
-      window.PromiiHyperfluid.init(opts);
-      revealCanvas();
-    } catch (e) {
-      console.warn('[promii-load] hyperfluid init', e);
-      hideCanvas();
-    }
+    try { window.PromiiHyperfluid.init(opts); revealCanvas(); }
+    catch (e) { console.warn('[promii-load] hyperfluid init', e); hideCanvas(); }
   }
-
   function run() {
-    if (started) return;
-    started = true;
+    if (started) return; started = true;
     if (mode === 'none') { hideCanvas(); return; }
     if (!shouldLoadWebGL()) { hideCanvas(); return; }
     softHideCanvas();
     var urls = mode === 'full' ? [THREE, GSAP, ST, CONFIG] : [THREE, CONFIG];
-    chain(urls)
-      .then(loadEngine)
-      .then(function () { if (mode === 'full') return loadScript(HOME_FIX); })
-      .then(bootHyperfluid)
+    chain(urls).then(loadEngine).then(function () { if (mode === 'full') return loadScript(HOME_FIX); }).then(bootHyperfluid)
       .catch(function (err) { console.warn('[promii-load]', err); hideCanvas(); });
   }
-
   function whenIdle(fn, timeout) {
-    if (typeof window.requestIdleCallback === 'function') {
-      window.requestIdleCallback(fn, { timeout: timeout || 2000 });
-    } else {
-      setTimeout(fn, Math.min(timeout || 2000, 200));
-    }
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(fn, { timeout: timeout || 2000 });
+    else setTimeout(fn, Math.min(timeout || 2000, 200));
   }
-
   function afterFirstPaint(fn) {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
@@ -147,7 +105,6 @@
       });
     });
   }
-
   function schedule() {
     if (eager) { run(); return; }
     if (document.visibilityState === 'hidden') {
@@ -161,13 +118,9 @@
     }
     afterFirstPaint(run);
   }
-
   if (eager) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
     else schedule();
-  } else if (document.readyState === 'complete') {
-    schedule();
-  } else {
-    window.addEventListener('load', schedule);
-  }
+  } else if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule);
 })();
