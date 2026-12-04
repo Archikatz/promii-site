@@ -9,7 +9,7 @@
   var canvasId = (script && script.getAttribute('data-canvas')) || 'promii-webgl-canvas';
   var eager = !!(script && script.getAttribute('data-eager'));
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
-  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@e5afb9f36f213ec322039c1a1261f2b2ad1679dc/assets/promii-hyperfluid-engine.js';
+  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@803d4a9f9bf8159bbc36c7aad8a5fd40b4e6cbc1/assets/promii-hyperfluid-engine.js';
   var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass9';
   var ENGINE_THEME_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass9-theme1';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
