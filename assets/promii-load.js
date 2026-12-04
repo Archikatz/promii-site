@@ -1,6 +1,5 @@
 /* Promii progressive loader · v1.3
  * WebGL after first paint + idle. Lenis OFF — native trackpad scroll.
- * data-mode=full|ambient|none  data-eager=1  data-delay=ms  data-act  data-accent  data-opacity  data-canvas
  */
 (function () {
   var script = document.currentScript;
@@ -12,8 +11,8 @@
   var eager = !!(script && script.getAttribute('data-eager'));
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
 
-  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@a0a5f524e6aabccc8ad2b9c5c3f2fbcbf43b5e56/assets/promii-hyperfluid-engine.js';
-  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass5';
+  var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@9d3eed2f47c02f976bcd2518967fa007f04669f7/assets/promii-hyperfluid-engine.js';
+  var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass6';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var GSAP = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
   var ST = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js';
@@ -44,10 +43,7 @@
 
   function hideCanvas() {
     var el = document.getElementById(canvasId);
-    if (el) {
-      el.style.display = 'none';
-      el.setAttribute('aria-hidden', 'true');
-    }
+    if (el) { el.style.display = 'none'; el.setAttribute('aria-hidden', 'true'); }
   }
 
   function softHideCanvas() {
