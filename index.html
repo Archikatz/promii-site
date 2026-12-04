@@ -88,7 +88,7 @@
         <p class="hf-sub">Promii / Studio Brian Zuleta diseña y opera infraestructura espacial (BIM multi-código para Americas & LATAM), motores de crecimiento digital, edición de libros y experiencias interactivas a 60 FPS.</p>
         <div class="hf-cta-row">
           <a class="hf-btn-mag" data-hf-magnetic="0.36" href="/cotizador/">✦ Cotizar Proyecto en Vivo (USD ↔ COP) →</a>
-          <a class="hf-btn-outline" data-hf-magnetic="0.28" href="/home/">⊞ Abrir Command Deck</a>
+          <a class="hf-btn-outline" data-hf-magnetic="0.28" href="/home/" data-i18n-es="Explorar el mapa de Promii" data-i18n-en="Explore the Promii map">Explorar el mapa de Promii</a>
           <a class="hf-btn-outline" data-hf-magnetic="0.28" href="/servicios/">Explorar las 5 Verticales</a>
         </div>
       </div>
@@ -172,7 +172,7 @@
           <p id="hfContactMsg" role="status" aria-live="polite" style="font-size:13px;color:var(--hf-muted);margin:0"></p>
         </form>
       </div>
-      <details class="hf-glass-panel" style="width:min(720px,100%);margin:16px auto 0">
+      <details id="promii-newsletter" class="hf-glass-panel" style="width:min(720px,100%);margin:16px auto 0">
         <summary data-i18n-es="Recibir novedades de Promii" data-i18n-en="Get Promii updates">Recibir novedades de Promii</summary>
         <div class="ml-embedded" data-form="pstnZk"></div>
         <p><a href="https://preview.mailerlite.io/forms/2812008/205591564157716284/share" data-i18n-es="Abrir el formulario de suscripción" data-i18n-en="Open the subscription form">Abrir el formulario de suscripción</a></p>
@@ -189,6 +189,46 @@
       </div>
     </section>
   </main>
+  <aside id="promii-newsletter-invite" hidden aria-labelledby="promii-newsletter-title" class="hf-glass-panel" style="position:fixed;bottom:16px;right:16px;z-index:39;width:min(320px,calc(100% - 32px));padding:16px;background:var(--hf-bg);color:var(--hf-ink);box-sizing:border-box">
+    <p id="promii-newsletter-title" data-i18n-es="Abre el siguiente umbral" data-i18n-en="Open the next threshold">Abre el siguiente umbral</p>
+    <p data-i18n-es="Recibe novedades de Arcade, Editorial, Academy y servicios." data-i18n-en="Get updates from Arcade, Editorial, Academy, and services.">Recibe novedades de Arcade, Editorial, Academy y servicios.</p>
+    <div class="hf-cta-row">
+      <a class="hf-btn-outline" href="#promii-newsletter" data-i18n-es="Recibir novedades" data-i18n-en="Get updates">Recibir novedades</a>
+      <button class="hf-chip-btn" type="button" data-i18n-es="Ahora no" data-i18n-en="Not now">Ahora no</button>
+    </div>
+  </aside>
+  <script>
+    (() => {
+      const invitation = document.getElementById('promii-newsletter-invite');
+      const signup = document.getElementById('promii-newsletter');
+      const finale = document.querySelector('main section:last-of-type');
+      const key = 'promii_newsletter_invite_seen';
+      function remember() {
+        try { sessionStorage.setItem(key, '1'); } catch (error) {}
+      }
+      function dismiss() {
+        invitation.hidden = true;
+        remember();
+      }
+      invitation.querySelector('button').addEventListener('click', dismiss);
+      invitation.querySelector('a').addEventListener('click', () => {
+        signup.open = true;
+        dismiss();
+        signup.querySelector('summary').focus({preventScroll:true});
+      });
+      try { if (sessionStorage.getItem(key)) return; } catch (error) {}
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        if (signup.open) return;
+        invitation.hidden = false;
+        remember();
+      }, {threshold: 0.45});
+      observer.observe(finale);
+    })();
+  </script>
+
   <div data-promii-footer style="position:relative;z-index:5"></div>
   <script src="/assets/promii-ecosystem.js?v=chrome3" defer></script>
   <script src="/assets/promii-validate.js?v=1" defer></script>

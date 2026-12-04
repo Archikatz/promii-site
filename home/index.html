@@ -46,11 +46,11 @@
     <section class="os-hero-grid" data-hf-act="droplet" data-hf-accent="#0F9D84">
       <div class="os-card" data-hf-tilt>
         <div class="os-eyebrow">ZULETA OS · ARCHITECTURAL & AI COMMAND DECK</div>
-        <h1 class="os-h1" data-i18n-es="Studio Brian Zuleta — Ingeniería espacial, sistemas agénticos y media." data-i18n-en="Studio Brian Zuleta — Spatial engineering, agentic systems, and media.">Studio Brian Zuleta — Ingeniería espacial, sistemas agénticos y media.</h1>
-        <p class="os-lead" data-i18n-es="Consola rápida a las 5 verticales, estimadores USD ↔ COP, remodelación Denver/Bogotá, campus de IA y bóveda interactiva." data-i18n-en="Quick console to the 5 verticals, USD ↔ COP estimators, Denver/Bogotá remodeling, AI campus, and interactive vault.">Consola rápida a las 5 verticales, estimadores USD ↔ COP, remodelación Denver/Bogotá, campus de IA y bóveda interactiva.</p>
+        <h1 class="os-h1" data-i18n-es="Mapa interactivo de Promii" data-i18n-en="Interactive map of Promii">Mapa interactivo de Promii</h1>
+        <p class="os-lead" data-i18n-es="Encuentra el servicio, libro, curso o juego que buscas. Filtra las tarjetas para elegir tu destino o abre el Cotizador si ya tienes un proyecto en mente." data-i18n-en="Find a service, book, course, or game. Filter the cards to choose where to go, or open the estimator if you have a project in mind.">Encuentra el servicio, libro, curso o juego que buscas. Filtra las tarjetas para elegir tu destino o abre el Cotizador si ya tienes un proyecto en mente.</p>
         <div class="cmd-bar">
           <span>⌕</span>
-          <input type="search" id="deckSearch" placeholder="Filtrar: Denver, Bogotá, BIM, Growth, Libro, Arcade..." oninput="filterDeckCards()">
+          <input type="search" id="deckSearch" aria-label="Filtrar el mapa / Filter the map" placeholder="Filtrar: Denver, Bogotá, BIM, Growth, Libro, Arcade..." oninput="filterDeckCards()">
           <kbd>/</kbd>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -67,7 +67,7 @@
             <span style="font-family:monospace;font-size:11px;color:var(--os-muted);" id="hfCadCoords">60 FPS · READY</span>
           </div>
           <p style="font-size:12.5px;color:var(--os-muted);margin:8px 0 0;">
-            Transforma en vivo la geometría de Cristal Líquido o abre <strong>⚙ STAGE (Shift+A)</strong>.
+            <span data-i18n-es="Prueba cómo cambia la escena de Cristal Líquido. STAGE abre los ajustes de esta vista en tu dispositivo." data-i18n-en="Try different Liquid Glass scenes. STAGE opens the view settings on this device.">Prueba cómo cambia la escena de Cristal Líquido. STAGE abre los ajustes de esta vista en tu dispositivo.</span>
           </p>
         </div>
         <div class="stage-mode-grid">
@@ -79,7 +79,7 @@
       </div>
     </section>
 
-    <section class="spatial-bento" id="bentoDeck">
+    <section class="spatial-bento" id="bentoDeck" aria-label="Mapa de Promii / Promii map">
       <a class="os-card deck-card span-6" data-hf-tilt data-keywords="remodeling denver bogota baac" onmouseenter="previewCore('bim-slabs','#0F9D84')" href="/remodeling/">
         <div>
           <div class="deck-top"><span class="deck-badge">PROMII REMODELING</span></div>
