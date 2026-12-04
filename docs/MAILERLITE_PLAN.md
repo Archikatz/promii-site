@@ -182,3 +182,7 @@ Probar con tu propio email antes de activar.
 - Visión amplia: `docs/MAILERLITE.md`
 
 **Última decisión de producto:** Grok no configura la cuenta; el plan y el código viven en el repo para que el go-live sea un pegado de IDs + DNS.
+
+## Avance del 3 de diciembre
+
+El diseño inicial de Contacto se guardó y se verificó desde el conector. Incluye nombre obligatorio, correo, casilla de consentimiento, enlace a privacidad y protección reCAPTCHA. Su slug público para el snippet oficial es `pstnZk`. MailerLite mantiene el formulario inactivo y exige autenticar y verificar el dominio del remitente para habilitarlo. Quedan pendientes el idioma EN, los campos de atribución y mensaje, y la prueba de alta real desde producción.
