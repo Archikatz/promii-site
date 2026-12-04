@@ -154,7 +154,7 @@ a{color:inherit;text-decoration:none}
       var title=L(p.title,p.title_en), sum=L(p.summary,p.summary_en);
       var pl=wiki.pillars[p.pillar]||{};
       var tags=(p.tags||[]).map(function(t){return '<span class="tag" data-term="'+t+'">'+t+'</span>';}).join('');
-      return '<a class="card" href="?p='+encodeURIComponent(p.slug)+'" data-slug="'+p.slug+'">'+'
+      return '<a class="card" href="?p='+encodeURIComponent(p.slug)+'" data-slug="'+p.slug+'">'+
         '<div class="pillar">'+L(pl.es,pl.en)+'</div><h2>'+title+'</h2><p>'+sum+'</p>'+
         '<div class="meta"><span>'+p.date+'</span><span>'+p.minutes+' min</span>'+tags+'</div></a>';
     }).join('');
