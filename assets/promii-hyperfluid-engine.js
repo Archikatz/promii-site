@@ -1,14 +1,18 @@
 /* PROMII HYPERFLUID ENGINE v4.5-lupa — water magnifier refraction */
 (() => {
-  const STORAGE_ADMIN_KEY = 'promii_hf_stage_override_v4';
   const DEFAULT_CFG = Object.assign({
     defaultAtmosphere: 'ARCHITECTURAL_LIGHT', ior: 1.38, liquidDistortion: 0.22,
     chromaticDispersion: 0.48, magnify: 0.9, scrollVelocitySkew: 0, lenisLerp: 1,
     magneticStrength: 0.22, audioEnabledDefault: false, audioVolume: 0.14
   }, window.PROMII_STAGE_CONFIG || {});
-  let savedOverride = null;
-  try { savedOverride = JSON.parse(localStorage.getItem(STORAGE_ADMIN_KEY) || 'null'); } catch (_) {}
-  const cfg = Object.assign({}, DEFAULT_CFG, savedOverride || {});
+  const cfg = Object.assign({}, DEFAULT_CFG);
+  const previewKeys = ['ior', 'liquidDistortion', 'chromaticDispersion', 'magnify'];
+  function setStagePreview(values) {
+    previewKeys.forEach(key => {
+      const value = values && values[key];
+      cfg[key] = Number.isFinite(value) ? value : DEFAULT_CFG[key];
+    });
+  }
   const D_DORIAN = [293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25, 587.33, 659.25, 783.99];
   let audioCtx = null, audioEnabled = Boolean(cfg.audioEnabledDefault);
   const GlassAudio = {
@@ -173,5 +177,5 @@
     window.addEventListener('resize', () => { if (!camera || !renderer) return; camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); const isMobile = window.innerWidth < 768; renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 2)); renderer.setSize(window.innerWidth, window.innerHeight); });
     if (!opts.act) setStageAct('droplet', '#0F9D84'); requestAnimationFrame(animate);
   }
-  window.PromiiHyperfluid = { init: initHyperfluidStage, setAct: setStageAct, audio: GlassAudio, getConfig: () => Object.assign({}, cfg) };
+  window.PromiiHyperfluid = { init: initHyperfluidStage, setAct: setStageAct, audio: GlassAudio, getConfig: () => Object.assign({}, cfg), setStagePreview };
 })();

@@ -1,5 +1,4 @@
 /* PROMII HYPERFLUID CONFIG v4.5 — water-lens lupa */
-try { localStorage.removeItem('promii_hf_stage_override_v4'); } catch (e) {}
 window.PROMII_STAGE_CONFIG = {
   defaultAtmosphere: 'AUTO_ADAPTIVE',
   accentPrimary: '#0F9D84',

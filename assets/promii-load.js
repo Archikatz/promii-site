@@ -2,6 +2,7 @@
 (function () {
   var script = document.currentScript;
   var mode = (script && script.getAttribute('data-mode')) || 'ambient';
+  var stageControls = Boolean(script && script.hasAttribute('data-stage-controls'));
   var followPageTheme = Boolean(script && script.hasAttribute('data-follow-page-theme'));
   var act = (script && script.getAttribute('data-act')) || '';
   var accent = (script && script.getAttribute('data-accent')) || '#0F9D84';
@@ -11,6 +12,7 @@
   var delayMs = parseInt((script && script.getAttribute('data-delay')) || '0', 10) || 0;
   var ENGINE_CDN = 'https://cdn.jsdelivr.net/gh/Archikatz/promii-site@803d4a9f9bf8159bbc36c7aad8a5fd40b4e6cbc1/assets/promii-hyperfluid-engine.js';
   var ENGINE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass9';
+  var ENGINE_STAGE_LOCAL = '/assets/promii-hyperfluid-engine.js?v=stage1';
   var ENGINE_THEME_LOCAL = '/assets/promii-hyperfluid-engine.js?v=glass9-theme1';
   var THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
   var GSAP = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';
@@ -65,7 +67,8 @@
     });
   }
   function loadEngine() {
-    return loadScript(followPageTheme ? ENGINE_THEME_LOCAL : ENGINE_LOCAL).catch(function () { return loadScript(ENGINE_CDN); });
+    var url = stageControls ? ENGINE_STAGE_LOCAL : followPageTheme ? ENGINE_THEME_LOCAL : ENGINE_LOCAL;
+    return loadScript(url).catch(function () { return loadScript(ENGINE_CDN); });
   }
   function chain(urls) {
     return urls.reduce(function (p, url) { return p.then(function () { return loadScript(url); }); }, Promise.resolve());
@@ -75,7 +78,11 @@
     var opts = { canvasId: canvasId, ambient: mode !== 'full', act: act || undefined, accent: accent || undefined };
     if (followPageTheme) opts.followPageTheme = true;
     if (opacity !== '') opts.canvasOpacity = opacity;
-    try { window.PromiiHyperfluid.init(opts); revealCanvas(); }
+    try {
+      window.PromiiHyperfluid.init(opts);
+      revealCanvas();
+      if (stageControls) window.dispatchEvent(new Event('promii:hyperfluid-ready'));
+    }
     catch (e) { console.warn('[promii-load]', e); hideCanvas(); }
   }
   function run() {

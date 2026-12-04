@@ -7,10 +7,10 @@
 |---|---|
 | Repo | `Archikatz/promii-site` · promii.co |
 | Última sync | 2026-12-03 |
-| Engine | `assets/promii-hyperfluid-engine.js` **v4.2** (`?v=glass6`) |
+| Engine | `assets/promii-hyperfluid-engine.js` **v4.5** (Home y Command Deck: `?v=stage1`) |
 | Config | `assets/promii-hyperfluid-config.js` |
 | Loader | `assets/promii-load.js` |
-| Admin | Shift+A · `?admin=1` · localStorage key `promii_hf_stage_override_v4` |
+| Admin | Shift+A · `?admin=1` · preview local `promii_hf_stage_preview_v1` |
 | Scroll | **Nativo** (Lenis OFF). Inercia de la gota se estima desde `scrollY` |
 
 ---
@@ -77,9 +77,10 @@ window.PROMII_STAGE_CONFIG = {
   accentPress: '#C88A1E',
   accentMoments: '#E0533C',
   accentLab: '#0891B2',
-  ior: 1.45,
-  liquidDistortion: 0.38,
-  chromaticDispersion: 0.42,
+  ior: 1.38,
+  liquidDistortion: 0.22,
+  chromaticDispersion: 0.48,
+  magnify: 0.9,
   scrollVelocitySkew: 0,
   lenisLerp: 1,
   magneticStrength: 0.22,
@@ -98,11 +99,10 @@ window.PROMII_STAGE_CONFIG = {
 
 | Control Admin | Clave config | Uniform / efecto en engine |
 |---|---|---|
-| Atmosphere | `defaultAtmosphere` | `uDarkMix` target + clases `hf-obsidian` / `hf-light` |
 | IOR | `ior` | `uIor` — más alto = más reflejo |
 | Liquid Distortion | `liquidDistortion` | `uDistortion` — olas en superficie |
 | Chromatic Dispersion | `chromaticDispersion` | `uDispersion` — franjas RGB |
-| Lenis Lerp | `lenisLerp` | Solo si `window.Lenis` existe (hoy no se carga) |
+| Magnificación | `magnify` | `uMagnify` — intensidad del efecto lupa |
 
 ### Flujo de verdad
 
@@ -114,10 +114,12 @@ window.PROMII_STAGE_CONFIG = {
               localStorage override (preview only)
 ```
 
-1. Diseñar / probar en Admin (Shift+A).
-2. **Exportar JSON** → pegar en `promii-hyperfluid-config.js`.
+1. Abrir Stage desde Home o Command Deck con el botón **STAGE**, **Shift+A** o `?admin=1`.
+2. Ajustar el preview local y **descargar JSON**. Para publicar los valores aprobados, actualizar el objeto en `promii-hyperfluid-config.js`.
 3. Actualizar la tabla de §2 en **este doc**.
 4. Commit: `docs/…` + `config.js` (+ engine si cambió shader).
+
+Stage sigue disponible con movimiento reducido o WebGL desactivado para editar y exportar sin vista previa. **Restablecer** borra el ajuste local. En Home, el tema visual sigue al selector del sitio y no se modifica desde Stage. El editor local no publica datos ni usa el panel privado `/admin/`.
 
 ### Loader
 
