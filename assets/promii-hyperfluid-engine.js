@@ -23,6 +23,13 @@
   const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
   let scrollProgress = 0, scrollVelocity = 0, activeAct = 'droplet';
   let darkAtmosphereTarget = 0, darkAtmosphereCurrent = 0;
+  let followsPageTheme = false;
+  function syncPageTheme() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    darkAtmosphereTarget = theme === 'dark' || theme === 'light'
+      ? Number(theme === 'dark')
+      : resolveInitialDarkTarget();
+  }
   function resolveInitialDarkTarget() {
     if (cfg.defaultAtmosphere === 'OBSIDIAN_LUXURY') return 1;
     if (cfg.defaultAtmosphere === 'AUTO_ADAPTIVE') return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 1 : 0;
@@ -64,7 +71,10 @@
     groupGlobe = new THREE.Group(); groupGlobe.visible = false;
     groupGlobe.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.35, isMobile ? 2 : 3), new THREE.MeshPhysicalMaterial({ color: 0x0f9d84, roughness: 0.2, metalness: 0.05, transparent: true, opacity: 0.35 })), new THREE.Mesh(new THREE.IcosahedronGeometry(1.36, isMobile ? 1 : 2), new THREE.MeshBasicMaterial({ color: 0x22e0c8, wireframe: true, transparent: true, opacity: 0.35 })));
     scene.add(groupGlobe);
-    darkAtmosphereTarget = resolveInitialDarkTarget(); darkAtmosphereCurrent = darkAtmosphereTarget; applyDocumentThemeClass(darkAtmosphereTarget > 0.5);
+    if (followsPageTheme) syncPageTheme();
+    else darkAtmosphereTarget = resolveInitialDarkTarget();
+    darkAtmosphereCurrent = darkAtmosphereTarget;
+    if (!followsPageTheme) applyDocumentThemeClass(darkAtmosphereTarget > 0.5);
   }
   function setStageAct(actName, accentHex) {
     activeAct = actName || 'droplet';
@@ -78,7 +88,7 @@
     let act = 'droplet', accent = '#0F9D84';
     if (p >= 0.92) act = 'finale'; else if (p >= 0.78) act = 'globe'; else if (p >= 0.58) { act = 'obsidian-vault'; accent = '#E8B23A'; } else if (p >= 0.38) { act = 'trinity-nodes'; accent = '#2563EB'; } else if (p >= 0.18) act = 'bim-slabs';
     if (act !== activeAct) setStageAct(act, accent);
-    if (cfg.defaultAtmosphere === 'ARCHITECTURAL_LIGHT') darkAtmosphereTarget = (p >= 0.58 && p < 0.78) ? 1 : 0;
+    if (!followsPageTheme && cfg.defaultAtmosphere === 'ARCHITECTURAL_LIGHT') darkAtmosphereTarget = (p >= 0.58 && p < 0.78) ? 1 : 0;
   }
   function animate(t) {
     if (!renderer || !scene || !camera) return;
@@ -91,7 +101,8 @@
       if (liquidUniforms.uMagnify) liquidUniforms.uMagnify.value = cfg.magnify != null ? cfg.magnify : 0.85;
       if (liquidUniforms.uResolution) liquidUniforms.uResolution.value.set(window.innerWidth, window.innerHeight);
       darkAtmosphereCurrent += (darkAtmosphereTarget - darkAtmosphereCurrent) * 0.04;
-      liquidUniforms.uDarkMix.value = darkAtmosphereCurrent; applyDocumentThemeClass(darkAtmosphereCurrent > 0.5);
+      liquidUniforms.uDarkMix.value = darkAtmosphereCurrent;
+      if (!followsPageTheme) applyDocumentThemeClass(darkAtmosphereCurrent > 0.5);
     }
     pointer.x += (pointer.targetX - pointer.x) * 0.08; pointer.y += (pointer.targetY - pointer.y) * 0.08;
     if (groupDroplet && groupDroplet.visible) {
@@ -149,7 +160,13 @@
     if (!canvas || !window.THREE) { console.warn('[PromiiHyperfluid] canvas or THREE missing'); return; }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { cfg.liquidDistortion = Math.min(cfg.liquidDistortion, 0.08); cfg.scrollVelocitySkew = 0; }
     if (ambient) { cfg.liquidDistortion = Math.min(cfg.liquidDistortion, 0.18); canvas.style.opacity = opts.canvasOpacity != null ? String(opts.canvasOpacity) : '0.42'; }
+    followsPageTheme = !!opts.followPageTheme;
     buildScene(canvas); if (!ambient) setupScroll(); setupMagnetic(); setupTilt();
+    if (followsPageTheme) {
+      new MutationObserver(syncPageTheme).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['data-theme']
+      });
+    }
     if (opts.act) setStageAct(opts.act, opts.accent || '#0F9D84');
     document.querySelectorAll('[data-hf-audio-toggle]').forEach(btn => { btn.addEventListener('click', () => GlassAudio.toggle(btn)); });
     window.addEventListener('pointermove', (e) => { pointer.targetX = (e.clientX / window.innerWidth) * 2 - 1; pointer.targetY = -((e.clientY / window.innerHeight) * 2 - 1); }, { passive: true });
