@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glass Collapse V2 · Promii Arcade</title>
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/games/">Promii Arcade</a>
+      <div class="controls">
+        <button id="language" type="button">EN</button>
+        <button id="audio" type="button"></button>
+        <a href="/games/games/03_glass_collapse.html">V1</a>
+      </div>
+    </header>
+    <h1>Glass Collapse <small>V2</small></h1>
+    <section class="board">
+      <div class="hud">
+        <span id="level"></span><span id="shots"></span>
+        <span id="score"></span><span id="record"></span>
+      </div>
+      <canvas id="field" width="640" height="400" tabindex="0" aria-describedby="help status"></canvas>
+      <div id="overlay">
+        <h2 id="headline"></h2>
+        <p id="subtitle"></p>
+        <label id="mode"><span id="difficultyLabel"></span>
+          <select id="difficulty"></select>
+        </label>
+        <button id="action" type="button"></button>
+      </div>
+    </section>
+    <div class="toolbar">
+      <div class="controls">
+        <button id="up" type="button">↑</button>
+        <button id="down" type="button">↓</button>
+        <button id="fire" type="button"></button>
+      </div>
+      <div class="controls">
+        <button id="pause" type="button"></button>
+        <button id="reset" type="button"></button>
+      </div>
+    </div>
+    <p id="status" role="status"></p>
+    <p id="help"></p>
+  </main>
+</body>
+</html>

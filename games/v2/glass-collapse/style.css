@@ -1,0 +1,45 @@
+:root {
+  color-scheme: dark;
+  font: 15px/1.4 system-ui, sans-serif;
+  background: #080f18;
+  color: #f4faff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at top, #123945, transparent 72%); }
+main {
+  max-width: 780px;
+  margin-inline: auto;
+  padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+header, .hud, .toolbar, .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+header, .hud, .toolbar { justify-content: space-between; }
+a { color: #a5fff2; }
+h1 { margin: 4px 0 8px; font-size: clamp(22px, 5vw, 40px); letter-spacing: -.045em; }
+h1 small { color: #a5fff2; font-size: .45em; letter-spacing: .12em; }
+button, select, header .controls a {
+  min-height: 44px; min-width: 44px; padding: 4px 9px; border: 1px solid #557a87;
+  border-radius: 8px; color: inherit; background: #101f2d; font: inherit; cursor: pointer;
+}
+header .controls a { display: inline-grid; place-items: center; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #22e0c8; outline-offset: -3px; }
+.board { position: relative; border: 1px solid #51818d; border-radius: 11px; overflow: hidden; }
+.hud { padding: 7px 8px; background: #0d1d29; font-size: clamp(11px, 2.8vw, 14px); }
+canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+#overlay {
+  position: absolute; inset: 34px 0 0; display: grid; align-content: center;
+  justify-items: center; gap: 5px; text-align: center; background: #061019e8;
+  padding: 6px; overflow: auto;
+}
+#overlay[hidden], #mode[hidden] { display: none; }
+#overlay h2, #overlay p { margin: 0; }
+#overlay h2 { font-size: clamp(18px, 4vw, 30px); }
+#overlay p, #mode { font-size: clamp(12px, 2.8vw, 15px); }
+#action, #fire { background: #12665e; border-color: #63e5d5; font-weight: 650; }
+.toolbar { margin-top: 6px; }
+#help, #status { margin: 5px 0 0; color: #c8dfe9; font-size: 13px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  main { max-width: 540px; }
+  canvas { max-height: 46vh; object-fit: contain; background: #07121c; }
+}
