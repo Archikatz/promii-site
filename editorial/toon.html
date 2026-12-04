@@ -43,7 +43,7 @@
   function L(o){ if(!o) return ''; if(typeof o==='string') return o; return EN()?(o.en||o.es||''):(o.es||o.en||''); }
   function esc(t){ return String(t==null?'':t).replace(/&/g,'&').replace(/</g,'<'); }
   function draw(data){
-    var EPS=(data&&data.episodes)||window.EPISODES||[];
+    var EPS=Array.isArray(data) ? data : (data&&data.episodes)||window.AK_EPISODES||window.AK_EPISODES_FALLBACK||window.EPISODES||[];
     var slug=new URLSearchParams(location.search).get('ep')||'ep00-la-guardiana-del-umbral';
     if(!EPS||!EPS.length){ app.innerHTML='<p class="muted" style="padding:16px">'+(EN()?'No episodes yet.':'No hay episodios.')+'</p>'; return; }
     var e=EPS.find(function(x){return x.slug===slug})||EPS[0];

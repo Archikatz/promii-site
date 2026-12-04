@@ -98,8 +98,14 @@ function setHub(id, btn){
     PromiiHyperfluid.setAct('bim-slabs', id==='denver' ? '#0F9D84' : '#22E0C8');
   }
 }
-if(window.PromiiOS) PromiiOS.initShell({});
-else if(window.PROMII_DRAW_CHROME) PROMII_DRAW_CHROME();
+var requestedHub=new URLSearchParams(location.search).get('hub');
+if(requestedHub==='bogota'||requestedHub==='denver'){
+  setHub(requestedHub,document.querySelector('[data-hub="'+requestedHub+'"]'));
+}
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.PromiiOS) PromiiOS.initShell({});
+  else if(window.PROMII_DRAW_CHROME) PROMII_DRAW_CHROME();
+},{once:true});
 </script>
 <canvas id="promii-webgl-canvas" aria-hidden="true" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0.24"></canvas>
 <script src="/assets/promii-load.js?v=1" defer data-mode="ambient" data-act="bim-slabs" data-accent="#0F9D84" data-opacity="0.2"></script>
