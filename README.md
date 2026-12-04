@@ -4,6 +4,8 @@ Sitio de **Brian Zuleta · Promii / Studio Brian Zuleta**: portafolio de arquite
 
 > **¿Eres una IA o una persona retomando el proyecto?** Lee primero [`docs/PROYECTO.md`](docs/PROYECTO.md) (historia, decisiones y lo que sigue) y después [`docs/SISTEMA-DE-DISENO.md`](docs/SISTEMA-DE-DISENO.md) y [`docs/OPERACION.md`](docs/OPERACION.md).
 
+La [guía narrativa de Promii y ArchiKatz](docs/NARRATIVA_PROMII_ARCHIKATZ.md) reúne las frases publicadas, sus fuentes y sus puntos de aplicación.
+
 ## Estructura
 
 ```
