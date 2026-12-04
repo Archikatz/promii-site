@@ -1,0 +1,179 @@
+# Campañas de Promii por interés
+
+La campaña General presenta el mapa completo de Promii. Las temáticas muestran un beneficio, una entrega concreta y un destino para explorarla. La voz sigue la [guía narrativa de ArchiKatz](NARRATIVA_PROMII_ARCHIKATZ.md). Estado al 4 de diciembre de 2026. Borradores ES creados en MailerLite, con textos EN listos en esta guía.
+
+## Audiencias y consentimiento
+
+- General corresponde a la suscripción voluntaria de novedades de Home y al grupo promii-general. Una consulta de proyecto o cotización mantiene su propio propósito.
+- Reutilizar promii-arcade, promii-editorial y promii-academy. Preparar preferencias independientes para Arquitectura/BIM, IA, Growth y operaciones, Remodelación y Lab. Registrar varias elecciones si la persona así lo indica.
+- Seleccionar audiencia por pertenencia consentida y por idioma. Los campos source_page e interests ayudan a entender el origen del alta. Mantener el grupo legado hasta verificar su alcance.
+- Los borradores se crearon sin asignar grupos ni programar envíos. Antes de enviar, comprobar destino, consentimiento, idioma, asunto, baja nativa, visualización móvil y que la misma persona no reciba un duplicado de la campaña general.
+- Usar estas líneas también para bienvenida y secuencias. Confirmaciones y acuses siguen sus propios disparadores comprobables.
+
+## Borradores y destinos
+
+### General
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925229891945495/overview)
+
+**ES** · Lo que puedes construir con Promii
+
+Si estás diseñando, construyendo o aprendiendo, este es el mapa para encontrar tu próximo paso. Promii reúne arquitectura y BIM, remodelación, IA aplicada, operaciones, Growth, edición, formación y juegos.
+
+- [Arquitectura, BIM e IA](https://promii.co/servicios/)
+- [Remodelación y presupuesto](https://promii.co/remodeling/)
+- [Growth y operaciones](https://promii.co/servicios/growth.html)
+- [Cotizar un proyecto](https://promii.co/cotizador/)
+- [Leer ArchiKatz](https://promii.co/editorial/)
+- [Explorar Academy](https://promii.co/academy/)
+- [Jugar en Arcade](https://promii.co/games/)
+- [Ver experimentos del Lab](https://promii.co/lab/)
+
+**EN** · What you can build with Promii
+
+If you’re designing, building, or learning, start here. Promii brings together architecture and BIM, remodeling, applied AI, operations, growth, publishing, training, and games.
+
+- [Architecture, BIM, and AI](https://promii.co/servicios/)
+- [Remodeling and estimates](https://promii.co/remodeling/)
+- [Growth and operations](https://promii.co/servicios/growth.html)
+- [Get a project estimate](https://promii.co/cotizador/)
+- [Read ArchiKatz](https://promii.co/editorial/)
+- [Explore Academy](https://promii.co/academy/)
+- [Play in Arcade](https://promii.co/games/)
+- [See the Lab experiments](https://promii.co/lab/)
+
+### Arcade
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925241236489923/overview)
+
+**ES** · El primer impacto dibuja el plano
+
+Entra a Promii Arcade y elige un protocolo por dificultad. En Glass Collapse, prepara el tiro y observa dónde cede la estructura. Si prefieres otro reto, explora los veinte juegos del catálogo.
+
+- [Abrir Arcade](https://promii.co/games/)
+
+**EN** · The first impact draws the plan
+
+Pick a difficulty in Promii Arcade. In Glass Collapse, line up your shot and see where the structure gives way. Explore all twenty games for a different challenge.
+
+- [Open Arcade](https://promii.co/games/)
+
+### Editorial
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925243207812098/overview)
+
+**ES** · La ciudad que recuerda
+
+Fractalia y Psicodelia te invitan a cruzar dos umbrales. En uno, la ciudad respira entre planos y estructuras. En el otro, el neón y la memoria cambian lo que ves. Puedes leer los libros directamente en Promii.
+
+- [Entrar a Editorial](https://promii.co/editorial/)
+
+**EN** · The city that remembers
+
+Fractalia and Psicodelia invite you across two thresholds. In one, the city breathes between plans and structures. In the other, neon and memory change what you see. Read both books on Promii.
+
+- [Visit Editorial](https://promii.co/editorial/)
+
+### Arquitectura y BIM
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925245956130494/overview)
+
+**ES** · El plano de tu próximo proyecto
+
+Si necesitas coordinar modelos, preparar documentación o ponerle alcance a una remodelación, reúne tus entregables y restricciones en un primer estimado. El cotizador muestra opciones en USD y COP.
+
+- [Explorar servicios](https://promii.co/servicios/)
+- [Armar un estimado](https://promii.co/cotizador/?preset=bim)
+
+**EN** · The plan for your next project
+
+If you need to coordinate models, prepare documentation, or scope a remodel, use an initial estimate to bring your deliverables and constraints together. The estimator supports USD and COP.
+
+- [Explore services](https://promii.co/servicios/)
+- [Build an estimate](https://promii.co/cotizador/?preset=bim)
+
+### IA aplicada
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925247974639403/overview)
+
+**ES** · De una tarea repetida a un flujo verificable
+
+Empieza por una tarea con entradas y resultados claros. Promii reúne servicios y formación para aplicar IA a arquitectura, BIM y operaciones, con revisión humana en los puntos donde importa.
+
+- [Ver servicios](https://promii.co/servicios/)
+- [Explorar Academy](https://promii.co/academy/)
+
+**EN** · From a repetitive task to a workflow you can verify
+
+Start with a task that has clear inputs and outcomes. Promii offers services and training to apply AI to architecture, BIM, and operations, with human review where it matters.
+
+- [See services](https://promii.co/servicios/)
+- [Explore Academy](https://promii.co/academy/)
+
+### Academy
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925250212300003/overview)
+
+**ES** · Aprende construyendo
+
+Elige qué quieres practicar: IA, BIM, WebGL, dirección de proyectos o Growth. En Academy puedes recorrer el catálogo y abrir el módulo TEC‑01 sobre el motor visual de Promii.
+
+- [Abrir Academy](https://promii.co/academy/)
+
+**EN** · Learn by building
+
+Choose what you want to practice: AI, BIM, WebGL, project management, or growth. Browse Academy and open TEC‑01 to explore the visual engine behind Promii.
+
+- [Open Academy](https://promii.co/academy/)
+
+### Growth y operaciones
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925253397874601/overview)
+
+**ES** · Ordena el camino de una consulta a un proyecto
+
+Revisa cómo llegan las consultas, dónde se pierde el seguimiento y qué puede automatizarse. Promii ofrece auditoría y servicios de Growth para conectar captación, CRM y seguimiento.
+
+- [Explorar Growth](https://promii.co/servicios/growth.html)
+- [Estimar alcance](https://promii.co/cotizador/?preset=growth)
+
+**EN** · Make it easier to turn an inquiry into a project
+
+Review where inquiries come from, where follow-up gets lost, and what can be automated. Promii offers audits and growth services that connect lead capture, CRM, and follow-up.
+
+- [Explore Growth](https://promii.co/servicios/growth.html)
+- [Estimate the scope](https://promii.co/cotizador/?preset=growth)
+
+### Remodelación
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925255155287532/overview)
+
+**ES** · De la idea al alcance de obra
+
+Una remodelación empieza con lo que quieres cambiar y lo que necesitas conservar. Revisa las opciones de Promii y arma un estimado inicial para conversar sobre alcance y presupuesto.
+
+- [Ver remodelación](https://promii.co/remodeling/)
+- [Abrir cotizador](https://promii.co/cotizador/)
+
+**EN** · From an idea to a scope of work
+
+A remodel starts with what you want to change and what you want to keep. Explore Promii’s options and build an initial estimate to discuss scope and budget.
+
+- [Explore remodeling](https://promii.co/remodeling/)
+- [Open estimator](https://promii.co/cotizador/)
+
+### Motion Lab
+
+[Borrador ES en MailerLite](https://dashboard.mailerlite.com/campaigns/205925256925283490/overview)
+
+**ES** · El cristal en movimiento
+
+Entra al Lab para explorar cómo cambian la luz, el movimiento y la refracción en una interfaz. Las demos muestran experimentos que informan el diseño de Promii.
+
+- [Explorar Motion Lab](https://promii.co/lab/)
+
+**EN** · Glass in motion
+
+Visit the Lab to explore how light, motion, and refraction change an interface. These demos show experiments that inform Promii’s design.
+
+- [Explore Motion Lab](https://promii.co/lab/)
