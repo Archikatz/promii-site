@@ -38,8 +38,10 @@
   ml('account','2812008');
 </script>
   <link rel="stylesheet" href="/assets/promii-stage.css?v=1">
+  <link rel="stylesheet" href="/assets/monochrome-bento.css">
 </head>
-<body class="hf-light">
+<body class="hf-light monochrome-home">
+  <a class="bento-skip" href="#contenido" data-i18n-es="Saltar al contenido" data-i18n-en="Skip to content">Saltar al contenido</a>
   <canvas id="promii-webgl-canvas" aria-hidden="true"></canvas>
   <div class="hf-cad-frame" aria-hidden="true"></div>
   <div class="hf-telemetry-bar">
@@ -50,7 +52,7 @@
   <header class="hf-header">
     <a class="hf-logo" href="/">
       <span class="hf-pulse"></span>
-      <span>PROMII · STUDIO BRIAN ZULETA</span>
+      <span>PROMII</span>
     </a>
     <nav class="hf-nav" aria-label="Main Ecosystem">
       <a href="/home/">Command Deck</a>
@@ -59,53 +61,79 @@
       <a href="/cotizador/" data-i18n-es="Cotizador" data-i18n-en="Estimator">Cotizador</a>
       <a href="/academy/">Academy</a>
       <a href="/games/">Arcade</a>
+      <a href="/#contacto" data-i18n-es="Contacto" data-i18n-en="Contact">Contacto</a>
     </nav>
     <div class="hf-controls">
-      <button type="button" class="hf-chip-btn hf-menu-btn" id="hfMenuBtn" aria-label="Menu">☰</button>
+      <button type="button" class="hf-chip-btn hf-menu-btn" id="hfMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="hfMobileNav">☰</button>
       <button type="button" class="hf-chip-btn" data-lang-btn="es" id="btnLangEs">ES</button>
       <button type="button" class="hf-chip-btn" data-lang-btn="en" id="btnLangEn">EN</button>
-      <button type="button" class="hf-chip-btn" id="btnTheme" title="Claro / oscuro">◐</button>
+      <button type="button" class="hf-chip-btn" id="btnTheme" aria-label="Light / Dark · Claro / Oscuro" title="Claro / oscuro">◐</button>
       <button type="button" class="hf-chip-btn" data-hf-audio-toggle>🔇 SOUND</button>
       <button type="button" class="hf-chip-btn" data-hf-admin-btn>⚙ STAGE</button>
     </div>
   </header>
   <nav class="hf-mobile-nav" id="hfMobileNav" aria-label="Mobile">
     <a href="/home/">Command Deck</a>
-    <a href="/servicios/">Servicios</a>
+    <a href="/servicios/" data-i18n-es="Servicios" data-i18n-en="Services">Servicios</a>
     <a href="/remodeling/">Remodeling</a>
-    <a href="/cotizador/">Cotizador</a>
+    <a href="/cotizador/" data-i18n-es="Cotizador" data-i18n-en="Estimator">Cotizador</a>
     <a href="/academy/">Academy</a>
     <a href="/games/">Arcade</a>
     <a href="/editorial/">Editorial</a>
-    <a href="/#contacto">Contacto</a>
+    <a href="/#contacto" data-i18n-es="Contacto" data-i18n-en="Contact">Contacto</a>
   </nav>
-  <main>
-    <section class="hf-act" data-hf-act="droplet" data-hf-accent="#0F9D84">
-      <div data-hf-reveal>
-        <div class="hf-eyebrow">A-01 · HYPERFLUID ARCHITECTURE, AI SYSTEMS & MEDIA</div>
-        <h1 class="hf-display">Donde la precisión arquitectónica se funde con sistemas agénticos vivos.</h1>
-        <p class="hf-eyebrow" data-i18n-es="Habitando lo no construido." data-i18n-en="Inhabiting the unbuilt.">Habitando lo no construido.</p>
-        <p class="hf-sub">Promii / Studio Brian Zuleta diseña y opera infraestructura espacial (BIM multi-código para Americas & LATAM), motores de crecimiento digital, edición de libros y experiencias interactivas a 60 FPS.</p>
-        <div class="hf-cta-row">
-          <a class="hf-btn-mag" data-hf-magnetic="0.36" href="/cotizador/">✦ Cotizar Proyecto en Vivo (USD ↔ COP) →</a>
-          <a class="hf-btn-outline" data-hf-magnetic="0.28" href="/home/" data-i18n-es="Explorar el mapa de Promii" data-i18n-en="Explore the Promii map">Explorar el mapa de Promii</a>
-          <a class="hf-btn-outline" data-hf-magnetic="0.28" href="/servicios/">Explorar las 5 Verticales</a>
+  <main id="contenido" tabindex="-1">
+    <section class="bento" data-hf-act="droplet" data-hf-accent="#B5B5B5" aria-labelledby="bento-title">
+      <div class="bento-grid">
+        <div class="bento-intro">
+          <p class="bento-kicker">STUDIO BRIAN ZULETA</p>
+          <h1 id="bento-title" data-i18n-es="Habitando lo no construido." data-i18n-en="Inhabiting the unbuilt.">Habitando lo no construido.</h1>
+          <p class="bento-lead" data-i18n-es="Arquitectura y BIM, sistemas de IA y experiencias digitales desde Bogotá." data-i18n-en="Architecture and BIM, AI systems and digital experiences from Bogotá.">Arquitectura y BIM, sistemas de IA y experiencias digitales desde Bogotá.</p>
+          <div class="hf-cta-row">
+            <a class="hf-btn-mag" href="/cotizador/" data-i18n-es="Cotizar proyecto" data-i18n-en="Get an estimate">Cotizar proyecto</a>
+            <a class="hf-btn-outline" href="/home/" data-i18n-es="Explorar PROMII" data-i18n-en="Explore PROMII">Explorar PROMII</a>
+          </div>
         </div>
+        <figure class="bento-scene">
+          <img src="/assets/matter-study.webp" alt="" width="1200" height="800" fetchpriority="high">
+          <figcaption><span data-i18n-es="Estados de la materia" data-i18n-en="States of matter">Estados de la materia</span>
+          <small data-i18n-es="Titanio · Hielo · Agua" data-i18n-en="Titanium · Ice · Water">Titanio · Hielo · Agua</small></figcaption>
+        </figure>
+        <a class="bento-card bento-architecture" href="/servicios/">
+          <div><h2 data-i18n-es="Arquitectura y BIM" data-i18n-en="Architecture &amp; BIM">Arquitectura y BIM</h2>
+          <p data-i18n-es="Revit, Scan-to-BIM y documentación para obra." data-i18n-en="Revit, Scan-to-BIM and construction documentation.">Revit, Scan-to-BIM y documentación para obra.</p></div>
+          <span class="bento-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="bento-card bento-editorial" href="/editorial/">
+          <div><h2 data-i18n-es="Editorial" data-i18n-en="Editorial">Editorial</h2>
+          <p data-i18n-es="Fractalia y Psicodelia." data-i18n-en="Fractalia and Psicodelia.">Fractalia y Psicodelia.</p></div>
+          <span class="bento-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="bento-card bento-arcade" href="/games/">
+          <div><h2 data-i18n-es="Arcade" data-i18n-en="Arcade">Arcade</h2>
+          <p data-i18n-es="Glass Collapse y más juegos de PROMII." data-i18n-en="Glass Collapse and more PROMII games.">Glass Collapse y más juegos de PROMII.</p></div>
+          <span class="bento-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="bento-card bento-academy" href="/academy/">
+          <div><h2 data-i18n-es="Academy" data-i18n-en="Academy">Academy</h2>
+          <p data-i18n-es="Módulos y prompts de IA aplicada." data-i18n-en="Applied AI modules and prompts.">Módulos y prompts de IA aplicada.</p></div>
+          <span class="bento-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
     <section class="hf-act" data-hf-act="bim-slabs" data-hf-accent="#0F9D84">
       <div class="hf-split">
         <div class="hf-col-left hf-glass-panel" data-hf-reveal>
-          <div class="hf-eyebrow">A-02 · SPATIAL ENGINEERING & REMODELING</div>
-          <h2 class="hf-h2">Del modelo Revit LOD 400 a la obra ejecutada en Americas y LATAM.</h2>
-          <p class="hf-sub" style="margin-bottom:16px">Documentación normativa multi-código para firmas en EE. UU., LATAM y Europa, y remodelación física llave en mano con estimado paramétrico instantáneo.</p>
+          <div class="hf-eyebrow" data-i18n-es="A-02 · SPATIAL ENGINEERING &amp; REMODELING" data-i18n-en="Spatial engineering &amp; remodeling">A-02 · SPATIAL ENGINEERING &amp; REMODELING</div>
+          <h2 class="hf-h2" data-i18n-es="Del modelo Revit LOD 400 a la obra ejecutada en Americas y LATAM." data-i18n-en="From Revit LOD 400 to construction across the Americas.">Del modelo Revit LOD 400 a la obra ejecutada en Americas y LATAM.</h2>
+          <p class="hf-sub" style="margin-bottom:16px" data-i18n-es="Documentación normativa multi-código para firmas en EE. UU., LATAM y Europa, y remodelación física llave en mano con estimado paramétrico instantáneo." data-i18n-en="Multi-code documentation for firms across the US, Latin America and Europe, plus turnkey remodeling with instant parametric estimates.">Documentación normativa multi-código para firmas en EE. UU., LATAM y Europa, y remodelación física llave en mano con estimado paramétrico instantáneo.</p>
           <div class="hf-stat-strip">
-            <div class="hf-stat-cell"><strong>15+</strong><span>Sets multi-código (DOB, FBC y más)</span></div>
+            <div class="hf-stat-cell"><strong>15+</strong><span data-i18n-es="Sets multi-código (DOB, FBC y más)" data-i18n-en="Multi-code sets (DOB, FBC and more)">Sets multi-código (DOB, FBC y más)</span></div>
             <div class="hf-stat-cell"><strong>Global</strong><span>Bogotá HQ · Americas · Europa</span></div>
-            <div class="hf-stat-cell"><strong>90 seg</strong><span>Promii Estimator SOW</span></div>
+            <div class="hf-stat-cell"><strong data-i18n-es="90 seg" data-i18n-en="90 sec">90 seg</strong><span>Promii Estimator SOW</span></div>
           </div>
           <div class="hf-cta-row">
-            <a class="hf-btn-mag" href="/remodeling/">🏠 Abrir Promii Remodeling →</a>
+            <a class="hf-btn-mag" href="/remodeling/" data-i18n-es="🏠 Abrir Promii Remodeling →" data-i18n-en="Open Promii Remodeling →">🏠 Abrir Promii Remodeling →</a>
             <a class="hf-btn-outline" href="/cotizador/?preset=bim">Pods BIM & Scan-to-BIM</a>
           </div>
         </div>
@@ -115,11 +143,11 @@
       <div class="hf-split">
         <div class="hf-col-right hf-glass-panel" data-hf-reveal>
           <div class="hf-eyebrow">A-03 · TRINITY · ARCHIKATZ · LUMEN</div>
-          <h2 class="hf-h2">Tres motores sincronizados para convertir tráfico en operación real.</h2>
-          <p class="hf-sub" style="margin-bottom:16px"><strong>Trinity</strong> automatiza flujos; <strong>ArchiKatz</strong> dirige narrativa; <strong>Lumen</strong> audita métricas.</p>
+          <h2 class="hf-h2" data-i18n-es="Tres motores sincronizados para convertir tráfico en operación real." data-i18n-en="Three systems for turning traffic into business operations.">Tres motores sincronizados para convertir tráfico en operación real.</h2>
+          <p class="hf-sub" style="margin-bottom:16px"><span data-i18n-es="Trinity automatiza flujos, ArchiKatz dirige narrativa y Lumen audita métricas." data-i18n-en="Trinity automates workflows, ArchiKatz leads storytelling, and Lumen audits metrics.">Trinity automatiza flujos, ArchiKatz dirige narrativa y Lumen audita métricas.</span></p>
           <div class="hf-cta-row">
-            <a class="hf-btn-mag" href="/servicios/growth.html">📈 Auditoría Growth →</a>
-            <a class="hf-btn-outline" href="/cotizador/?preset=growth">Packs CRM & IA</a>
+            <a class="hf-btn-mag" href="/servicios/growth.html" data-i18n-es="📈 Auditoría Growth →" data-i18n-en="Growth audit →">📈 Auditoría Growth →</a>
+            <a class="hf-btn-outline" href="/cotizador/?preset=growth" data-i18n-es="Packs CRM &amp; IA" data-i18n-en="CRM &amp; AI packages">Packs CRM &amp; IA</a>
           </div>
         </div>
       </div>
@@ -127,14 +155,14 @@
     <section class="hf-act" data-hf-act="obsidian-vault" data-hf-accent="#C88A1E">
       <div data-hf-reveal>
         <div class="hf-eyebrow">A-04 · MEDIA · CAMPUS · ARCADE</div>
-        <h2 class="hf-h2">Cuatro universos propios.</h2>
-        <p class="hf-sub">Libros, webinars, academy e arcade.</p>
+        <h2 class="hf-h2" data-i18n-es="Cuatro universos propios." data-i18n-en="Explore PROMII">Cuatro universos propios.</h2>
+        <p class="hf-sub" data-i18n-es="Libros, webinars, academy e arcade." data-i18n-en="Books, webinars, academy and arcade.">Libros, webinars, academy e arcade.</p>
       </div>
       <div class="hf-worlds-grid">
-        <a class="hf-world-card" href="/editorial/"><div><div class="hf-world-tag">01 · PRESS</div><h3>Editorial</h3><p>Fractalia, Psicodelia y co-autoría.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)">Entrar →</span></a>
-        <a class="hf-world-card" href="/eventos/"><div><div class="hf-world-tag">02 · LIVE</div><h3>Eventos</h3><p>Webinars e invitaciones.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)">Entrar →</span></a>
-        <a class="hf-world-card" href="/academy/"><div><div class="hf-world-tag">03 · ACADEMY</div><h3>Campus IA</h3><p>Módulos y prompts.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)">Entrar →</span></a>
-        <a class="hf-world-card" href="/games/"><div><div class="hf-world-tag">04 · ARCADE</div><h3>20 Protocolos</h3><p>Juegos liquid glass.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)">Jugar →</span></a>
+        <a class="hf-world-card" href="/editorial/"><div><div class="hf-world-tag">01 · PRESS</div><h3>Editorial</h3><p data-i18n-es="Fractalia, Psicodelia y co-autoría." data-i18n-en="Fractalia, Psicodelia and co-authorship.">Fractalia, Psicodelia y co-autoría.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)" data-i18n-es="Entrar →" data-i18n-en="Explore →">Entrar →</span></a>
+        <a class="hf-world-card" href="/eventos/"><div><div class="hf-world-tag">02 · LIVE</div><h3 data-i18n-es="Eventos" data-i18n-en="Events">Eventos</h3><p data-i18n-es="Webinars e invitaciones." data-i18n-en="Webinars and invitations.">Webinars e invitaciones.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)" data-i18n-es="Entrar →" data-i18n-en="Explore →">Entrar →</span></a>
+        <a class="hf-world-card" href="/academy/"><div><div class="hf-world-tag">03 · ACADEMY</div><h3 data-i18n-es="Campus IA" data-i18n-en="AI Campus">Campus IA</h3><p data-i18n-es="Módulos y prompts." data-i18n-en="Modules and prompts.">Módulos y prompts.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)" data-i18n-es="Entrar →" data-i18n-en="Explore →">Entrar →</span></a>
+        <a class="hf-world-card" href="/games/"><div><div class="hf-world-tag">04 · ARCADE</div><h3 data-i18n-es="20 Protocolos" data-i18n-en="Arcade">20 Protocolos</h3><p data-i18n-es="Juegos liquid glass." data-i18n-en="Liquid glass games.">Juegos liquid glass.</p></div><span style="font-size:12px;font-weight:700;color:var(--hf-accent)" data-i18n-es="Jugar →" data-i18n-en="Play →">Jugar →</span></a>
       </div>
     </section>
     <section class="hf-act" data-hf-act="globe" data-hf-accent="#0F9D84">
@@ -142,7 +170,7 @@
         <div class="hf-col-left hf-glass-panel" data-hf-reveal>
           <div class="hf-eyebrow">A-05 · GLOBAL</div>
           <h2 class="hf-h2">Bogotá HQ · Americas · Europa</h2>
-          <p class="hf-sub">Bilingüe EN C1 / ES nativo. Zero-Risk · Pay on Approval.</p>
+          <p class="hf-sub"><span data-i18n-es="Atención en español e inglés. Pago al aprobar." data-i18n-en="Available in English and Spanish. Pay on approval.">Atención en español e inglés. Pago al aprobar.</span></p>
           <div class="hf-cta-row">
             <a class="hf-btn-mag" href="https://wa.me/573160570258" target="_blank" rel="noopener">WhatsApp</a>
             <a class="hf-btn-outline" href="mailto:hi@promii.co">hi@promii.co</a>
@@ -153,20 +181,20 @@
     <section class="hf-act" id="contacto" data-hf-act="finale" data-hf-accent="#0F9D84" style="min-height:70vh">
       <div class="hf-glass-panel" data-hf-reveal style="width:min(720px,100%);margin:0 auto">
         <div class="hf-eyebrow">CONTACT</div>
-        <h2 class="hf-h2">Escríbeme — nombre y correo requeridos</h2>
-        <p class="hf-sub" style="margin-bottom:18px">Sin spam. Solo proyectos y oportunidades.</p>
+        <h2 class="hf-h2" data-i18n-es="Escríbeme — nombre y correo requeridos" data-i18n-en="Get in touch">Escríbeme — nombre y correo requeridos</h2>
+        <p class="hf-sub" style="margin-bottom:18px" data-i18n-es="Sin spam. Solo proyectos y oportunidades." data-i18n-en="For projects and opportunities.">Sin spam. Solo proyectos y oportunidades.</p>
         <form id="hfContactForm" style="display:grid;gap:12px" novalidate>
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span>Nombre *</span>
+          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Nombre *" data-i18n-en="Name *">Nombre *</span>
             <input class="hf-input" id="hfName" name="name" required autocomplete="name" minlength="2" maxlength="120">
           </label>
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span>Correo *</span>
+          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Correo *" data-i18n-en="Email *">Correo *</span>
             <input class="hf-input" id="hfEmail" type="email" name="email" required autocomplete="email" inputmode="email">
           </label>
-          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span>Mensaje</span>
+          <label style="display:grid;gap:4px;font-size:12px;font-weight:600"><span data-i18n-es="Mensaje" data-i18n-en="Message">Mensaje</span>
             <textarea class="hf-input" id="hfMessage" name="message" rows="4" maxlength="4000"></textarea>
           </label>
           <div class="hf-cta-row">
-            <button type="submit" class="hf-btn-mag">Enviar →</button>
+            <button type="submit" class="hf-btn-mag" data-i18n-es="Enviar →" data-i18n-en="Send →">Enviar →</button>
             <a class="hf-btn-outline" href="https://wa.me/573160570258" target="_blank" rel="noopener">WhatsApp</a>
           </div>
           <p id="hfContactMsg" role="status" aria-live="polite" style="font-size:13px;color:var(--hf-muted);margin:0"></p>
@@ -181,9 +209,9 @@
     <section class="hf-act" data-hf-act="finale" data-hf-accent="#0F9D84" style="min-height:60vh;text-align:center;align-items:center">
       <div data-hf-reveal style="display:flex;flex-direction:column;align-items:center">
         <div class="hf-eyebrow">READY TO BUILD</div>
-        <h2 class="hf-display" style="font-size:clamp(34px,5vw,62px)">Construyamos tu próximo proyecto.</h2>
+        <h2 class="hf-display" style="font-size:clamp(34px,5vw,62px)" data-i18n-es="Construyamos tu próximo proyecto." data-i18n-en="Let’s build your next project.">Construyamos tu próximo proyecto.</h2>
         <div class="hf-cta-row" style="justify-content:center">
-          <a class="hf-btn-mag" href="/cotizador/">Estimador Maestro →</a>
+          <a class="hf-btn-mag" href="/cotizador/" data-i18n-es="Estimador Maestro →" data-i18n-en="Open estimator →">Estimador Maestro →</a>
           <a class="hf-btn-outline" href="/remodeling/">Remodeling</a>
         </div>
       </div>
@@ -278,8 +306,22 @@
     (function(){
       var btn=document.getElementById('hfMenuBtn'), nav=document.getElementById('hfMobileNav');
       if(!btn||!nav) return;
-      btn.addEventListener('click', function(){ nav.classList.toggle('open'); });
-      nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); }); });
+      function setMenu(open) {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        (open ? nav.querySelector('a') : btn).focus();
+      }
+      btn.addEventListener('click', function(){ setMenu(!nav.classList.contains('open')); });
+      nav.addEventListener('focusout', function(event){
+        if (event.relatedTarget && !nav.contains(event.relatedTarget) && event.relatedTarget !== btn) {
+          nav.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+      document.addEventListener('keydown', function(event){
+        if (event.key === 'Escape' && nav.classList.contains('open')) setMenu(false);
+      });
     })();
   });
   </script>
