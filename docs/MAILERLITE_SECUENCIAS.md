@@ -4,6 +4,32 @@
 
 Borradores para el grupo y el idioma de cada persona con suscripción confirmada. Una bienvenida general por alta, con el idioma registrado. La campaña temática ya redactada será el primer correo del interés y el seguimiento de abajo será el segundo. Registrar ambos hitos para que un cambio de preferencias no repita un correo recibido. Propuesta para revisión en horario de Bogotá: bienvenida tras confirmar, primer correo a partir del tercer día y seguimiento a partir del séptimo. Si alguien elige varios intereses, escalonar los correos temáticos con un intervalo mínimo de 72 horas y volver a comprobar pertenencia al grupo, estado activo e idioma antes de cada envío. Si la campaña General ya se entregó a la misma persona, evitar una segunda introducción equivalente. Cada correo incluye la baja nativa de MailerLite y, cuando esté publicada y probada, la gestión de preferencias.
 
+## Preferencias de video y temas
+
+El alta pide correo, consentimiento y un idioma de correo obligatorio (Español o English). Debajo muestra dos conjuntos opcionales de casillas sin preselección: «Canales y series que quiero seguir» y «Temas que me interesan». Una persona puede elegir varias opciones de ambos conjuntos o quedarse solo en General. Elegir idioma de correo no cambia el idioma original de un video: cada recomendación indica el idioma del video y si hay subtítulos cuando se haya verificado.
+
+| Canal del plan editorial | Avisos que puede recibir su audiencia |
+|---|---|
+| The AEC Architect | Revit, BIM, automatización y práctica AEC |
+| The ArchiKatz | Arquitectura, ciudad, historias y piezas de ArchiKatz |
+| Zodiacal Epochs | Historia, mitología y ciclos culturales |
+| LOS: Loss of Signal | Estrenos de ciencia ficción y relatos de señales |
+| The Neural Circuit | IA aplicada y experimentos con flujos de trabajo |
+| Savvy Fitness Science | Episodios de entrenamiento y ciencia del ejercicio |
+| Synthetic Temple | Cine sintético, motion y pruebas de producción |
+| PROMII | Demostraciones, novedades e hitos del ecosistema |
+
+Estos nombres provienen del inventario editorial. Habilitar cada casilla pública conforme se confirme el canal o serie y su URL de destino. Conservar los temas existentes: Arquitectura y BIM, Editorial, IA aplicada, Arcade, Academy, Growth y operaciones, Remodelación y Motion Lab. Evaluar creación audiovisual y herramientas para creadores cuando haya contenido recurrente. La elección de un canal no inscribe implícitamente a su audiencia en el tema relacionado.
+
+Usar grupos nativos distintos para canales y temas. General funciona como grupo común oculto en el alta consentida. Guardar el idioma explícito en `lang` y atribuir la superficie a `source_page`. Si la configuración del formulario integrado no consigue guardar de forma fiable el idioma, usar variantes ES y EN con valores fijos, un selector visible para cambiar de versión y el idioma de las plantillas de confirmación alineado. Verificar esta captura antes de activar la bienvenida. La vista previa alojada que se probó dejó ambos campos vacíos.
+
+## Entrega y prueba de bienvenida
+
+1. Tras enviar el formulario, MailerLite pide confirmar la dirección. Tras la confirmación, el alta activa en General dispara una sola bienvenida, con el contenido de `lang=es` o `lang=en`. Usar el disparador de entrada en General, impedir reentrada y evitar inscribir masivamente a contactos existentes al activar.
+2. Para idiomas faltantes, detener la rama y recuperar la preferencia. Una edición de intereses posterior modifica futuras audiencias sin disparar otra bienvenida.
+3. La bienvenida enlaza a la gestión de preferencias cuando esté publicada. El pie incluye la baja global. Al anunciar un mismo episodio a varios grupos, combinar grupos en una audiencia por idioma y verificar que cada persona recibe una sola copia del episodio.
+4. QA antes de activar en producción: confirmar una nueva alta autorizada por idioma con dos canales y un tema, verificar grupo, idioma, origen, orden de los dos correos y una sola bienvenida. Comprobar que un alta sin confirmar no recibe bienvenida, que retirar un interés solo afecta ese grupo y que una baja global detiene todos los envíos. El Gmail que ya confirmó sirve para inspeccionar campos y para una prueba controlada, pero su alta anterior no prueba el disparador de una nueva suscripción.
+
 ### Bienvenida
 
 **ES · Tu primer umbral en Promii**
