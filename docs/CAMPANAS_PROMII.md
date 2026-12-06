@@ -1,5 +1,11 @@
 # Campañas de Promii por interés
 
+## Revalidación operativa · 6 de diciembre de 2026
+
+MailerLite devuelve 18 borradores con cero envíos y sin fecha. Cada uno apunta de forma predeterminada a los dos suscriptores activos de la cuenta. Los nueve grupos propios están vacíos y no hay segmentos guardados. La audiencia de lanzamiento debe quedar filtrada por grupo consentido e idioma antes de aprobar contenido y horario de Bogotá.
+
+Se verificaron los enlaces de baja en el HTML de los 18 borradores y se extrajeron 20 CTA públicos únicos. Las ocho rutas existen en `main` y Cotizador reconoce los presets BIM y Growth. Arcade ignora `?lang=en` en una sesión limpia según su código. Corregir y validar ese destino antes de lanzar EN. La comprobación HTTP actual quedó pendiente por falta de resolución desde el entorno de QA. La simulación de bienvenida confirmó las ramas `es` y `en`, sin envío. Un idioma vacío o diferente carece de ruta de correo.
+
 La campaña General presenta el mapa completo de Promii. Las temáticas muestran un beneficio, una entrega concreta y un destino para explorarla. La voz sigue la [guía narrativa de ArchiKatz](NARRATIVA_PROMII_ARCHIKATZ.md). Estado al 4 de diciembre de 2026. Hay nueve borradores ES y nueve EN en MailerLite.
 
 ## Audiencias y consentimiento
