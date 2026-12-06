@@ -1,5 +1,11 @@
 # MailerLite · promii.co
 
+## Revalidación operativa · 6 de diciembre de 2026
+
+El conector devuelve `active=false` en los cuatro formularios. Contacto tiene contenido y doble confirmación, 96 aperturas y cero conversiones. Cotizador y Academy siguen sin contenido. Newsletter legado tiene doble confirmación desactivada. El panel general muestra cuatro formularios en su resumen, por lo que el indicador del conector no demuestra si el embed público acepta el alta. El conector permite cambiar el nombre, pero no editar diseño, consentimiento ni preferencias. Se abrió el panel autenticado de Promii, con el editor aún pendiente de comprobación.
+
+La dirección de QA autorizada sigue ausente de MailerLite. Quedan pendientes alta mediante el formulario, confirmación, recepción, grupos, idioma, origen, cambio de intereses y baja global. El plan de preferencias usa los ocho grupos temáticos como fuente de pertenencia múltiple. El presupuesto y la moneda pertenecen al flujo de consulta y el conector no muestra un campo dedicado para moneda.
+
 Verificación del 4 de diciembre de 2026 desde Codex Cloud. Base de GitHub `4974e07` en main, cambios en `codex/promii-mailerlite`. La lectura autenticada de Drive funcionó con la cuenta Promii. El conector MailerLite permite consultar la cuenta, preparar grupos y redactar campañas y automatizaciones. La edición del diseño y del consentimiento requiere el editor del panel. El navegador compartido falló al iniciar y el conector de formularios solo permite cambiar el nombre. MailerLite aceptó el remitente `hi@promii.co` al crear borradores. SPF, DKIM y verificación del dominio constan como autenticados en el estado previo.
 
 ## Formularios y rutas
