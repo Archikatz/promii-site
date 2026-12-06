@@ -7,12 +7,12 @@
 <title>Editorial · Fractalia & Psicodelia · ArchiKatz</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-<meta name="description" content="Tomo I: Fractalia y Psicodelia. Libros íntegros del manuscrito PDF en segunda persona. ArchiKatz Press · Promii.">
+<meta name="description" content="Editorial PROMII: ArchiKatz Press, Fractalia, Psicodelia y ocho canales de arquitectura, cultura, ciencia y tecnología.">
 <link rel="canonical" href="https://promii.co/editorial/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://promii.co/editorial/">
 <meta property="og:title" content="Editorial ArchiKatz · Fractalia & Psicodelia">
-<meta property="og:description" content="Libros íntegros, toons y universo narrativo ArchiKatz Press.">
+<meta property="og:description" content="Libros, webtoon y canales de medios de ArchiKatz Press y PROMII.">
 <meta property="og:image" content="https://promii.co/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@ h1{font:700 clamp(30px,5vw,48px)/1.1 "Playfair Display",Georgia,serif}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 .book{display:block;padding:24px;border-radius:20px;border:1px solid rgba(212,175,55,.35);background:linear-gradient(145deg,rgba(212,175,55,.1),rgba(255,255,255,.03));text-decoration:none;color:inherit;min-height:180px}
 .book.psi{border-color:rgba(201,160,255,.4);background:linear-gradient(145deg,rgba(201,160,255,.12),rgba(255,255,255,.03))}
-.book h2{font:700 26px "Playfair Display",Georgia,serif;margin:8px 0}
+.book h3{font:700 26px "Playfair Display",Georgia,serif;margin:8px 0}
 .book p{color:#a6a6bc;font-size:14.5px}
 .go{margin-top:14px;color:#d4af37;font-weight:600}
 .book.psi .go{color:#c9a0ff}
@@ -41,23 +41,32 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
 @media (max-width:768px){#promii-webgl-canvas{opacity:0.12 !important}}
 @media (prefers-reduced-motion: reduce){#promii-webgl-canvas{display:none !important}}
 </style>
+<link rel="stylesheet" href="hub.css">
 </head>
 <body>
 <main class="wrap">
+  <header class="ed-intro">
+    <h1 data-i18n-es="Editorial" data-i18n-en="Editorial">Editorial</h1>
+    <p class="lede" data-i18n-es="Libros y canales sobre arquitectura, cultura, ciencia y futuros posibles." data-i18n-en="Books and channels on architecture, culture, science and possible futures.">Libros y canales sobre arquitectura, cultura, ciencia y futuros posibles.</p>
+    <nav class="ed-links" aria-label="Editorial">
+      <a href="#press" data-i18n-es="ArchiKatz Press" data-i18n-en="ArchiKatz Press">ArchiKatz Press</a>
+      <a href="#canales" data-i18n-es="Canales de YouTube" data-i18n-en="YouTube channels">Canales de YouTube</a>
+      <a href="#explorar" data-i18n-es="Explorar PROMII" data-i18n-en="Explore PROMII">Explorar PROMII</a>
+    </nav>
+  </header>
+  <section id="press" aria-labelledby="press-title">
   <p class="k">ArchiKatz Press · Tomo I</p>
-  <h1 data-i18n-es="Fractalia & Psicodelia" data-i18n-en="Fractalia & Psicodelia">Fractalia & Psicodelia</h1>
+  <h2 id="press-title">Fractalia &amp; Psicodelia</h2>
   <p class="k" data-i18n-es="El cristal es luz que aprendió a quedarse quieta." data-i18n-en="Glass is light that learned to hold still.">El cristal es luz que aprendió a quedarse quieta.</p>
-  <p class="lede" data-i18n-es="Dos libros íntegros en segunda persona. Lee en el sitio o abre el manuscrito PDF." data-i18n-en="Two complete books in second person. Read on-site or open the manuscript PDF.">Dos libros íntegros en segunda persona. Lee en el sitio o abre el manuscrito PDF.</p>
+  <p class="lede" data-i18n-es="Dos libros en segunda persona, disponibles en el lector de ArchiKatz Press." data-i18n-en="Two books in second person, available in the ArchiKatz Press reader.">Dos libros en segunda persona, disponibles en el lector de ArchiKatz Press.</p>
   <div class="grid">
     <a class="book" href="libro.html?libro=fractalia">
-      <p class="k">01</p>
-      <h2>Fractalia</h2>
+      <h3>Fractalia</h3>
       <p data-i18n-es="El plano, el umbral y la ciudad que respira." data-i18n-en="The plan, the threshold, and the city that breathes.">El plano, el umbral y la ciudad que respira.</p>
       <p class="go" data-i18n-es="Leer →" data-i18n-en="Read →">Leer →</p>
     </a>
     <a class="book psi" href="libro.html?libro=psicodelia">
-      <p class="k">02</p>
-      <h2>Psicodelia</h2>
+      <h3>Psicodelia</h3>
       <p data-i18n-es="Neón, memoria y el otro lado del umbral." data-i18n-en="Neon, memory, and the other side of the threshold.">Neón, memoria y el otro lado del umbral.</p>
       <p class="go" data-i18n-es="Leer →" data-i18n-en="Read →">Leer →</p>
     </a>
@@ -66,6 +75,7 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
     <p style="margin:8px 0"><a href="toon.html" data-i18n-es="Ep. 0 · Guardiana del Umbral" data-i18n-en="Ep. 0 · Guardian of the Threshold">Ep. 0 · Guardiana del Umbral</a> (webtoon)</p>
     <p style="margin:8px 0"><a href="proceso-creador.html" data-i18n-es="Making-of · Manuscrito del Creador" data-i18n-en="Making-of · Creator’s manuscript">Making-of · Manuscrito del Creador</a></p>
     <p style="margin:8px 0"><a href="/archikatz/" data-i18n-es="Universo ArchiKatz" data-i18n-en="ArchiKatz universe">Universo ArchiKatz</a></p>
+    <p><a href="manuscrito.html" data-i18n-es="Consultar manuscritos" data-i18n-en="Browse manuscripts">Consultar manuscritos</a></p>
   </div>
   <section class="cta-strip" style="margin:40px 0 24px;padding:28px 24px;border-radius:20px;border:1px solid rgba(212,175,55,.35);background:linear-gradient(145deg,rgba(212,175,55,.12),rgba(255,255,255,.03))">
     <p class="k" style="margin:0 0 8px" data-i18n-es="Publica con ArchiKatz Press" data-i18n-en="Publish with ArchiKatz Press">Publica con ArchiKatz Press</p>
@@ -75,6 +85,78 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
       <a href="mailto:hi@promii.co?subject=Editorial%20ArchiKatz%20—%20propuesta" style="display:inline-block;padding:12px 18px;border-radius:999px;background:#d4af37;color:#0a0a0f;font-weight:700;text-decoration:none" data-i18n-es="Contactar editorial →" data-i18n-en="Contact editorial →">Contactar editorial →</a>
       <a href="/cotizador/?preset=libro" style="display:inline-block;margin-left:10px;padding:12px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.4);color:inherit;text-decoration:none;font-weight:600" data-i18n-es="Cotizar" data-i18n-en="Get a quote">Cotizar</a>
     </p>
+  </section>
+  </section>
+  <section class="ed-section" id="canales" aria-labelledby="channels-title">
+    <h2 id="channels-title" data-i18n-es="Ocho canales de PROMII" data-i18n-en="Eight PROMII channels">Ocho canales de PROMII</h2>
+    <ul class="ed-channels">
+      <li>
+        <a href="https://www.youtube.com/@TheAECArchitect">
+          <h3>The AEC Architect</h3>
+          <p data-i18n-es="Arquitectura, BIM y automatización del entorno construido." data-i18n-en="Architecture, BIM and automation for the built environment.">Arquitectura, BIM y automatización del entorno construido.</p>
+          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@TheArchiKatz">
+          <h3>The ArchiKatz</h3>
+          <p data-i18n-es="Arquitectura especulativa, arte digital y ficción." data-i18n-en="Speculative architecture, digital art and fiction.">Arquitectura especulativa, arte digital y ficción.</p>
+          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@ZodiacalEpochs">
+          <h3>Zodiacal Epochs</h3>
+          <p data-i18n-es="Historia del tiempo, mitología y cosmologías culturales." data-i18n-en="Histories of time, mythology and cultural cosmologies.">Historia del tiempo, mitología y cosmologías culturales.</p>
+          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@LOSLossOfSignal">
+          <h3>LOS — Loss of Signal</h3>
+          <p data-i18n-es="Astronomía, exploración espacial y descubrimientos científicos." data-i18n-en="Astronomy, space exploration and scientific discoveries.">Astronomía, exploración espacial y descubrimientos científicos.</p>
+          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@NeuralCircuitPROMII">
+          <h3>The Neural Circuit</h3>
+          <p data-i18n-es="IA, mente, robótica y futuros humanos." data-i18n-en="AI, mind, robotics and human futures.">IA, mente, robótica y futuros humanos.</p>
+          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@SavvyFitnessScience">
+          <h3>Savvy Fitness Science</h3>
+          <p data-i18n-es="Entrenamiento, recuperación y longevidad saludable." data-i18n-en="Training, recovery and healthy longevity.">Entrenamiento, recuperación y longevidad saludable.</p>
+          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@SyntheticTemple">
+          <h3>Synthetic Temple</h3>
+          <p data-i18n-es="Arquitectura sagrada, civilizaciones y simbolismo." data-i18n-en="Sacred architecture, civilizations and symbolism.">Arquitectura sagrada, civilizaciones y simbolismo.</p>
+          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/@PROMIISocial">
+          <h3>PROMII</h3>
+          <p data-i18n-es="Agentes de IA, automatización y construcción de sistemas." data-i18n-en="AI agents, automation and building real systems.">Agentes de IA, automatización y construcción de sistemas.</p>
+          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <section class="ed-section" id="explorar" aria-labelledby="explore-title">
+    <h2 id="explore-title" data-i18n-es="Sigue explorando" data-i18n-en="Keep exploring">Sigue explorando</h2>
+    <ul class="ed-paths">
+      <li><a href="/blog/" data-i18n-es="Blog · BIM e IA aplicada" data-i18n-en="Blog · BIM and applied AI">Blog · BIM e IA aplicada</a></li>
+      <li><a href="/bitacora/" data-i18n-es="Bitácora · notas del estudio" data-i18n-en="Journal · studio notes">Bitácora · notas del estudio</a></li>
+      <li><a href="/academy/" data-i18n-es="Academy · aprendizaje" data-i18n-en="Academy · learning">Academy · aprendizaje</a></li>
+      <li><a href="/studio/" data-i18n-es="Studio · taller creativo" data-i18n-en="Studio · creative workshop">Studio · taller creativo</a></li>
+      <li><a href="/#promii-newsletter" data-i18n-es="Suscripción · novedades de PROMII" data-i18n-en="Newsletter · PROMII updates">Suscripción · novedades de PROMII</a></li>
+    </ul>
   </section>
   <div data-promii-footer></div>
 </main>
