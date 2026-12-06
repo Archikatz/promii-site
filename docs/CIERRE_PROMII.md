@@ -1,5 +1,13 @@
 # Cierre de esta etapa de promii.co
 
+## Seguimiento de MailerLite · 6 de diciembre de 2026
+
+- [x] Lectura de `main`, revisión del PR borrador y verificación de 18 borradores sin envíos ni fechas.
+- [x] Simulación de la bienvenida bilingüe desactivada y auditoría de CTA contra las rutas del repositorio.
+- [ ] Completar editor y prueba real de alta, confirmación, recepción, grupo, idioma, origen, dos intereses y baja global.
+- [ ] Corregir el destino EN de Arcade y repetir QA en producción. Coordinar sus archivos y los cambios de Home y Academy con el chat principal antes de integrar.
+- [ ] Configurar audiencias explícitas por consentimiento e idioma. Presentar contenido, audiencia y horario de Bogotá para aprobación.
+
 Actualizado el 4 de diciembre de 2026. Este archivo reúne el estado operativo de las solicitudes del chat, el handoff y los reportes históricos. Los pendientes antiguos se verifican contra main antes de repetir trabajo. La integración se coordina desde el chat principal de Codex.
 
 | Estado | Frente | Evidencia de cierre o prueba que falta |
