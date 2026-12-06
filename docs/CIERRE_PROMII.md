@@ -1,10 +1,15 @@
 # Cierre de esta etapa de promii.co
 
+### Resultado posterior de la prueba de alta · 6 de diciembre de 2026
+
+- [x] Alta real en el formulario oficial, recepción del correo, confirmación y estado activo en `promii-general`.
+- [ ] Probar el embed de Home y guardar idioma, página de origen e intereses. En el alta de QA esos campos quedaron vacíos. Quedan pendientes preferencias, baja y recepción de la bienvenida.
+
 ## Seguimiento de MailerLite · 6 de diciembre de 2026
 
 - [x] Lectura de `main`, revisión del PR borrador y verificación de 18 borradores sin envíos ni fechas.
 - [x] Simulación de la bienvenida bilingüe desactivada y auditoría de CTA contra las rutas del repositorio.
-- [ ] Completar editor y prueba real de alta, confirmación, recepción, grupo, idioma, origen, dos intereses y baja global.
+- [ ] Completar editor y probar guardado de idioma, origen, dos intereses y baja global.
 - [ ] Corregir el destino EN de Arcade y repetir QA en producción. Coordinar sus archivos y los cambios de Home y Academy con el chat principal antes de integrar.
 - [ ] Configurar audiencias explícitas por consentimiento e idioma. Presentar contenido, audiencia y horario de Bogotá para aprobación.
 
