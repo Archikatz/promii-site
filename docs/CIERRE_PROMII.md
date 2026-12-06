@@ -1,13 +1,26 @@
 # Cierre de esta etapa de promii.co
 
+### Resultado posterior de la prueba de alta · 6 de diciembre de 2026
+
+- [x] Alta real en el formulario oficial, recepción del correo, confirmación y estado activo en `promii-general`.
+- [ ] Probar el embed de Home y guardar idioma, página de origen e intereses. En el alta de QA esos campos quedaron vacíos. Quedan pendientes preferencias, baja y recepción de la bienvenida.
+
+## Seguimiento de MailerLite · 6 de diciembre de 2026
+
+- [x] Lectura de `main`, revisión del PR borrador y verificación de 18 borradores sin envíos ni fechas.
+- [x] Simulación de la bienvenida bilingüe desactivada y auditoría de CTA contra las rutas del repositorio.
+- [ ] Completar editor y probar guardado de idioma, origen, dos intereses y baja global.
+- [ ] Corregir el destino EN de Arcade y repetir QA en producción. Coordinar sus archivos y los cambios de Home y Academy con el chat principal antes de integrar.
+- [ ] Configurar audiencias explícitas por consentimiento e idioma. Presentar contenido, audiencia y horario de Bogotá para aprobación.
+
 Actualizado el 4 de diciembre de 2026. Este archivo reúne el estado operativo de las solicitudes del chat, el handoff y los reportes históricos. Los pendientes antiguos se verifican contra main antes de repetir trabajo. La integración se coordina desde el chat principal de Codex.
 
 | Estado | Frente | Evidencia de cierre o prueba que falta |
 |---|---|---|
 | Verificado · alcance parcial | Command Deck /home/ | Explicar su función de mapa y diferenciar el visor de cristal de la navegación. H1 nuevo comprobado en producción. Falta buscar y comprobar todas las tarjetas en ES/EN y móvil. |
 | Verificado · alcance parcial | Invitación de suscripción | Al llegar al final de Home aparece una invitación no modal y descartable. En producción apareció al llegar al último bloque, abrió el formulario y permaneció oculta tras recargar la sesión. Falta repetir en móvil. |
-| Parcial | MailerLite | DNS autenticado y formulario de novedades de Home renderizado. Falta suscripción real con doble confirmación, formularios Cotizador y Academy, atribución por origen e idioma, y captura de servicios/total USD o COP. Bitácora todavía requiere confirmar la configuración del formulario. |
-| Parcial | Campañas | Nueve borradores ES sin envío. Copys EN y CTA por interés en [campañas](CAMPANAS_PROMII.md). Antes de programar, comprobar audiencias consentidas, preferencias, CTA en cliente de correo y baja. |
+| Parcial | MailerLite | Acceso verificado. Home renderiza Contacto. El intento de alta llegó a reCAPTCHA sin POST observado. Cotizador y Academy sin contenido en el panel. La rama retira la ruta legada de Bitácora. Falta confirmar alta, grupo, idioma, atribución y baja. [Plan y QA](MAILERLITE_PLAN.md) |
+| Parcial | Campañas | 18 borradores ES/EN, diez destinos HTTP 200 y bienvenida bilingüe desactivada. Los borradores conservan el alcance predeterminado a todos los activos cuando no hay filtro. Falta aprobar contenido, audiencia explícita y horario antes de programar. [Campañas](CAMPANAS_PROMII.md) |
 | Verificado · alcance parcial | Jugabilidad Arcade | Los 20 mostraron respuesta al jugar en escritorio y móvil emulado. Verificar ciclos completos por dificultad y pruebas en Android/Safari físicos. |
 | Implementado · verificar en producción | Partículas Arcade 01 y 03 | Parche local reprodujo impactos con puntuación y eliminó errores por radios negativos. Repetir gestos sobre versión pública. |
 | Implementado · verificar en producción | Arcade 13 en móvil corto | Las 32 celdas respondieron en pruebas locales directas y dentro del teatro a 320×568 y 375×667. Verificar despliegue en el mismo recorrido. |

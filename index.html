@@ -201,6 +201,11 @@
     (() => {
       const invitation = document.getElementById('promii-newsletter-invite');
       const signup = document.getElementById('promii-newsletter');
+      function openLinkedSignup() {
+        if (location.hash === '#promii-newsletter') signup.open = true;
+      }
+      openLinkedSignup();
+      window.addEventListener('hashchange', openLinkedSignup);
       const finale = document.querySelector('main section:last-of-type');
       const key = 'promii_newsletter_invite_seen';
       function remember() {
