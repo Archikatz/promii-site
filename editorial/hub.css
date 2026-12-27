@@ -48,21 +48,40 @@ html[data-theme="light"] body {
   gap: 12px;
 }
 .ed-channels li { display: flex; }
-.ed-channels a {
+.ed-channel {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 20px;
-  gap: 10px;
+  min-width: 0;
+  padding: clamp(16px, 2.2vw, 26px);
+  gap: 9px;
   border: 1px solid var(--ed-border);
   border-radius: 16px;
   background: var(--ed-surface);
   color: var(--ed-ink);
-  text-decoration: none;
 }
-.ed-channels h3 { font-size: 1.1rem; line-height: 1.2; margin: 0; }
-.ed-channels p { font-size: .94rem; color: var(--ed-muted); margin: 0 0 4px; }
-.ed-channels span { font-size: .8rem; font-weight: 600; margin-top: auto; text-decoration: underline; text-underline-offset: 3px; }
+.ed-channel h3 {
+  font: 700 clamp(1.6rem, 3vw, 2.25rem)/1 "Playfair Display", Georgia, serif;
+  margin: 0;
+}
+.ed-channel p { margin: 0; font-size: .94rem; }
+.ed-channel-topic { font-weight: 600; }
+.ed-channel-description, .ed-channel-handle { color: var(--ed-muted); }
+.ed-channel-link {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--ed-border);
+  color: var(--ed-ink);
+  font-size: .85rem;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.ed-channel-handle { font-size: .8rem; }
+.ed-professional { margin-top: 26px; border-top: 1px solid var(--ed-border); }
+.ed-professional h3 { font: 700 1.25rem "Playfair Display", Georgia, serif; }
 .wrap a:focus-visible { outline: 2px solid var(--ed-ink); outline-offset: 3px; }
 html[data-theme="light"] .side a, html[data-theme="light"] .book .go { color: #624600; }
 html[data-theme="light"] .book.psi .go { color: #56327b; }
@@ -70,3 +89,7 @@ html[data-theme="light"] .cta-strip p { color: #333 !important; }
 #promii-webgl-canvas { filter: grayscale(1); }
 @media (max-width: 850px) { .ed-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 440px) { .ed-channels { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .pm-bar > .pm-brand { flex-shrink: 1; min-width: 0; }
+  .pm-bar > .pm-tools { gap: 4px; }
+}

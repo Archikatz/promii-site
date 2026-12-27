@@ -41,7 +41,7 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
 @media (max-width:768px){#promii-webgl-canvas{opacity:0.12 !important}}
 @media (prefers-reduced-motion: reduce){#promii-webgl-canvas{display:none !important}}
 </style>
-<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="hub.css?v=network1">
 </head>
 <body>
 <main class="wrap">
@@ -50,7 +50,7 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
     <p class="lede" data-i18n-es="Libros y canales sobre arquitectura, cultura, ciencia y futuros posibles." data-i18n-en="Books and channels on architecture, culture, science and possible futures.">Libros y canales sobre arquitectura, cultura, ciencia y futuros posibles.</p>
     <nav class="ed-links" aria-label="Editorial">
       <a href="#press" data-i18n-es="ArchiKatz Press" data-i18n-en="ArchiKatz Press">ArchiKatz Press</a>
-      <a href="#canales" data-i18n-es="Canales de YouTube" data-i18n-en="YouTube channels">Canales de YouTube</a>
+      <a href="#canales" data-i18n-es="Ecosistema editorial" data-i18n-en="Editorial network">Ecosistema editorial</a>
       <a href="#explorar" data-i18n-es="Explorar PROMII" data-i18n-en="Explore PROMII">Explorar PROMII</a>
     </nav>
   </header>
@@ -88,65 +88,104 @@ main,.wrap,.book,.side,.cta-strip{position:relative;z-index:3}
   </section>
   </section>
   <section class="ed-section" id="canales" aria-labelledby="channels-title">
-    <h2 id="channels-title" data-i18n-es="Ocho canales de PROMII" data-i18n-en="Eight PROMII channels">Ocho canales de PROMII</h2>
+    <h2 id="channels-title" data-i18n-es="Ecosistema editorial" data-i18n-en="Editorial network">Ecosistema editorial</h2>
     <ul class="ed-channels">
       <li>
-        <a href="https://www.youtube.com/@TheAECArchitect">
-          <h3>The AEC Architect</h3>
-          <p data-i18n-es="Arquitectura, BIM y automatización del entorno construido." data-i18n-en="Architecture, BIM and automation for the built environment.">Arquitectura, BIM y automatización del entorno construido.</p>
-          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
-        </a>
+        <article class="ed-channel">
+          <h3>FORMA</h3>
+          <p class="ed-channel-topic" data-i18n-es="Arquitectura y BIM" data-i18n-en="Architecture &amp; BIM">Arquitectura y BIM</p>
+          <p class="ed-channel-description" data-i18n-es="Modelado, documentación y automatización del entorno construido." data-i18n-en="Modeling, documentation and automation for the built environment.">Modelado, documentación y automatización del entorno construido.</p>
+          <a class="ed-channel-link" href="https://www.youtube.com/@TheAECArchitect">
+            <span>YouTube · FORMA — Architecture &amp; BIM</span>
+            <span class="ed-channel-handle">@TheAECArchitect</span>
+          </a>
+        </article>
       </li>
       <li>
-        <a href="https://www.youtube.com/@TheArchiKatz">
-          <h3>The ArchiKatz</h3>
-          <p data-i18n-es="Arquitectura especulativa, arte digital y ficción." data-i18n-en="Speculative architecture, digital art and fiction.">Arquitectura especulativa, arte digital y ficción.</p>
-          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
-        </a>
+        <article class="ed-channel">
+          <h3>ARS</h3>
+          <p class="ed-channel-topic" data-i18n-es="Arte y cultura visual" data-i18n-en="Art &amp; Visual Culture">Arte y cultura visual</p>
+          <p class="ed-channel-description" data-i18n-es="Arquitectura especulativa, arte digital y ficción." data-i18n-en="Speculative architecture, digital art and fiction.">Arquitectura especulativa, arte digital y ficción.</p>
+          <a class="ed-channel-link" href="https://www.youtube.com/@TheArchiKatz">
+            <span>YouTube · ARS — ArchiKatz</span>
+            <span class="ed-channel-handle">@TheArchiKatz</span>
+          </a>
+        </article>
       </li>
       <li>
-        <a href="https://www.youtube.com/@ZodiacalEpochs">
-          <h3>Zodiacal Epochs</h3>
-          <p data-i18n-es="Historia del tiempo, mitología y cosmologías culturales." data-i18n-en="Histories of time, mythology and cultural cosmologies.">Historia del tiempo, mitología y cosmologías culturales.</p>
-          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
-        </a>
+        <article class="ed-channel">
+          <h3>NEXUS</h3>
+          <p class="ed-channel-topic" data-i18n-es="IA y tecnología" data-i18n-en="AI &amp; Technology">IA y tecnología</p>
+          <p class="ed-channel-description" data-i18n-es="Agentes de IA, automatización y sistemas digitales." data-i18n-en="AI agents, automation and digital systems.">Agentes de IA, automatización y sistemas digitales.</p>
+          <a class="ed-channel-link" href="https://www.youtube.com/@PROMIISocial">
+            <span>YouTube · NEXUS — by PROMII</span>
+            <span class="ed-channel-handle">@PROMIISocial</span>
+          </a>
+        </article>
       </li>
       <li>
-        <a href="https://www.youtube.com/@LOSLossOfSignal">
-          <h3>LOS — Loss of Signal</h3>
-          <p data-i18n-es="Astronomía, exploración espacial y descubrimientos científicos." data-i18n-en="Astronomy, space exploration and scientific discoveries.">Astronomía, exploración espacial y descubrimientos científicos.</p>
-          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
-        </a>
+        <article class="ed-channel">
+          <h3>AEVUM</h3>
+          <p class="ed-channel-topic" data-i18n-es="Historia y cultura" data-i18n-en="History &amp; Culture">Historia y cultura</p>
+          <p class="ed-channel-description" data-i18n-es="Historia del tiempo, mitología y cosmologías culturales." data-i18n-en="Histories of time, mythology and cultural cosmologies.">Historia del tiempo, mitología y cosmologías culturales.</p>
+          <a class="ed-channel-link" href="https://www.youtube.com/@ZodiacalEpochs">
+            <span>YouTube · AEVUM — Through the Ages</span>
+            <span class="ed-channel-handle">@ZodiacalEpochs</span>
+          </a>
+        </article>
       </li>
       <li>
-        <a href="https://www.youtube.com/@NeuralCircuitPROMII">
-          <h3>The Neural Circuit</h3>
-          <p data-i18n-es="IA, mente, robótica y futuros humanos." data-i18n-en="AI, mind, robotics and human futures.">IA, mente, robótica y futuros humanos.</p>
-          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
-        </a>
+        <article class="ed-channel">
+          <h3>SIDERA</h3>
+          <p class="ed-channel-topic" data-i18n-es="Espacio y cosmos" data-i18n-en="Space &amp; Cosmos">Espacio y cosmos</p>
+          <p class="ed-channel-description" data-i18n-es="Astronomía, exploración espacial y documentales." data-i18n-en="Astronomy, space exploration and documentaries.">Astronomía, exploración espacial y documentales.</p>
+          <a class="ed-channel-link" href="https://www.youtube.com/@LOSLossOfSignal">
+            <span>YouTube · LOS: Loss of Signal</span>
+            <span class="ed-channel-handle">@LOSLossOfSignal</span>
+          </a>
+        </article>
       </li>
       <li>
-        <a href="https://www.youtube.com/@SavvyFitnessScience">
-          <h3>Savvy Fitness Science</h3>
-          <p data-i18n-es="Entrenamiento, recuperación y longevidad saludable." data-i18n-en="Training, recovery and healthy longevity.">Entrenamiento, recuperación y longevidad saludable.</p>
-          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
-        </a>
+        <article class="ed-channel">
+          <h3>NEURA</h3>
+          <p class="ed-channel-topic" data-i18n-es="Mente y tecnología" data-i18n-en="Mind &amp; Technology">Mente y tecnología</p>
+          <p class="ed-channel-description" data-i18n-es="Mente, ciencia y tecnología." data-i18n-en="Mind, science and technology.">Mente, ciencia y tecnología.</p>
+          <a class="ed-channel-link" href="https://www.youtube.com/@NeuralCircuitPROMII">
+            <span>YouTube · NEURA — Mind &amp; Technology</span>
+            <span class="ed-channel-handle">@NeuralCircuitPROMII</span>
+          </a>
+        </article>
       </li>
       <li>
-        <a href="https://www.youtube.com/@SyntheticTemple">
-          <h3>Synthetic Temple</h3>
-          <p data-i18n-es="Arquitectura sagrada, civilizaciones y simbolismo." data-i18n-en="Sacred architecture, civilizations and symbolism.">Arquitectura sagrada, civilizaciones y simbolismo.</p>
-          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
-        </a>
+        <article class="ed-channel">
+          <h3>CORPUS</h3>
+          <p class="ed-channel-topic" data-i18n-es="Rendimiento humano" data-i18n-en="Human Performance">Rendimiento humano</p>
+          <p class="ed-channel-description" data-i18n-es="Ciencia del ejercicio, entrenamiento y recuperación." data-i18n-en="Exercise science, training and recovery.">Ciencia del ejercicio, entrenamiento y recuperación.</p>
+          <a class="ed-channel-link" href="https://www.youtube.com/@SavvyFitnessScience">
+            <span>YouTube · Savvy Fitness Science</span>
+            <span class="ed-channel-handle">@SavvyFitnessScience</span>
+          </a>
+        </article>
       </li>
       <li>
-        <a href="https://www.youtube.com/@PROMIISocial">
-          <h3>PROMII</h3>
-          <p data-i18n-es="Agentes de IA, automatización y construcción de sistemas." data-i18n-en="AI agents, automation and building real systems.">Agentes de IA, automatización y construcción de sistemas.</p>
-          <span data-i18n-es="Ver canal en YouTube" data-i18n-en="Visit YouTube channel">Ver canal en YouTube</span>
-        </a>
+        <article class="ed-channel">
+          <h3>TEMPLUM</h3>
+          <p class="ed-channel-topic" data-i18n-es="Geometría sagrada" data-i18n-en="Sacred Geometry">Geometría sagrada</p>
+          <p class="ed-channel-description" data-i18n-es="Historia, geometría y simbolismo." data-i18n-en="History, geometry and symbolism.">Historia, geometría y simbolismo.</p>
+          <a class="ed-channel-link" href="https://www.youtube.com/@SyntheticTemple">
+            <span>YouTube · TEMPLUM — Sacred Geometry</span>
+            <span class="ed-channel-handle">@SyntheticTemple</span>
+          </a>
+        </article>
       </li>
     </ul>
+    <div class="ed-professional">
+      <h3 data-i18n-es="Redes profesionales" data-i18n-en="Professional profiles">Redes profesionales</h3>
+      <ul class="ed-paths">
+        <li><a href="https://www.linkedin.com/in/bczuleta/">LinkedIn · Brian Zuleta</a></li>
+        <li><a href="https://www.behance.net/brianzuleta">Behance · Brian Zuleta</a></li>
+      </ul>
+    </div>
   </section>
   <section class="ed-section" id="explorar" aria-labelledby="explore-title">
     <h2 id="explore-title" data-i18n-es="Sigue explorando" data-i18n-en="Keep exploring">Sigue explorando</h2>

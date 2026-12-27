@@ -63,3 +63,24 @@ Los cambios se trabajan en una rama y se publican al fusionar en `main` (GitHub 
 4. Publica. La entrada queda en `promii.co/bitacora/?p=mi-entrada`. Añádela también a `sitemap.xml`.
 
 El plan editorial (33 ideas con fuente, prioridad, CTA y recursos) está en `docs/BITACORA-CATALOGO.md` y `docs/bitacora-matriz.csv`.
+
+## Ecosistema editorial en sandbox
+
+La rama `sandbox/material-lab` integra el directorio bilingüe en `/editorial/#canales`. El enlace dentro de Editorial conserva la misma ancla. `editorial/index.html` contiene el directorio y `editorial/hub.css` define la retícula adaptable y los estados de foco. El apartado reutiliza idioma, tema y navegación de `assets/site-shell.js`.
+
+| Identidad | Canal oficial |
+| --- | --- |
+| FORMA | [FORMA — Architecture & BIM](https://www.youtube.com/@TheAECArchitect) |
+| ARS | [ARS — ArchiKatz](https://www.youtube.com/@TheArchiKatz) |
+| NEXUS | [NEXUS — by PROMII](https://www.youtube.com/@PROMIISocial) |
+| AEVUM | [AEVUM — Through the Ages](https://www.youtube.com/@ZodiacalEpochs) |
+| SIDERA | [LOS: Loss of Signal](https://www.youtube.com/@LOSLossOfSignal) |
+| NEURA | [NEURA — Mind & Technology](https://www.youtube.com/@NeuralCircuitPROMII) |
+| CORPUS | [Savvy Fitness Science](https://www.youtube.com/@SavvyFitnessScience) |
+| TEMPLUM | [TEMPLUM — Sacred Geometry](https://www.youtube.com/@SyntheticTemple) |
+
+SIDERA y CORPUS identifican sus universos editoriales. Sus enlaces muestran los nombres vigentes de YouTube. Los ocho títulos y destinos se cotejaron con el registro de continuidad y con las páginas de YouTube.
+
+Perfiles profesionales de Brian Zuleta vinculados desde PROMII y corroborados mediante perfiles públicos vinculados entre sí. [LinkedIn](https://www.linkedin.com/in/bczuleta/) · [Behance](https://www.behance.net/brianzuleta). La comprobación HTTP directa de estas plataformas devolvió respuestas de bloqueo. La verificación del perfil se hizo con las páginas públicas indexadas y el registro de identidad. Otras redes quedan pendientes de evidencia de titularidad.
+
+La revisión del sandbox está pendiente de aprobación de Brian antes de preparar un cambio focalizado para producción. La URL de revisión de rama está protegida por el acceso a Vercel. [Abrir Editorial en el sandbox](https://promii-site-git-sandbox-material-lab-hi-2630s-projects.vercel.app/editorial/#canales). Para revertir en el laboratorio, usa `git revert` sobre el commit de esta actualización y verifica el despliegue resultante.
