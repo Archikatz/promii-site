@@ -84,3 +84,7 @@ SIDERA y CORPUS identifican sus universos editoriales. Sus enlaces muestran los 
 Perfiles profesionales de Brian Zuleta vinculados desde PROMII y corroborados mediante perfiles públicos vinculados entre sí. [LinkedIn](https://www.linkedin.com/in/bczuleta/) · [Behance](https://www.behance.net/brianzuleta). La comprobación HTTP directa de estas plataformas devolvió respuestas de bloqueo. La verificación del perfil se hizo con las páginas públicas indexadas y el registro de identidad. Otras redes quedan pendientes de evidencia de titularidad.
 
 La revisión del sandbox está pendiente de aprobación de Brian antes de preparar un cambio focalizado para producción. La URL de revisión de rama está protegida por el acceso a Vercel. [Abrir Editorial en el sandbox](https://promii-site-git-sandbox-material-lab-hi-2630s-projects.vercel.app/editorial/#canales). Para revertir en el laboratorio, usa `git revert` sobre el commit de esta actualización y verifica el despliegue resultante.
+
+### Verificación de esta revisión
+
+Chromium a 390 y 1440 px. Pasaron navegación por ancla, ES/EN, temas, foco visible, movimiento reducido y enlaces internos del apartado. Vercel marcó el despliegue del commit `970cc37` como bloqueado a nivel de cuenta. La URL de rama anterior requiere inicio de sesión y no confirma que sirva este cambio. [Abrir la vista navegable de revisión](https://chatgpt.com/library?file_id=libfile_778fac2253488191b792b73435b4aa49&account_id=personal). La vista autónoma enlaza las rutas existentes de producción y los perfiles oficiales.
